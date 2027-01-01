@@ -1,0 +1,73 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8f4;
+    color: #1c1917;
+  }
+
+  body {
+    background-color: #faf8f4;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 隱藏水平捲軸但保持觸控滑動 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet 雜誌風 Popup 與控制項微調 */
+.leaflet-container {
+  font-family: inherit;
+  background-color: #e8f0ef;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px -6px rgba(28, 25, 23, 0.22) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid #eae4da;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 240px;
+}
+
+.leaflet-popup-close-button {
+  top: 8px !important;
+  right: 8px !important;
+  color: #57534e !important;
+  font-size: 18px !important;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.radar-ping {
+  animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}

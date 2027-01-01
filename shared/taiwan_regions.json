@@ -1,0 +1,198 @@
+{
+  "version": "1.0.0",
+  "defaultMapView": {
+    "center": [23.6978, 120.9605],
+    "zoom": 7
+  },
+  "regions": [
+    {
+      "id": "north",
+      "name": "北部",
+      "mapView": {
+        "center": [25.033, 121.45],
+        "zoom": 10
+      },
+      "cities": [
+        {
+          "name": "台北市",
+          "tdxCode": "Taipei",
+          "aliases": ["臺北市", "台北", "臺北", "北市"],
+          "center": [25.033, 121.5654]
+        },
+        {
+          "name": "新北市",
+          "tdxCode": "NewTaipei",
+          "aliases": ["新北", "台北縣", "臺北縣"],
+          "center": [25.012, 121.4657]
+        },
+        {
+          "name": "基隆市",
+          "tdxCode": "Keelung",
+          "aliases": ["基隆"],
+          "center": [25.1276, 121.7392]
+        },
+        {
+          "name": "桃園市",
+          "tdxCode": "Taoyuan",
+          "aliases": ["桃園", "桃園縣"],
+          "center": [24.9936, 121.301]
+        },
+        {
+          "name": "新竹市",
+          "tdxCode": "Hsinchu",
+          "aliases": ["竹市"],
+          "center": [24.8138, 120.9675]
+        },
+        {
+          "name": "新竹縣",
+          "tdxCode": "HsinchuCounty",
+          "aliases": ["竹縣"],
+          "center": [24.8387, 121.0177]
+        }
+      ]
+    },
+    {
+      "id": "central",
+      "name": "中部",
+      "mapView": {
+        "center": [24.08, 120.75],
+        "zoom": 9
+      },
+      "cities": [
+        {
+          "name": "苗栗縣",
+          "tdxCode": "MiaoliCounty",
+          "aliases": ["苗栗"],
+          "center": [24.5602, 120.8214]
+        },
+        {
+          "name": "台中市",
+          "tdxCode": "Taichung",
+          "aliases": ["臺中市", "台中", "臺中", "台中縣", "臺中縣"],
+          "center": [24.1477, 120.6736]
+        },
+        {
+          "name": "彰化縣",
+          "tdxCode": "ChanghuaCounty",
+          "aliases": ["彰化"],
+          "center": [24.0518, 120.5161]
+        },
+        {
+          "name": "南投縣",
+          "tdxCode": "NantouCounty",
+          "aliases": ["南投"],
+          "center": [23.9609, 120.9718]
+        },
+        {
+          "name": "雲林縣",
+          "tdxCode": "YunlinCounty",
+          "aliases": ["雲林"],
+          "center": [23.7092, 120.4313]
+        }
+      ]
+    },
+    {
+      "id": "south",
+      "name": "南部",
+      "mapView": {
+        "center": [22.95, 120.38],
+        "zoom": 9
+      },
+      "cities": [
+        {
+          "name": "嘉義市",
+          "tdxCode": "Chiayi",
+          "aliases": ["嘉市"],
+          "center": [23.4801, 120.4491]
+        },
+        {
+          "name": "嘉義縣",
+          "tdxCode": "ChiayiCounty",
+          "aliases": ["嘉縣"],
+          "center": [23.4518, 120.2555]
+        },
+        {
+          "name": "台南市",
+          "tdxCode": "Tainan",
+          "aliases": ["臺南市", "台南", "臺南", "台南縣", "臺南縣"],
+          "center": [22.9999, 120.2269]
+        },
+        {
+          "name": "高雄市",
+          "tdxCode": "Kaohsiung",
+          "aliases": ["高雄", "高雄縣"],
+          "center": [22.6273, 120.3014]
+        },
+        {
+          "name": "屏東縣",
+          "tdxCode": "PingtungCounty",
+          "aliases": ["屏東"],
+          "center": [22.5519, 120.5488]
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "name": "東部",
+      "mapView": {
+        "center": [23.78, 121.48],
+        "zoom": 8
+      },
+      "cities": [
+        {
+          "name": "宜蘭縣",
+          "tdxCode": "YilanCounty",
+          "aliases": ["宜蘭"],
+          "center": [24.7021, 121.7378]
+        },
+        {
+          "name": "花蓮縣",
+          "tdxCode": "HualienCounty",
+          "aliases": ["花蓮"],
+          "center": [23.9872, 121.6016]
+        },
+        {
+          "name": "台東縣",
+          "tdxCode": "TaitungCounty",
+          "aliases": ["臺東縣", "台東", "臺東"],
+          "center": [22.7972, 121.0714]
+        }
+      ]
+    },
+    {
+      "id": "islands",
+      "name": "離島",
+      "mapView": {
+        "center": [24.45, 119.35],
+        "zoom": 7
+      },
+      "cities": [
+        {
+          "name": "澎湖縣",
+          "tdxCode": "PenghuCounty",
+          "aliases": ["澎湖"],
+          "center": [23.5711, 119.5793]
+        },
+        {
+          "name": "金門縣",
+          "tdxCode": "KinmenCounty",
+          "aliases": ["金門"],
+          "center": [24.4493, 118.3767]
+        },
+        {
+          "name": "連江縣",
+          "tdxCode": "LienchiangCounty",
+          "aliases": ["連江", "馬祖", "馬祖列島"],
+          "center": [26.1505, 119.9499]
+        }
+      ]
+    }
+  ],
+  "categories": [
+    { "id": "markets", "name": "市集即時資訊", "shortName": "市集" },
+    { "id": "events", "name": "臨時活動 / 快閃店", "shortName": "活動快閃" },
+    { "id": "attractions", "name": "風景景點", "shortName": "景點" },
+    { "id": "family_hotels", "name": "親子飯店", "shortName": "親子飯店" },
+    { "id": "restaurants", "name": "餐廳及小吃美食", "shortName": "美食" }
+  ]
+}
