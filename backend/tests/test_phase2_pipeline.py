@@ -210,68 +210,92 @@ class TestSummarizerAndScrapers(unittest.TestCase):
                     200, json={"access_token": "mock-token", "expires_in": 3600}
                 )
             assert request.headers.get("authorization") == "Bearer mock-token"
-            if "/v2/Tourism/Activity" in str(request.url):
+            if "/Tourism/Event" in str(request.url):
                 return httpx.Response(
                     200,
-                    json=[
-                        {
-                            "ActivityID": "ACT-001",
-                            "ActivityName": "臺南府城文創市集",
-                            "City": "臺南市",
-                            "Address": "臺南市中西區中正路1號",
-                            "Location": "美術園區",
-                            "StartTime": "2027-01-09T10:00:00+08:00",
-                            "EndTime": "2027-01-10T18:00:00+08:00",
-                            "Description": "集合南台灣特色手作攤位與親子免費DIY體驗活動，歡迎毛孩同行。",
-                            "Position": {"PositionLat": 22.9908, "PositionLon": 120.2005},
-                            "WebsiteUrl": "https://tainan.example/market",
-                        }
-                    ],
+                    json={
+                        "value": [
+                            {
+                                "EventID": "ACT-001",
+                                "EventName": "臺南府城文創市集",
+                                "PostalAddress": {
+                                    "City": "臺南市",
+                                    "Town": "中西區",
+                                    "StreetAddress": "中正路1號",
+                                },
+                                "StartDateTime": "2027-01-09T10:00:00+08:00",
+                                "EndDateTime": "2027-01-10T18:00:00+08:00",
+                                "Description": "集合南台灣特色手作攤位與親子免費DIY體驗活動，歡迎毛孩同行。",
+                                "PositionLat": 22.9908,
+                                "PositionLon": 120.2005,
+                                "WebsiteUrl": "https://tainan.example/market",
+                            }
+                        ]
+                    },
                 )
-            if "/v2/Tourism/ScenicSpot" in str(request.url):
+            if "/Tourism/Attraction" in str(request.url):
                 return httpx.Response(
                     200,
-                    json=[
-                        {
-                            "ScenicSpotID": "SPOT-001",
-                            "ScenicSpotName": "臺北市陽明山國家公園",
-                            "City": "臺北市",
-                            "Address": "臺北市北投區竹子湖路1-20號",
-                            "OpenTime": "全天開放",
-                            "DescriptionDetail": "春季可賞櫻花與海芋花海，適合親子步道踏青。",
-                            "Position": {"PositionLat": 25.1942, "PositionLon": 121.5609},
-                        }
-                    ],
+                    json={
+                        "value": [
+                            {
+                                "AttractionID": "SPOT-001",
+                                "AttractionName": "臺北市陽明山國家公園",
+                                "PostalAddress": {
+                                    "City": "臺北市",
+                                    "Town": "北投區",
+                                    "StreetAddress": "竹子湖路1-20號",
+                                },
+                                "ServiceTimeInfo": "全天開放",
+                                "Description": "春季可賞櫻花與海芋花海，適合親子步道踏青。",
+                                "PositionLat": 25.1942,
+                                "PositionLon": 121.5609,
+                            }
+                        ]
+                    },
                 )
-            if "/v2/Tourism/Hotel" in str(request.url):
+            if "/Tourism/Hotel" in str(request.url):
                 return httpx.Response(
                     200,
-                    json=[
-                        {
-                            "HotelID": "HTL-001",
-                            "HotelName": "蘭城親子溫泉渡假飯店",
-                            "City": "宜蘭縣",
-                            "Address": "宜蘭縣宜蘭市民權路二段36號",
-                            "Description": "擁有大型兒童遊戲室、溫水戲水泳池與嬰兒床備品。",
-                            "Position": {"PositionLat": 24.754, "PositionLon": 121.75},
-                        }
-                    ],
+                    json={
+                        "value": [
+                            {
+                                "HotelID": "HTL-001",
+                                "HotelName": "蘭城親子溫泉渡假飯店",
+                                "PostalAddress": {
+                                    "City": "宜蘭縣",
+                                    "Town": "宜蘭市",
+                                    "StreetAddress": "民權路二段36號",
+                                },
+                                "Description": "擁有大型兒童遊戲室、溫水戲水泳池與嬰兒床備品。",
+                                "LowestPrice": 6800,
+                                "CeilingPrice": 12000,
+                                "PositionLat": 24.754,
+                                "PositionLon": 121.75,
+                            }
+                        ]
+                    },
                 )
-            if "/v2/Tourism/Restaurant" in str(request.url):
+            if "/Tourism/Restaurant" in str(request.url):
                 return httpx.Response(
                     200,
-                    json=[
-                        {
-                            "RestaurantID": "RES-001",
-                            "RestaurantName": "府城古早味小吃",
-                            "City": "臺南市",
-                            "Address": "臺南市中西區國華街二段10號",
-                            "Class": "地方特產",
-                            "OpenTime": "10:00-19:00",
-                            "Description": "百年老店招牌碗粿與虱目魚湯。",
-                            "Position": {"PositionLat": 22.992, "PositionLon": 120.197},
-                        }
-                    ],
+                    json={
+                        "value": [
+                            {
+                                "RestaurantID": "RES-001",
+                                "RestaurantName": "府城古早味小吃",
+                                "PostalAddress": {
+                                    "City": "臺南市",
+                                    "Town": "中西區",
+                                    "StreetAddress": "國華街二段10號",
+                                },
+                                "ServiceTimeInfo": "10:00-19:00",
+                                "Description": "百年老店招牌碗粿與虱目魚湯。",
+                                "PositionLat": 22.992,
+                                "PositionLon": 120.197,
+                            }
+                        ]
+                    },
                 )
             return httpx.Response(404)
 

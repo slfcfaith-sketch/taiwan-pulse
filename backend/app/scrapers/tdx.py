@@ -1,7 +1,9 @@
-"""TDX 觀光資訊 V2.0 API 爬蟲模組（景點、餐飲、親子飯店、活動）。
+"""TDX 觀光資訊 V2.0 OData API 爬蟲模組（景點、餐飲、親子飯店、活動）。
 
-嚴格使用 V2.0 API（不使用已下架的 V1.0），並透過 `.env` 中的
-`TDX_CLIENT_ID` 與 `TDX_CLIENT_SECRET` 取得 OAuth2 Access Token。
+嚴格採用交通部觀光署「觀光資料標準 V2.0」OData 端點：
+  `https://tdx.transportdata.tw/api/tourism/service/odata/V2/Tourism/{Event,Attraction,Hotel,Restaurant}`
+（不使用已於 2025/12/31 下架的舊版 V1.0 `/api/basic/v2/Tourism/*` 端點），
+並透過 `.env` 中的 `TDX_CLIENT_ID` 與 `TDX_CLIENT_SECRET` 取得 OAuth2 Access Token。
 """
 
 from __future__ import annotations
@@ -23,7 +25,9 @@ logger = logging.getLogger(__name__)
 TDX_TOKEN_URL = (
     "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token"
 )
-TDX_V2_TOURISM_BASE = "https://tdx.transportdata.tw/api/basic/v2/Tourism"
+TDX_V2_TOURISM_BASE = (
+    "https://tdx.transportdata.tw/api/tourism/service/odata/V2/Tourism"
+)
 
 _PLACEHOLDER_SECRETS = {
     "",
@@ -57,7 +61,6 @@ def _parse_iso_date(raw_value: Optional[str]) -> Optional[date]:
     if not text:
         return None
     try:
-        # 處理 2026-05-01T00:00:00+08:00 或 2026-05-01
         if "T" in text:
             return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
         return date.fromisoformat(text[:10])
@@ -75,10 +78,20 @@ def _parse_iso_date(raw_value: Optional[str]) -> Optional[date]:
     return None
 
 
-def _extract_tdx_coords(record: Dict[str, Any]) -> Tuple[Optional[float], Optional[float]]:
-    pos = record.get("Position") or {}
-    lat = pos.get("PositionLat")
-    lon = pos.get("PositionLon")
+def _clean_optional_str(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
+
+
+def _extract_coords(record: Dict[str, Any]) -> Tuple[Optional[float], Optional[float]]:
+    lat = record.get("PositionLat")
+    lon = record.get("PositionLon")
+    if lat is None or lon is None:
+        pos = record.get("Position") or {}
+        lat = pos.get("PositionLat")
+        lon = pos.get("PositionLon")
     try:
         lat_f = float(lat) if lat is not None else None
         lon_f = float(lon) if lon is not None else None
@@ -89,24 +102,80 @@ def _extract_tdx_coords(record: Dict[str, Any]) -> Tuple[Optional[float], Option
         return None, None
 
 
-def _extract_tdx_image(record: Dict[str, Any]) -> Optional[str]:
+def _extract_postal_address(
+    record: Dict[str, Any]
+) -> Tuple[Optional[str], Optional[str], Optional[str]]:
+    """從新版 V2.0 PostalAddress 擷取 (city, district, full_address)。"""
+    postal = record.get("PostalAddress")
+    if isinstance(postal, dict):
+        city = _clean_optional_str(postal.get("City"))
+        town = _clean_optional_str(postal.get("Town"))
+        street = _clean_optional_str(postal.get("StreetAddress"))
+        parts = [p for p in (city, town, street) if p]
+        full_addr = "".join(parts) if parts else None
+        return city, town, full_addr
+
+    # 兼容平鋪欄位
+    return (
+        _clean_optional_str(record.get("City")),
+        None,
+        _clean_optional_str(record.get("Address")),
+    )
+
+
+def _extract_image_url(record: Dict[str, Any]) -> Optional[str]:
+    images = record.get("Images")
+    if isinstance(images, list):
+        for img in images:
+            if isinstance(img, dict):
+                url = _clean_optional_str(img.get("URL") or img.get("Url"))
+                if url:
+                    return url
     pic = record.get("Picture") or {}
     for key in ("PictureUrl1", "PictureUrl2", "PictureUrl3"):
-        url = pic.get(key)
-        if url and isinstance(url, str) and url.strip():
-            return url.strip()
+        url = _clean_optional_str(pic.get(key))
+        if url:
+            return url
     return None
 
 
-def _clean_optional_str(value: Any) -> Optional[str]:
-    if value is None:
-        return None
-    text = str(value).strip()
-    return text or None
+def _extract_phone(record: Dict[str, Any]) -> Optional[str]:
+    phones = record.get("Telephones")
+    if isinstance(phones, list):
+        for item in phones:
+            if isinstance(item, dict):
+                tel = _clean_optional_str(item.get("Tel"))
+                if tel:
+                    ext = _clean_optional_str(item.get("Ext"))
+                    return f"{tel} #{ext}" if ext else tel
+    return _clean_optional_str(record.get("Phone"))
+
+
+def _extract_organizer(record: Dict[str, Any]) -> Optional[str]:
+    orgs = record.get("Organizations")
+    if isinstance(orgs, list):
+        names = [
+            _clean_optional_str(o.get("Name"))
+            for o in orgs
+            if isinstance(o, dict) and _clean_optional_str(o.get("Name"))
+        ]
+        if names:
+            return "、".join(n for n in names if n)[:180]
+    return _clean_optional_str(record.get("Organizer"))
+
+
+def _extract_first_url(record: Dict[str, Any], list_key: str) -> Optional[str]:
+    values = record.get(list_key)
+    if isinstance(values, list):
+        for val in values:
+            cleaned = _clean_optional_str(val)
+            if cleaned and cleaned.startswith("http"):
+                return cleaned
+    return None
 
 
 class TDXBaseScraper(BaseScraper):
-    """TDX V2.0 共用 OAuth2 驗證與查詢基底類別。"""
+    """TDX 觀光資料標準 V2.0 OData 共用 OAuth2 驗證與查詢基底類別。"""
 
     endpoint_path: str = ""
     _token_lock = threading.Lock()
@@ -118,8 +187,10 @@ class TDXBaseScraper(BaseScraper):
         *,
         client_id: Optional[str] = None,
         client_secret: Optional[str] = None,
-        top: int = 120,
-        city_tdx_code: Optional[str] = None,
+        top: int = 80,
+        city_filter: Optional[str] = None,
+        odata_filter: Optional[str] = None,
+        odata_orderby: Optional[str] = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
@@ -130,7 +201,9 @@ class TDXBaseScraper(BaseScraper):
             client_secret if client_secret is not None else settings.tdx_client_secret
         ).strip()
         self.top = top
-        self.city_tdx_code = city_tdx_code
+        self.city_filter = city_filter
+        self.odata_filter = odata_filter
+        self.odata_orderby = odata_orderby
 
     @classmethod
     def reset_token_cache(cls) -> None:
@@ -179,12 +252,20 @@ class TDXBaseScraper(BaseScraper):
     def fetch_tdx_records(self) -> List[Dict[str, Any]]:
         token = self.get_access_token()
         url = f"{TDX_V2_TOURISM_BASE}/{self.endpoint_path}"
-        if self.city_tdx_code:
-            url = f"{url}/{self.city_tdx_code}"
 
-        params: Dict[str, Any] = {"$format": "JSON"}
+        params: Dict[str, Any] = {}
         if self.top and self.top > 0:
             params["$top"] = self.top
+
+        filters: List[str] = []
+        if self.city_filter:
+            filters.append(f"PostalAddress/City eq '{self.city_filter}'")
+        if self.odata_filter:
+            filters.append(self.odata_filter)
+        if filters:
+            params["$filter"] = " and ".join(filters)
+        if self.odata_orderby:
+            params["$orderby"] = self.odata_orderby
 
         data = self.fetch_json(
             url,
@@ -192,80 +273,116 @@ class TDXBaseScraper(BaseScraper):
             headers={"Authorization": f"Bearer {token}"},
             skip_robots=True,
         )
+        if isinstance(data, dict) and isinstance(data.get("value"), list):
+            return data["value"]
         if isinstance(data, list):
             return data
         return []
 
 
 class TDXActivityScraper(TDXBaseScraper):
-    """TDX V2.0 觀光活動 API -> 分流寫入 events / markets。"""
+    """TDX V2.0 OData 活動 API (`/Tourism/Event`) -> 分流寫入 events / markets。"""
 
     source_name = "tdx_v2_activity"
-    endpoint_path = "Activity"
+    endpoint_path = "Event"
+
+    def __init__(self, *, only_upcoming: bool = True, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.only_upcoming = only_upcoming
 
     def fetch(self) -> List[ScrapedItem]:
         records = self.fetch_tdx_records()
         items: List[ScrapedItem] = []
 
         for rec in records:
-            name = _clean_optional_str(rec.get("ActivityName"))
+            name = _clean_optional_str(rec.get("EventName") or rec.get("ActivityName"))
             if not name:
                 continue
 
-            lat, lon = _extract_tdx_coords(rec)
-            start_dt = _parse_iso_date(rec.get("StartTime"))
-            end_dt = _parse_iso_date(rec.get("EndTime")) or start_dt
+            city, district, address = _extract_postal_address(rec)
+            lat, lon = _extract_coords(rec)
+            start_dt = _parse_iso_date(rec.get("StartDateTime") or rec.get("StartTime"))
+            end_dt = (
+                _parse_iso_date(rec.get("EndDateTime") or rec.get("EndTime"))
+                or start_dt
+            )
             description = _clean_optional_str(rec.get("Description"))
-            charge = _clean_optional_str(rec.get("Charge"))
-            website = _clean_optional_str(rec.get("WebsiteUrl"))
-            location = _clean_optional_str(rec.get("Location"))
-            address = _clean_optional_str(rec.get("Address"))
-            organizer = _clean_optional_str(rec.get("Organizer"))
+            fee_info = _clean_optional_str(rec.get("FeeInfo") or rec.get("Charge"))
+            is_free = rec.get("IsAccessibleForFree")
+            website = _clean_optional_str(rec.get("WebsiteUrl")) or _extract_first_url(
+                rec, "ReservationURLs"
+            )
+            organizer = _extract_organizer(rec)
 
             raw_tags = [
-                t
-                for t in (
-                    _clean_optional_str(rec.get("Class1")),
-                    _clean_optional_str(rec.get("Class2")),
-                )
-                if t
-            ]
+                str(t).strip()
+                for t in (rec.get("Tags") or [])
+                if str(t).strip()
+            ][:6]
+            if is_free == 1:
+                raw_tags.append("#免費入場")
+
             is_market = "市集" in name or any("市集" in t for t in raw_tags)
             category = "markets" if is_market else "events"
 
             extra: Dict[str, Any] = {"organizer": organizer}
             if category == "events":
                 requires_reg = bool(
-                    charge and any(k in charge for k in ("報名", "購票", "元", "收費"))
+                    is_free == 0
+                    or (
+                        fee_info
+                        and any(k in fee_info for k in ("報名", "購票", "元", "收費"))
+                    )
+                )
+                ticket_label = (
+                    fee_info
+                    or ("免費入場" if is_free == 1 else "依官方活動公告")
                 )
                 extra.update(
                     {
                         "requires_registration": requires_reg,
-                        "ticket_info": charge,
-                        "target_audience": "親子與大眾"
-                        if ("親子" in name or (description and "親子" in description))
-                        else "一般大眾",
+                        "ticket_info": ticket_label,
+                        "target_audience": _clean_optional_str(rec.get("Participant"))
+                        or (
+                            "親子與大眾"
+                            if ("親子" in name or (description and "親子" in description))
+                            else "一般大眾"
+                        ),
                     }
                 )
+
+            raw_start_str = _clean_optional_str(rec.get("StartDateTime"))
+            time_info = (
+                raw_start_str[11:16]
+                if raw_start_str and "T" in raw_start_str and len(raw_start_str) >= 16
+                else None
+            )
 
             items.append(
                 ScrapedItem(
                     category=category,  # type: ignore[arg-type]
                     name=name,
                     source_name=self.source_name,
-                    source_id=_clean_optional_str(rec.get("ActivityID")),
+                    source_id=_clean_optional_str(
+                        rec.get("EventID") or rec.get("ActivityID")
+                    ),
                     source_url=website,
-                    raw_city=_clean_optional_str(rec.get("City")),
-                    location_name=location,
+                    raw_city=city,
+                    district=district,
+                    location_name=_clean_optional_str(
+                        (rec.get("PostalAddress") or {}).get("StreetAddress")
+                        if isinstance(rec.get("PostalAddress"), dict)
+                        else rec.get("Location")
+                    ),
                     address=address,
                     latitude=lat,
                     longitude=lon,
                     raw_description=description,
                     tags=raw_tags,
-                    image_url=_extract_tdx_image(rec),
+                    image_url=_extract_image_url(rec),
                     start_date=start_dt,
                     end_date=end_dt,
-                    time_info=_clean_optional_str(rec.get("Cycle")),
+                    time_info=time_info,
                     extra=extra,
                 )
             )
@@ -274,60 +391,76 @@ class TDXActivityScraper(TDXBaseScraper):
 
 
 class TDXScenicSpotScraper(TDXBaseScraper):
-    """TDX V2.0 觀光景點 API -> attractions。"""
+    """TDX V2.0 OData 景點 API (`/Tourism/Attraction`) -> attractions。"""
 
     source_name = "tdx_v2_scenic_spot"
-    endpoint_path = "ScenicSpot"
+    endpoint_path = "Attraction"
 
     def fetch(self) -> List[ScrapedItem]:
         records = self.fetch_tdx_records()
         items: List[ScrapedItem] = []
 
         for rec in records:
-            name = _clean_optional_str(rec.get("ScenicSpotName"))
+            name = _clean_optional_str(
+                rec.get("AttractionName") or rec.get("ScenicSpotName")
+            )
             if not name:
                 continue
 
-            lat, lon = _extract_tdx_coords(rec)
+            city, district, address = _extract_postal_address(rec)
+            lat, lon = _extract_coords(rec)
             description = _clean_optional_str(
-                rec.get("DescriptionDetail") or rec.get("Description")
+                rec.get("Description") or rec.get("DescriptionDetail")
             )
             raw_tags = [
-                t
-                for t in (
-                    _clean_optional_str(rec.get("Class1")),
-                    _clean_optional_str(rec.get("Class2")),
-                    _clean_optional_str(rec.get("Class3")),
-                )
-                if t
-            ]
+                str(t).strip()
+                for t in (rec.get("Tags") or [])
+                if str(t).strip()
+            ][:6]
+            if rec.get("IsAccessibleForFree") == 1:
+                raw_tags.append("#免費入場")
+
             seasonal = None
-            if description:
-                for kw in ("櫻花", "桐花", "楓葉", "落羽松", "螢火蟲", "繡球花", "花海", "季節"):
-                    if kw in description:
-                        seasonal = f"含{kw}季節特色，出發前建議確認當季花況與開放資訊"
-                        break
+            corpus = f"{description or ''} {' '.join(raw_tags)}"
+            for kw in ("櫻花", "桐花", "賞楓", "楓葉", "落羽松", "螢火蟲", "繡球花", "花海", "雲海"):
+                if kw in corpus:
+                    seasonal = f"含{kw}季節特色，出發前建議確認當季景觀與開放資訊"
+                    break
+
+            ticket_info = _clean_optional_str(rec.get("FeeInfo") or rec.get("TicketInfo"))
+            if not ticket_info and rec.get("IsAccessibleForFree") == 1:
+                ticket_info = "免費參觀"
+
+            notes = _clean_optional_str(rec.get("Remarks")) or _clean_optional_str(
+                rec.get("ParkingInfo")
+            )
 
             items.append(
                 ScrapedItem(
                     category="attractions",
                     name=name,
                     source_name=self.source_name,
-                    source_id=_clean_optional_str(rec.get("ScenicSpotID")),
-                    source_url=_clean_optional_str(rec.get("WebsiteUrl")),
-                    raw_city=_clean_optional_str(rec.get("City")),
+                    source_id=_clean_optional_str(
+                        rec.get("AttractionID") or rec.get("ScenicSpotID")
+                    ),
+                    source_url=_clean_optional_str(rec.get("WebsiteUrl"))
+                    or _extract_first_url(rec, "ReservationURLs"),
+                    raw_city=city,
+                    district=district,
                     location_name=name,
-                    address=_clean_optional_str(rec.get("Address")),
+                    address=address,
                     latitude=lat,
                     longitude=lon,
                     raw_description=description,
                     tags=raw_tags,
-                    image_url=_extract_tdx_image(rec),
+                    image_url=_extract_image_url(rec),
                     extra={
-                        "opening_hours": _clean_optional_str(rec.get("OpenTime")),
-                        "ticket_info": _clean_optional_str(rec.get("TicketInfo")),
+                        "opening_hours": _clean_optional_str(
+                            rec.get("ServiceTimeInfo") or rec.get("OpenTime")
+                        ),
+                        "ticket_info": ticket_info,
                         "seasonal_highlights": seasonal,
-                        "notes": _clean_optional_str(rec.get("Remarks")),
+                        "notes": notes,
                     },
                 )
             )
@@ -336,7 +469,7 @@ class TDXScenicSpotScraper(TDXBaseScraper):
 
 
 class TDXHotelScraper(TDXBaseScraper):
-    """TDX V2.0 旅宿 API -> 篩選與標記親子飯店寫入 family_hotels。"""
+    """TDX V2.0 OData 旅宿 API (`/Tourism/Hotel`) -> family_hotels。"""
 
     source_name = "tdx_v2_family_hotel"
     endpoint_path = "Hotel"
@@ -354,28 +487,45 @@ class TDXHotelScraper(TDXBaseScraper):
             if not name:
                 continue
 
+            city, district, address = _extract_postal_address(rec)
             description = _clean_optional_str(rec.get("Description"))
             service_info = _clean_optional_str(rec.get("ServiceInfo"))
-            spec = _clean_optional_str(rec.get("Spec"))
-            grade = _clean_optional_str(rec.get("Grade"))
-            hotel_class = _clean_optional_str(rec.get("Class"))
+            room_info = _clean_optional_str(rec.get("RoomInfo"))
 
             combined = " ".join(
                 part
-                for part in (name, description, service_info, spec, hotel_class)
+                for part in (name, description, service_info, room_info)
                 if part
             )
             is_family_match = any(kw in combined for kw in _FAMILY_HOTEL_KEYWORDS)
             if self.only_family_friendly and not is_family_match:
                 continue
 
-            lat, lon = _extract_tdx_coords(rec)
-            raw_tags = [t for t in (hotel_class, grade) if t]
+            lat, lon = _extract_coords(rec)
+            lowest = rec.get("LowestPrice")
+            ceiling = rec.get("CeilingPrice")
+            min_price = int(lowest) if isinstance(lowest, (int, float)) and lowest > 0 else None
+            max_price = int(ceiling) if isinstance(ceiling, (int, float)) and ceiling > 0 else None
+
+            if min_price and max_price:
+                price_range = f"NT$ {min_price:,} – {max_price:,} / 晚"
+            elif min_price:
+                price_range = f"NT$ {min_price:,} 起 / 晚"
+            else:
+                price_range = "依房型與淡旺季公告"
+
+            raw_tags: List[str] = []
             if is_family_match:
                 raw_tags.append("#親子友善")
+            stars = rec.get("HotelStars")
+            if isinstance(stars, int) and stars > 0:
+                raw_tags.append(f"#{stars}星級旅宿")
+            if rec.get("TaiwanHost") == 1:
+                raw_tags.append("#好客民宿")
 
-            website = _clean_optional_str(rec.get("WebsiteUrl"))
-            price_range = spec if spec and len(spec) <= 80 else "依房型與淡旺季公告"
+            website = _clean_optional_str(rec.get("WebsiteUrl")) or _extract_first_url(
+                rec, "ReservationURLs"
+            )
 
             items.append(
                 ScrapedItem(
@@ -384,19 +534,22 @@ class TDXHotelScraper(TDXBaseScraper):
                     source_name=self.source_name,
                     source_id=_clean_optional_str(rec.get("HotelID")),
                     source_url=website,
-                    raw_city=_clean_optional_str(rec.get("City")),
+                    raw_city=city,
+                    district=district,
                     location_name=name,
-                    address=_clean_optional_str(rec.get("Address")),
+                    address=address,
                     latitude=lat,
                     longitude=lon,
                     raw_description=description or service_info,
                     tags=raw_tags,
-                    image_url=_extract_tdx_image(rec),
+                    image_url=_extract_image_url(rec),
                     extra={
                         "family_facility_tags": [],
                         "price_range": price_range,
+                        "min_price": min_price,
+                        "max_price": max_price,
                         "booking_url": website,
-                        "phone": _clean_optional_str(rec.get("Phone")),
+                        "phone": _extract_phone(rec),
                     },
                 )
             )
@@ -405,7 +558,7 @@ class TDXHotelScraper(TDXBaseScraper):
 
 
 class TDXRestaurantScraper(TDXBaseScraper):
-    """TDX V2.0 餐飲 API -> restaurants。"""
+    """TDX V2.0 OData 餐飲 API (`/Tourism/Restaurant`) -> restaurants。"""
 
     source_name = "tdx_v2_restaurant"
     endpoint_path = "Restaurant"
@@ -419,18 +572,35 @@ class TDXRestaurantScraper(TDXBaseScraper):
             if not name:
                 continue
 
-            lat, lon = _extract_tdx_coords(rec)
-            address = _clean_optional_str(rec.get("Address"))
-            cuisine_type = _clean_optional_str(rec.get("Class"))
+            city, district, address = _extract_postal_address(rec)
+            lat, lon = _extract_coords(rec)
             description = _clean_optional_str(rec.get("Description"))
 
-            if lat is not None and lon is not None:
-                map_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
-            else:
-                query = quote_plus(f"{name} {address or ''}".strip())
-                map_url = f"https://www.google.com/maps/search/?api=1&query={query}"
+            map_url = _extract_first_url(rec, "MapURLs")
+            if not map_url:
+                if lat is not None and lon is not None:
+                    map_url = (
+                        f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
+                    )
+                else:
+                    query = quote_plus(f"{name} {address or ''}".strip())
+                    map_url = (
+                        f"https://www.google.com/maps/search/?api=1&query={query}"
+                    )
 
-            raw_tags = [cuisine_type] if cuisine_type else []
+            website = (
+                _clean_optional_str(rec.get("WebsiteUrl"))
+                or _extract_first_url(rec, "ReservationURLs")
+                or map_url
+            )
+            features = [
+                str(f).strip()
+                for f in (rec.get("RestaurantFeatures") or [])
+                if str(f).strip()
+            ]
+            cuisine_type = _clean_optional_str(rec.get("Class")) or (
+                "、".join(features[:2]) if features else "在地餐飲美食"
+            )
 
             items.append(
                 ScrapedItem(
@@ -438,21 +608,24 @@ class TDXRestaurantScraper(TDXBaseScraper):
                     name=name,
                     source_name=self.source_name,
                     source_id=_clean_optional_str(rec.get("RestaurantID")),
-                    source_url=_clean_optional_str(rec.get("WebsiteUrl")) or map_url,
-                    raw_city=_clean_optional_str(rec.get("City")),
+                    source_url=website,
+                    raw_city=city,
+                    district=district,
                     location_name=name,
                     address=address,
                     latitude=lat,
                     longitude=lon,
                     raw_description=description,
-                    tags=raw_tags,
-                    image_url=_extract_tdx_image(rec),
+                    tags=features[:4],
+                    image_url=_extract_image_url(rec),
                     extra={
                         "cuisine_type": cuisine_type,
-                        "opening_hours": _clean_optional_str(rec.get("OpenTime")),
+                        "opening_hours": _clean_optional_str(
+                            rec.get("ServiceTimeInfo") or rec.get("OpenTime")
+                        ),
                         "signature_dishes": [],
                         "map_url": map_url,
-                        "phone": _clean_optional_str(rec.get("Phone")),
+                        "phone": _extract_phone(rec),
                     },
                 )
             )
