@@ -19,11 +19,12 @@ const DEFAULT_FEATURED_TAGS = [
   "#親子友善",
   "#室內備案",
   "#免費入場",
+  "#戶外露營",
+  "#合法露營場",
   "#文創手作",
   "#自然景觀",
   "#在地美食",
   "#期間限定",
-  "#戲水泡湯",
 ];
 
 interface RegionFilterBarProps {

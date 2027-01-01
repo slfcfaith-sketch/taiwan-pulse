@@ -176,6 +176,21 @@ class Restaurant(LocationContentMixin, Base):
     phone: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
 
 
+class Campground(LocationContentMixin, Base):
+    """6. 露營營區（交通部觀光署合法露營場開放資料）。"""
+
+    __tablename__ = "campgrounds"
+
+    operating_status: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    legal_status: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    in_indigenous_area: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False
+    )
+    established_info: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    map_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    phone: Mapped[Optional[str]] = mapped_column(String(60), nullable=True)
+
+
 class LineSubscription(Base):
     """6. LINE 訂閱設定（預留表，供日後每週五推播模組啟用）。"""
 

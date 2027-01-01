@@ -193,6 +193,7 @@
     { "id": "events", "name": "臨時活動 / 快閃店", "shortName": "活動快閃" },
     { "id": "attractions", "name": "風景景點", "shortName": "景點" },
     { "id": "family_hotels", "name": "親子飯店", "shortName": "親子飯店" },
-    { "id": "restaurants", "name": "餐廳及小吃美食", "shortName": "美食" }
+    { "id": "restaurants", "name": "餐廳及小吃美食", "shortName": "美食" },
+    { "id": "campgrounds", "name": "露營營區", "shortName": "露營營區" }
   ]
 }

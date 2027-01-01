@@ -1,6 +1,7 @@
 from .base import Base, SessionLocal, engine, get_db, init_db
 from .models import (
     Attraction,
+    Campground,
     CrawlerLog,
     Event,
     FamilyHotel,
@@ -13,6 +14,7 @@ from .models import (
 __all__ = [
     "Attraction",
     "Base",
+    "Campground",
     "CrawlerLog",
     "Event",
     "FamilyHotel",

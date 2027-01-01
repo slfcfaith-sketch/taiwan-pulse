@@ -6,6 +6,7 @@ import {
   Clock,
   ExternalLink,
   MapPin,
+  ShieldCheck,
   Sparkles,
   Tag,
   Ticket,
@@ -67,6 +68,13 @@ export function ItemCard({
               週末／連假
             </span>
           )}
+          {item.category === "campgrounds" &&
+            item.details.legal_status?.includes("符合") && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-semibold text-green-800 ring-1 ring-green-200">
+                <ShieldCheck className="h-3 w-3" />
+                合法營地
+              </span>
+            )}
         </div>
         <span className="text-[11px] font-medium text-ink-400">
           {formatSourceLabel(item.source_name)}

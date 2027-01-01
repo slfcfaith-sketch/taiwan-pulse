@@ -12,6 +12,7 @@ CategoryType = Literal[
     "attractions",
     "family_hotels",
     "restaurants",
+    "campgrounds",
 ]
 
 

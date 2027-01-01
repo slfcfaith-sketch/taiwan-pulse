@@ -106,6 +106,10 @@ KEYWORD_TAG_RULES: List[Tuple[str, Tuple[str, ...]]] = [
         "#期間限定",
         ("快閃", "期間限定", "限定", "聯名", "特展", "主題展"),
     ),
+    (
+        "#戶外露營",
+        ("露營", "營區", "營地", "帳篷", "露營車", "豪華露營", "免裝備", "星空露營"),
+    ),
 ]
 
 # 親子飯店專屬設施關鍵字
@@ -125,6 +129,7 @@ CATEGORY_DEFAULT_TAGS: Dict[str, str] = {
     "attractions": "#風景景點",
     "family_hotels": "#親子住宿",
     "restaurants": "#台灣美食",
+    "campgrounds": "#戶外露營",
 }
 
 _WHITESPACE_RE = re.compile(r"\s+")

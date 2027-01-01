@@ -157,6 +157,36 @@ CREATE TABLE IF NOT EXISTS restaurants (
 );
 CREATE INDEX IF NOT EXISTS idx_restaurants_region_city_active ON restaurants (region, city, is_active);
 
+-- 5.5 露營營區（交通部觀光署合法露營場資料）
+CREATE TABLE IF NOT EXISTS campgrounds (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    name               VARCHAR(255) NOT NULL,
+    region             VARCHAR(10)  NOT NULL,
+    city               VARCHAR(20)  NOT NULL,
+    district           VARCHAR(30),
+    location_name      VARCHAR(255),
+    address            VARCHAR(500),
+    latitude           FLOAT,
+    longitude          FLOAT,
+    operating_status   VARCHAR(50),
+    legal_status       VARCHAR(100),
+    in_indigenous_area BOOLEAN      NOT NULL DEFAULT 0,
+    established_info   VARCHAR(255),
+    map_url            TEXT,
+    phone              VARCHAR(60),
+    summary            VARCHAR(255),
+    tags               JSON         NOT NULL DEFAULT '[]',
+    image_url          TEXT,
+    source_name        VARCHAR(64)  NOT NULL,
+    source_id          VARCHAR(128),
+    source_url         TEXT,
+    is_active          BOOLEAN      NOT NULL DEFAULT 1,
+    content_hash       VARCHAR(64)  NOT NULL UNIQUE,
+    created_at         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_campgrounds_region_city_active ON campgrounds (region, city, is_active);
+
 -- 6. LINE 訂閱設定（預留表）
 CREATE TABLE IF NOT EXISTS line_subscriptions (
     line_user_id       VARCHAR(64) PRIMARY KEY,

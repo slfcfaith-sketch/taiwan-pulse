@@ -29,6 +29,7 @@ from sqlalchemy import func, select  # noqa: E402
 from app.db.base import SessionLocal, init_db  # noqa: E402
 from app.db.models import (  # noqa: E402
     Attraction,
+    Campground,
     Event,
     FamilyHotel,
     HolidayCalendar,
@@ -44,6 +45,7 @@ from app.scrapers import (  # noqa: E402
     TDXHotelScraper,
     TDXRestaurantScraper,
     TDXScenicSpotScraper,
+    TaiwanCampgroundScraper,
     TaiwanHolidayCalendarScraper,
 )
 from app.services.pipeline import DataPipelineRunner  # noqa: E402
@@ -60,6 +62,7 @@ def build_scrapers(mode: str, limit: int) -> List[BaseScraper]:
         TDXScenicSpotScraper(top=limit),
         TDXHotelScraper(top=limit, only_family_friendly=False),
         TDXRestaurantScraper(top=limit),
+        TaiwanCampgroundScraper(max_items=max(limit, 120)),
     ]
 
     if mode == "daily":
@@ -68,6 +71,8 @@ def build_scrapers(mode: str, limit: int) -> List[BaseScraper]:
         return weekly_scrapers
     if mode == "iculture":
         return [ICultureScraper(max_items_per_category=min(limit, 80))]
+    if mode == "campgrounds":
+        return [TaiwanCampgroundScraper(max_items=max(limit, 120))]
     if mode == "tdx":
         return [
             TDXActivityScraper(top=limit),
@@ -89,7 +94,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="執行 Taiwan Pulse 資料蒐集管線")
     parser.add_argument(
         "--mode",
-        choices=["all", "daily", "weekly", "iculture", "tdx", "markets", "calendar"],
+        choices=[
+            "all",
+            "daily",
+            "weekly",
+            "iculture",
+            "tdx",
+            "markets",
+            "campgrounds",
+            "calendar",
+        ],
         default="all",
         help="要執行的資料來源群組（預設：all）",
     )
@@ -158,6 +172,9 @@ def main() -> None:
             ),
             "restaurants (active)": db.scalar(
                 select(func.count(Restaurant.id)).where(Restaurant.is_active.is_(True))
+            ),
+            "campgrounds (active)": db.scalar(
+                select(func.count(Campground.id)).where(Campground.is_active.is_(True))
             ),
             "holiday_calendar (days)": db.scalar(
                 select(func.count(HolidayCalendar.calendar_date))

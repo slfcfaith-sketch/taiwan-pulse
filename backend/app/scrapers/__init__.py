@@ -1,4 +1,5 @@
 from .base import BaseScraper
+from .campgrounds import TaiwanCampgroundScraper
 from .holiday_calendar import TaiwanHolidayCalendarScraper
 from .iculture import ICultureScraper
 from .markets import BaseMarketScraper, Huashan1914Scraper, Pier2Scraper
@@ -39,5 +40,6 @@ __all__ = [
     "TDXHotelScraper",
     "TDXRestaurantScraper",
     "TDXScenicSpotScraper",
+    "TaiwanCampgroundScraper",
     "TaiwanHolidayCalendarScraper",
 ]

@@ -10,6 +10,7 @@ import {
   MapPin,
   Navigation,
   Phone,
+  ShieldCheck,
   Sparkles,
   Tag,
   Ticket,
@@ -246,6 +247,31 @@ export function DetailDrawer({ item, onClose }: DetailDrawerProps) {
                   <div className="text-ink-900">
                     {item.details.seasonal_highlights}
                   </div>
+                </div>
+              </div>
+            )}
+
+            {item.details.legal_status && (
+              <div className="flex items-start gap-2.5 text-sm">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-green-700" />
+                <div>
+                  <div className="text-xs text-ink-400">露營場法規與營業狀態</div>
+                  <div className="font-semibold text-green-800">
+                    {item.details.legal_status}
+                    {item.details.operating_status
+                      ? `（${item.details.operating_status}）`
+                      : ""}
+                  </div>
+                  {item.details.in_indigenous_area && (
+                    <div className="mt-0.5 text-xs text-ink-500">
+                      位於原住民地區山林景觀帶
+                    </div>
+                  )}
+                  {item.details.established_info && (
+                    <div className="mt-0.5 text-xs text-ink-500">
+                      {item.details.established_info}
+                    </div>
+                  )}
                 </div>
               </div>
             )}

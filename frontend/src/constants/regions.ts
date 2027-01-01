@@ -9,7 +9,8 @@ export type CategoryId =
   | "events"
   | "attractions"
   | "family_hotels"
-  | "restaurants";
+  | "restaurants"
+  | "campgrounds";
 
 export interface MapView {
   center: [number, number];

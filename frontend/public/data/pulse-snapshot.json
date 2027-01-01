@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:37:28.006103+00:00",
+  "generated_at": "2027-01-01T11:04:50.393793+00:00",
   "health": {
     "status": "ok",
     "counts": {
@@ -7,10 +7,11 @@
       "events": 120,
       "attractions": 60,
       "family_hotels": 60,
-      "restaurants": 60
+      "restaurants": 60,
+      "campgrounds": 160
     },
-    "total_active_items": 303,
-    "last_crawl_at": "2027-01-01T10:37:16.821682"
+    "total_active_items": 463,
+    "last_crawl_at": "2027-01-01T11:04:35.351075"
   },
   "weekend_picks": {
     "window": {
@@ -4327,6 +4328,144 @@
       "updated_at": "2027-01-01T10:37:04.899344"
     },
     {
+      "id": 1,
+      "category": "campgrounds",
+      "name": "1-2號營地",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "魚池鄉",
+      "location_name": "1-2號營地",
+      "address": "南投縣魚池鄉東池村文武巷1-2號",
+      "latitude": 23.8836216,
+      "longitude": 120.9401302,
+      "summary": "位於南投縣魚池鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140917。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.easycamp.com.tw/Store_2505.html",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140917",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.8836216,120.9401302",
+        "phone": "968335496"
+      },
+      "updated_at": "2027-01-01T11:04:35.343355"
+    },
+    {
+      "id": 114,
+      "category": "campgrounds",
+      "name": "1233放空露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "六龜區",
+      "location_name": "1233放空露營區",
+      "address": "高雄市六龜區裕農路81巷",
+      "latitude": 23.0727129198192,
+      "longitude": 120.677881576634,
+      "summary": "位於高雄市六龜區之符合相關法規露營場，營業狀態：營業中，1140701。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.0727129198192,120.677881576634",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140701",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.0727129198192,120.677881576634",
+        "phone": "928721425 / 928721425"
+      },
+      "updated_at": "2027-01-01T11:04:35.343446"
+    },
+    {
+      "id": 122,
+      "category": "campgrounds",
+      "name": "ARCADIA覓秘 · 午憩(小人國休閒農場)",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "龍潭區",
+      "location_name": "ARCADIA覓秘 · 午憩(小人國休閒農場)",
+      "address": "高原路980號",
+      "latitude": 24.8338316760888,
+      "longitude": 121.184596224215,
+      "summary": "位於桃園市龍潭區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.8338316760888,121.184596224215",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.8338316760888,121.184596224215",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343452"
+    },
+    {
+      "id": 13,
+      "category": "campgrounds",
+      "name": "CaVa休閒露營區",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "復興區",
+      "location_name": "CaVa休閒露營區",
+      "address": "桃園市復興區羅浮里高坡16-10號",
+      "latitude": 24.76894,
+      "longitude": 121.355555,
+      "summary": "位於桃園市復興區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1131007。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://ca-va.weebly.com",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1131007",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.76894,121.355555",
+        "phone": "937098227"
+      },
+      "updated_at": "2027-01-01T11:04:35.343365"
+    },
+    {
       "id": 48,
       "category": "family_hotels",
       "name": "Hemma俬宅",
@@ -4358,6 +4497,143 @@
         "phone": "(049)2803988"
       },
       "updated_at": "2027-01-01T10:37:12.276703"
+    },
+    {
+      "id": 30,
+      "category": "campgrounds",
+      "name": "Kiwi休閒露營區",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "復興區",
+      "location_name": "Kiwi休閒露營區",
+      "address": "桃園市復興區羅浮里高坡16-6號",
+      "latitude": 24.769978,
+      "longitude": 121.355446,
+      "summary": "位於桃園市復興區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1130311。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://kiwicamping.weebly.com",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1130311",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.769978,121.355446",
+        "phone": "989344266"
+      },
+      "updated_at": "2027-01-01T11:04:35.343380"
+    },
+    {
+      "id": 9,
+      "category": "campgrounds",
+      "name": "OâGLAMPING墾丁貓鼻頭露營莊園",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "恆春鎮",
+      "location_name": "OâGLAMPING墾丁貓鼻頭露營莊園",
+      "address": "94645屏東縣恆春鎮下泉路90號",
+      "latitude": 21.9244878423764,
+      "longitude": 120.736044015762,
+      "summary": "位於屏東縣恆春鎮之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.oglamping.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=21.9244878423764,120.736044015762",
+        "phone": "88866669 / 911430688"
+      },
+      "updated_at": "2027-01-01T11:04:35.343362"
+    },
+    {
+      "id": 20,
+      "category": "campgrounds",
+      "name": "七口灶休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "草屯鎮",
+      "location_name": "七口灶休閒農場",
+      "address": "南投縣草屯鎮富頂路股坑巷13-88號",
+      "latitude": 23.9551972,
+      "longitude": 120.7331616,
+      "summary": "位於南投縣草屯鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/7ks2015/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.9551972,120.7331616",
+        "phone": "423593968 / 972886913"
+      },
+      "updated_at": "2027-01-01T11:04:35.343371"
+    },
+    {
+      "id": 31,
+      "category": "campgrounds",
+      "name": "七美月鯉灣露營區",
+      "region": "離島",
+      "city": "澎湖縣",
+      "district": "七美鄉",
+      "location_name": "七美月鯉灣露營區",
+      "address": "南港村尖山腳22-1號",
+      "latitude": 23.1966250937805,
+      "longitude": 119.429661438831,
+      "summary": "位於澎湖縣七美鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.1966250937805,119.429661438831",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.1966250937805,119.429661438831",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343381"
     },
     {
       "id": 10,
@@ -4424,6 +4700,40 @@
         "phone": "(04)7228221"
       },
       "updated_at": "2027-01-01T10:37:12.268650"
+    },
+    {
+      "id": 43,
+      "category": "campgrounds",
+      "name": "三富休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "location_name": "三富休閒農場",
+      "address": "宜蘭縣冬山鄉新寮二路161巷88號",
+      "latitude": 24.617374,
+      "longitude": 121.754694,
+      "summary": "位於宜蘭縣冬山鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.617374,121.754694",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.617374,121.754694",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343390"
     },
     {
       "id": 19,
@@ -4524,6 +4834,278 @@
       "updated_at": "2027-01-01T10:37:16.818792"
     },
     {
+      "id": 2,
+      "category": "campgrounds",
+      "name": "中正露營區",
+      "region": "中部",
+      "city": "台中市",
+      "district": "北屯區",
+      "location_name": "中正露營區",
+      "address": "北屯區北坑巷113號旁",
+      "latitude": 24.1763815215113,
+      "longitude": 120.78338768404,
+      "summary": "位於台中市北屯區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/tcc.scout.campside/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.1763815215113,120.78338768404",
+        "phone": "422390685"
+      },
+      "updated_at": "2027-01-01T11:04:35.343356"
+    },
+    {
+      "id": 21,
+      "category": "campgrounds",
+      "name": "中華民國農會休閒綜合農牧場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "外埔區",
+      "location_name": "中華民國農會休閒綜合農牧場",
+      "address": "二崁路700號",
+      "latitude": 24.329333,
+      "longitude": 120.620583,
+      "summary": "位於台中市外埔區之符合相關法規露營場，營業狀態：營業中，1070717。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.agb.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1070717",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.329333,120.620583",
+        "phone": "426805581"
+      },
+      "updated_at": "2027-01-01T11:04:35.343371"
+    },
+    {
+      "id": 18,
+      "category": "campgrounds",
+      "name": "九九莊園休閒農場",
+      "region": "中部",
+      "city": "雲林縣",
+      "district": "斗六市",
+      "location_name": "九九莊園休閒農場",
+      "address": "斗六市十三南路55-2號",
+      "latitude": 23.7433,
+      "longitude": 120.5654,
+      "summary": "位於雲林縣斗六市之符合相關法規露營場，營業狀態：營業中，1100318。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.7433,120.5654",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1100318",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.7433,120.5654",
+        "phone": "055518889,055514888"
+      },
+      "updated_at": "2027-01-01T11:04:35.343369"
+    },
+    {
+      "id": 47,
+      "category": "campgrounds",
+      "name": "九斗休閒農場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "新屋區",
+      "location_name": "九斗休閒農場",
+      "address": "桃園市新屋區五谷路205號",
+      "latitude": 24.96091969,
+      "longitude": 121.1289554,
+      "summary": "位於桃園市新屋區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.farm99.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.96091969,121.1289554",
+        "phone": "986065371"
+      },
+      "updated_at": "2027-01-01T11:04:35.343393"
+    },
+    {
+      "id": 160,
+      "category": "campgrounds",
+      "name": "五福畊讀休閒農場(暫停營業)",
+      "region": "中部",
+      "city": "台中市",
+      "district": "東勢區",
+      "location_name": "五福畊讀休閒農場(暫停營業)",
+      "address": null,
+      "latitude": 24.19132425,
+      "longitude": 120.8436841,
+      "summary": "位於台中市東勢區之符合相關法規露營場，營業狀態：營業中，1070718。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.19132425,120.8436841",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1070718",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.19132425,120.8436841",
+        "phone": "963038449"
+      },
+      "updated_at": "2027-01-01T11:04:35.343482"
+    },
+    {
+      "id": 10,
+      "category": "campgrounds",
+      "name": "亮山川休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "萬里區",
+      "location_name": "亮山川休閒農場",
+      "address": "中福路1之3號",
+      "latitude": 25.165423287814,
+      "longitude": 121.670742792875,
+      "summary": "位於新北市萬里區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://landsandstream.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.165423287814,121.670742792875",
+        "phone": "224921130"
+      },
+      "updated_at": "2027-01-01T11:04:35.343363"
+    },
+    {
+      "id": 58,
+      "category": "campgrounds",
+      "name": "仁山逸境露營場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "location_name": "仁山逸境露營場",
+      "address": "宜蘭縣冬山鄉中山村新寮路225號",
+      "latitude": 24.6302069033717,
+      "longitude": 121.751929224848,
+      "summary": "位於宜蘭縣冬山鄉之符合相關法規露營場，營業狀態：營業中，1140612。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.6302069033717,121.751929224848",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140612",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.6302069033717,121.751929224848",
+        "phone": "963077420"
+      },
+      "updated_at": "2027-01-01T11:04:35.343402"
+    },
+    {
+      "id": 127,
+      "category": "campgrounds",
+      "name": "以琳露營地",
+      "region": "南部",
+      "city": "台南市",
+      "district": "玉井區",
+      "location_name": "以琳露營地",
+      "address": "台南市玉井區三埔里三埔85號",
+      "latitude": 23.089233,
+      "longitude": 120.477669,
+      "summary": "位於台南市玉井區之符合相關法規露營場，營業狀態：營業中，1130918。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.089233,120.477669",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130918",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.089233,120.477669",
+        "phone": "65742510"
+      },
+      "updated_at": "2027-01-01T11:04:35.343456"
+    },
+    {
       "id": 40,
       "category": "family_hotels",
       "name": "何留民宿",
@@ -4555,6 +5137,41 @@
         "phone": "0910816582"
       },
       "updated_at": "2027-01-01T10:37:12.274466"
+    },
+    {
+      "id": 5,
+      "category": "campgrounds",
+      "name": "余家露營區",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "池上鄉",
+      "location_name": "余家露營區",
+      "address": "慶豐村1鄰慶豐3號",
+      "latitude": 23.113563,
+      "longitude": 121.235772,
+      "summary": "位於台東縣池上鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1150303。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/YuJiaTianYuanMinSu/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1150303",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.113563,121.235772",
+        "phone": "922067667"
+      },
+      "updated_at": "2027-01-01T11:04:35.343358"
     },
     {
       "id": 7,
@@ -4994,6 +5611,40 @@
       "updated_at": "2027-01-01T10:37:16.818781"
     },
     {
+      "id": 27,
+      "category": "campgrounds",
+      "name": "六堆園區露營區",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "內埔鄉",
+      "location_name": "六堆園區露營區",
+      "address": "信義路588號",
+      "latitude": 22.6618188896902,
+      "longitude": 120.556685327003,
+      "summary": "位於屏東縣內埔鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://thcdc.hakka.gov.tw/8268/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.6618188896902,120.556685327003",
+        "phone": "87230100"
+      },
+      "updated_at": "2027-01-01T11:04:35.343378"
+    },
+    {
       "id": 34,
       "category": "family_hotels",
       "name": "凱悅會館",
@@ -5161,6 +5812,40 @@
       "updated_at": "2027-01-01T10:37:16.818790"
     },
     {
+      "id": 35,
+      "category": "campgrounds",
+      "name": "劍湖山世界",
+      "region": "中部",
+      "city": "雲林縣",
+      "district": "古坑鄉",
+      "location_name": "劍湖山世界",
+      "address": "雲林縣古坑鄉67號",
+      "latitude": 23.62057932,
+      "longitude": 120.5783401,
+      "summary": "位於雲林縣古坑鄉之符合相關法規露營場，營業狀態：營業中，931013。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.62057932,120.5783401",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "931013",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.62057932,120.5783401",
+        "phone": "55825789"
+      },
+      "updated_at": "2027-01-01T11:04:35.343384"
+    },
+    {
       "id": 42,
       "category": "restaurants",
       "name": "北合活魚餐廳",
@@ -5224,6 +5909,40 @@
         "phone": "(08)8613830"
       },
       "updated_at": "2027-01-01T10:37:12.264387"
+    },
+    {
+      "id": 12,
+      "category": "campgrounds",
+      "name": "南園清心園林休閒農場",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "新埔鎮",
+      "location_name": "南園清心園林休閒農場",
+      "address": "新埔鎮照門里6鄰九芎湖32號",
+      "latitude": 24.868163,
+      "longitude": 121.104262,
+      "summary": "位於新竹縣新埔鎮之符合相關法規露營場，營業狀態：營業中，1081111。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://ezgo.coa.gov.tw/zh-TW/Front/Agri/Detail/145",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1081111",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.868163,121.104262",
+        "phone": "35890011"
+      },
+      "updated_at": "2027-01-01T11:04:35.343364"
     },
     {
       "id": 43,
@@ -5304,6 +6023,41 @@
       "updated_at": "2027-01-01T10:37:12.277353"
     },
     {
+      "id": 124,
+      "category": "campgrounds",
+      "name": "卜谷嵐露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "那瑪夏區",
+      "location_name": "卜谷嵐露營區",
+      "address": "高雄市那瑪夏區瑪雅里平和巷13號",
+      "latitude": 23.231407979035,
+      "longitude": 120.697957538471,
+      "summary": "位於高雄市那瑪夏區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1141217。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.231407979035,120.697957538471",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1141217",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.231407979035,120.697957538471",
+        "phone": "76701006 / 937747775"
+      },
+      "updated_at": "2027-01-01T11:04:35.343454"
+    },
+    {
       "id": 10,
       "category": "attractions",
       "name": "合歡山國家森林遊樂區",
@@ -5340,6 +6094,74 @@
         "notes": "小型車：25元，週一～週四(不含例假日及國定假日)汽車(每半小時)25元。重機「250cc以上」(每半小時)25元，當日最高上限300元。116年元旦起武嶺、合歡山停車場單日上限900元。停車有15分鐘內免費之緩衝措施，停車場採取柵欄式管控進出，汽車以車牌辨識，於自動繳費機繳費後離場。汽車採用AI動態影像辨識進出場。重機採用後車牌辨識入場，無需掃描QR Code，但需停放於指定辨識區域內，但請避免因置物箱影響辨識。因應大雪濃霧時，汽車、重機皆維持正常辨識與繳費流程，如遇極端惡劣天候則另行公告處理。付款方式各停車場如下：合歡山山莊、武嶺、大昆陽：悠遊卡、一卡通、現金、多元支付(Linepay、街口支付、台灣PAY、悠遊付、拍錢包、全支付、全盈PAY)，及線上信用卡支付繳費。小昆陽：悠遊卡、一卡通與大昆陽通用繳費機功能互相可使用。現金僅接受幣別為：10元、50元、100元。機車：20元，排氣量c.c.≦250之機車，每次20元。昆陽停車場，機車以投幣20元(10元兩枚)入場，離場無須再次繳費武嶺停車場，機車可直接入場，離場時可使用悠遊卡、一卡通或投幣20元(10元兩枚)。現金僅接受幣別為：5元、10元。小型車：30元，週五～週日(含例假日)及國定假日，汽車(每半小時)30元。重機「250cc以上」(每半小時)30元，當日最高上限300元。116年元旦起武嶺、合歡山停車場單日上限900元。停車有15分鐘內免費之緩衝措施，停車場採取柵欄式管控進出，汽車以車牌辨識，於自動繳費機繳費後離場。汽車採用AI動態影像辨識進出場。重機採用後車牌辨識入場，無需掃描QR Code，但需停放於指定辨識區域內，但請避免因置物箱影響辨識。因應大雪濃霧時，汽車、重機皆維持正常辨識與繳費流程，如遇極端惡劣天候則另行公告處理。付款方式各停車場如下：合歡山山莊、武嶺、大昆陽：悠遊卡、一卡通、現金、多元支付(Linepay、街口支付、台灣PAY、悠遊付、拍錢包、全支付、全盈PAY)，及線上信用卡支付繳費。小昆陽：悠遊卡、一卡通與大昆陽通用繳費機功能互相可使用。現金僅接受幣別為：10元、50元、100元。"
       },
       "updated_at": "2027-01-01T10:37:08.068431"
+    },
+    {
+      "id": 44,
+      "category": "campgrounds",
+      "name": "同學農場-大角天文小鎮",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "里港鄉",
+      "location_name": "同學農場-大角天文小鎮",
+      "address": "土庫村東榮巷32-10號",
+      "latitude": 22.83272047,
+      "longitude": 120.5303677,
+      "summary": "位於屏東縣里港鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/profile.php?id=100057638851283",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.83272047,120.5303677",
+        "phone": "76831115"
+      },
+      "updated_at": "2027-01-01T11:04:35.343391"
+    },
+    {
+      "id": 6,
+      "category": "campgrounds",
+      "name": "向禾休閒農場",
+      "region": "南部",
+      "city": "嘉義縣",
+      "district": "東石鄉",
+      "location_name": "向禾休閒農場",
+      "address": "嘉義縣東石鄉鰲鼓村12鄰四股67-6號",
+      "latitude": 23.507707,
+      "longitude": 120.14863,
+      "summary": "位於嘉義縣東石鄉之符合相關法規露營場，營業狀態：營業中，1080625。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://ezgo.ardswc.gov.tw/zh-TW/Front/Agri/Detail/1449",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1080625",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.507707,120.14863",
+        "phone": "53600959"
+      },
+      "updated_at": "2027-01-01T11:04:35.343359"
     },
     {
       "id": 17,
@@ -5410,6 +6232,109 @@
       "updated_at": "2027-01-01T10:37:08.083224"
     },
     {
+      "id": 151,
+      "category": "campgrounds",
+      "name": "和華園休閒農場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "萬巒鄉",
+      "location_name": "和華園休閒農場",
+      "address": "五溝村東興路66之1號",
+      "latitude": 22.5940940037791,
+      "longitude": 120.605113823468,
+      "summary": "位於屏東縣萬巒鄉之符合相關法規露營場，營業狀態：營業中，1141028。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.5940940037791,120.605113823468",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1141028",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.5940940037791,120.605113823468",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343475"
+    },
+    {
+      "id": 38,
+      "category": "campgrounds",
+      "name": "哈露米露營場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "和平區",
+      "location_name": "哈露米露營場",
+      "address": "東關路一段430號",
+      "latitude": 24.167634,
+      "longitude": 120.946161,
+      "summary": "位於台中市和平區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1130930。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://reurl.cc/OreMrv",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1130930",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.167634,120.946161",
+        "phone": "983057773"
+      },
+      "updated_at": "2027-01-01T11:04:35.343386"
+    },
+    {
+      "id": 48,
+      "category": "campgrounds",
+      "name": "員貝樂營露營區",
+      "region": "離島",
+      "city": "澎湖縣",
+      "district": "白沙鄉",
+      "location_name": "員貝樂營露營區",
+      "address": "澎湖縣白沙鄉10-7號",
+      "latitude": 23.6498205792622,
+      "longitude": 119.631962736388,
+      "summary": "位於澎湖縣白沙鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.6498205792622,119.631962736388",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.6498205792622,119.631962736388",
+        "phone": "69933669"
+      },
+      "updated_at": "2027-01-01T11:04:35.343394"
+    },
+    {
       "id": 52,
       "category": "family_hotels",
       "name": "喬爵旅居",
@@ -5441,6 +6366,143 @@
         "phone": "(03)4622345"
       },
       "updated_at": "2027-01-01T10:37:12.277871"
+    },
+    {
+      "id": 115,
+      "category": "campgrounds",
+      "name": "地球村休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "國姓鄉",
+      "location_name": "地球村休閒農場",
+      "address": "南投縣國姓鄉長北路128之1號",
+      "latitude": 24.05221031,
+      "longitude": 120.8798486,
+      "summary": "位於南投縣國姓鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.05221031,120.8798486",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.05221031,120.8798486",
+        "phone": "492462052 / 910506439"
+      },
+      "updated_at": "2027-01-01T11:04:35.343447"
+    },
+    {
+      "id": 157,
+      "category": "campgrounds",
+      "name": "地福露安休閒露營區",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "泰武鄉",
+      "location_name": "地福露安休閒露營區",
+      "address": "良武巷132號",
+      "latitude": 22.5920291071971,
+      "longitude": 120.679261581139,
+      "summary": "位於屏東縣泰武鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1141231。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.5920291071971,120.679261581139",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1141231",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.5920291071971,120.679261581139",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343480"
+    },
+    {
+      "id": 63,
+      "category": "campgrounds",
+      "name": "坐望著海露營區",
+      "region": "離島",
+      "city": "澎湖縣",
+      "district": "馬公市",
+      "location_name": "坐望著海露營區",
+      "address": "澎湖縣馬公市嵵裡里160號",
+      "latitude": 23.5264316932742,
+      "longitude": 119.567818867298,
+      "summary": "位於澎湖縣馬公市之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.5264316932742,119.567818867298",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.5264316932742,119.567818867298",
+        "phone": "69553355"
+      },
+      "updated_at": "2027-01-01T11:04:35.343406"
+    },
+    {
+      "id": 125,
+      "category": "campgrounds",
+      "name": "埔里春天休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "埔里鎮",
+      "location_name": "埔里春天休閒農場",
+      "address": "南投縣埔里鎮中山路一段188號",
+      "latitude": 23.9807497496551,
+      "longitude": 120.991721893958,
+      "summary": "位於南投縣埔里鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.9807497496551,120.991721893958",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.9807497496551,120.991721893958",
+        "phone": "423375309"
+      },
+      "updated_at": "2027-01-01T11:04:35.343455"
     },
     {
       "id": 51,
@@ -5547,6 +6609,246 @@
       "updated_at": "2027-01-01T10:37:12.273224"
     },
     {
+      "id": 71,
+      "category": "campgrounds",
+      "name": "夢土上休閒農場 (那一村豪華露營)",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "礁溪鄉",
+      "location_name": "夢土上休閒農場 (那一村豪華露營)",
+      "address": "宜蘭縣礁溪鄉二結村（路）8-2號",
+      "latitude": 24.785003733144,
+      "longitude": 121.681891080952,
+      "summary": "位於宜蘭縣礁溪鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.785003733144,121.681891080952",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.785003733144,121.681891080952",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343412"
+    },
+    {
+      "id": 132,
+      "category": "campgrounds",
+      "name": "大坪頂露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "小港區",
+      "location_name": "大坪頂露營區",
+      "address": "坪北段463地號",
+      "latitude": 22.5667026582139,
+      "longitude": 120.386106549921,
+      "summary": "位於高雄市小港區之符合相關法規露營場，營業狀態：營業中，1140829。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.5667026582139,120.386106549921",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140829",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.5667026582139,120.386106549921",
+        "phone": "930832502"
+      },
+      "updated_at": "2027-01-01T11:04:35.343460"
+    },
+    {
+      "id": 140,
+      "category": "campgrounds",
+      "name": "大學林農場露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "桃源區",
+      "location_name": "大學林農場露營區",
+      "address": null,
+      "latitude": 23.0608672361825,
+      "longitude": 120.721143067303,
+      "summary": "位於高雄市桃源區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1150413。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.0608672361825,120.721143067303",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1150413",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.0608672361825,120.721143067303",
+        "phone": "963226119"
+      },
+      "updated_at": "2027-01-01T11:04:35.343466"
+    },
+    {
+      "id": 54,
+      "category": "campgrounds",
+      "name": "大安濱海樂園露營區(向海那漾)",
+      "region": "中部",
+      "city": "台中市",
+      "district": "大安區",
+      "location_name": "大安濱海樂園露營區(向海那漾)",
+      "address": "北汕路86巷1號",
+      "latitude": 24.38361,
+      "longitude": 120.58544,
+      "summary": "位於台中市大安區之符合相關法規露營場，營業狀態：營業中，1111021。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.nayangbeach.com.tw/?gclid=CjwKCAjw88yxBhBWEiwA7cm6pcAL90yTnoCsfMug_Q_OEDPRo8KrxzAyZ1UuRnRPBXykyl9cfHhCABoCQHQQAvD_BwE",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1111021",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.38361,120.58544",
+        "phone": "426868513"
+      },
+      "updated_at": "2027-01-01T11:04:35.343399"
+    },
+    {
+      "id": 61,
+      "category": "campgrounds",
+      "name": "大山北月-大山背客家人文生態館",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "橫山鄉",
+      "location_name": "大山北月-大山背客家人文生態館",
+      "address": "豐鄉村6鄰大山背80號",
+      "latitude": 24.6857246838291,
+      "longitude": 121.138926308867,
+      "summary": "位於新竹縣橫山鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.6857246838291,121.138926308867",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.6857246838291,121.138926308867",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343404"
+    },
+    {
+      "id": 19,
+      "category": "campgrounds",
+      "name": "大山拾光露營地",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "六龜區",
+      "location_name": "大山拾光露營地",
+      "address": "高雄市六龜區和平路130-35號",
+      "latitude": 23.0383211597547,
+      "longitude": 120.661864267395,
+      "summary": "位於高雄市六龜區之符合相關法規露營場，營業狀態：營業中，1141020。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://oyamamemory.dingup.cc/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1141020",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.0383211597547,120.661864267395",
+        "phone": "911158173 / 911158173"
+      },
+      "updated_at": "2027-01-01T11:04:35.343370"
+    },
+    {
+      "id": 29,
+      "category": "campgrounds",
+      "name": "大山背休閒農場",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "橫山鄉",
+      "location_name": "大山背休閒農場",
+      "address": "新竹縣橫山鄉豐鄉村4鄰大山背52號",
+      "latitude": 24.695684,
+      "longitude": 121.134369,
+      "summary": "位於新竹縣橫山鄉之符合相關法規露營場，營業狀態：營業中，1110311。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/dashanbei/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1110311",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.695684,121.134369",
+        "phone": "988909769"
+      },
+      "updated_at": "2027-01-01T11:04:35.343379"
+    },
+    {
       "id": 55,
       "category": "restaurants",
       "name": "大房食品股份有限公司(大房豆干)",
@@ -5577,6 +6879,41 @@
         "phone": "(03)3883457"
       },
       "updated_at": "2027-01-01T10:37:16.818829"
+    },
+    {
+      "id": 130,
+      "category": "campgrounds",
+      "name": "大樹下露營區",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "復興區",
+      "location_name": "大樹下露營區",
+      "address": "32號",
+      "latitude": 24.8038748554852,
+      "longitude": 121.367002352783,
+      "summary": "位於桃園市復興區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140702。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.8038748554852,121.367002352783",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140702",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.8038748554852,121.367002352783",
+        "phone": "926897986"
+      },
+      "updated_at": "2027-01-01T11:04:35.343459"
     },
     {
       "id": 39,
@@ -6031,6 +7368,41 @@
       "updated_at": "2027-01-01T10:37:08.071526"
     },
     {
+      "id": 64,
+      "category": "campgrounds",
+      "name": "富興休閒農場",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "瑞穗鄉",
+      "location_name": "富興休閒農場",
+      "address": "富興村8鄰富興73之1號",
+      "latitude": 23.5773934174079,
+      "longitude": 121.387693829634,
+      "summary": "位於花蓮縣瑞穗鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140707。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.5773934174079,121.387693829634",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140707",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.5773934174079,121.387693829634",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343407"
+    },
+    {
       "id": 31,
       "category": "family_hotels",
       "name": "富逸捷旅-小巨蛋館",
@@ -6064,6 +7436,40 @@
       "updated_at": "2027-01-01T10:37:12.271815"
     },
     {
+      "id": 147,
+      "category": "campgrounds",
+      "name": "將軍山歐舍營地",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "內門區",
+      "location_name": "將軍山歐舍營地",
+      "address": "高雄市內門區將軍段467地號",
+      "latitude": 22.910784,
+      "longitude": 120.457731,
+      "summary": "位於高雄市內門區之符合相關法規露營場，營業狀態：營業中，1150311。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.910784,120.457731",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1150311",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.910784,120.457731",
+        "phone": "910629926 / 910629926"
+      },
+      "updated_at": "2027-01-01T11:04:35.343472"
+    },
+    {
       "id": 57,
       "category": "attractions",
       "name": "將軍第",
@@ -6093,6 +7499,40 @@
         "notes": null
       },
       "updated_at": "2027-01-01T10:37:08.083958"
+    },
+    {
+      "id": 74,
+      "category": "campgrounds",
+      "name": "小叮噹科學主題樂園的露營場",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "新豐鄉",
+      "location_name": "小叮噹科學主題樂園的露營場",
+      "address": "康和路199號",
+      "latitude": 24.8712402402133,
+      "longitude": 120.977732015242,
+      "summary": "位於新竹縣新豐鄉之符合相關法規露營場，營業狀態：營業中，931012。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.8712402402133,120.977732015242",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "931012",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.8712402402133,120.977732015242",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343415"
     },
     {
       "id": 16,
@@ -6160,6 +7600,318 @@
       "updated_at": "2027-01-01T10:37:16.818814"
     },
     {
+      "id": 37,
+      "category": "campgrounds",
+      "name": "小瑞士花園",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "仁愛鄉",
+      "location_name": "小瑞士花園",
+      "address": "南投縣仁愛鄉仁和路170號",
+      "latitude": 24.04430113,
+      "longitude": 121.1563512,
+      "summary": "位於南投縣仁愛鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.cingjing.gov.tw/mien/ins.php?index_id=26",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.04430113,121.1563512",
+        "phone": "492803308"
+      },
+      "updated_at": "2027-01-01T11:04:35.343386"
+    },
+    {
+      "id": 68,
+      "category": "campgrounds",
+      "name": "小路休閒農場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "新社區",
+      "location_name": "小路休閒農場",
+      "address": "食水嵙6-2號",
+      "latitude": 24.238972,
+      "longitude": 120.797306,
+      "summary": "位於台中市新社區之符合相關法規露營場，營業狀態：營業中，1081025。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.nalu.com.tw/about.asp",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1081025",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.238972,120.797306",
+        "phone": "932658222"
+      },
+      "updated_at": "2027-01-01T11:04:35.343410"
+    },
+    {
+      "id": 83,
+      "category": "campgrounds",
+      "name": "小野柳露營區",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "台東市",
+      "location_name": "小野柳露營區",
+      "address": "台東縣台東市松江路一段500號",
+      "latitude": 22.79563,
+      "longitude": 121.196297,
+      "summary": "位於台東縣臺東市之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.79563,121.196297",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.79563,121.196297",
+        "phone": "919607617"
+      },
+      "updated_at": "2027-01-01T11:04:35.343422"
+    },
+    {
+      "id": 59,
+      "category": "campgrounds",
+      "name": "屏東潮州_8大森林樂園",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "潮州鎮",
+      "location_name": "屏東潮州_8大森林樂園",
+      "address": "屏東縣潮州鎮潮州路800號",
+      "latitude": 22.547514,
+      "longitude": 120.558004,
+      "summary": "位於屏東縣潮州鎮之符合相關法規露營場，營業狀態：營業中，931014。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/bada.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "931014",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.547514,120.558004",
+        "phone": "87898822"
+      },
+      "updated_at": "2027-01-01T11:04:35.343403"
+    },
+    {
+      "id": 72,
+      "category": "campgrounds",
+      "name": "屏東高樹_大路觀主題樂園",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "高樹鄉",
+      "location_name": "屏東高樹_大路觀主題樂園",
+      "address": "屏東縣高樹鄉中正路188號",
+      "latitude": 22.73749,
+      "longitude": 120.62648,
+      "summary": "位於屏東縣高樹鄉之符合相關法規露營場，營業狀態：營業中，970826。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.dalukuanland.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "970826",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.73749,120.62648",
+        "phone": "87956611"
+      },
+      "updated_at": "2027-01-01T11:04:35.343413"
+    },
+    {
+      "id": 153,
+      "category": "campgrounds",
+      "name": "山中水手露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "桃源區",
+      "location_name": "山中水手露營區",
+      "address": "高雄市桃源區南橫公路三段388號",
+      "latitude": 23.1895012550127,
+      "longitude": 120.795106367306,
+      "summary": "位於高雄市桃源區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1130708。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.1895012550127,120.795106367306",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1130708",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.1895012550127,120.795106367306",
+        "phone": "985200985"
+      },
+      "updated_at": "2027-01-01T11:04:35.343477"
+    },
+    {
+      "id": 77,
+      "category": "campgrounds",
+      "name": "山度空間",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "壽豐鄉",
+      "location_name": "山度空間",
+      "address": null,
+      "latitude": 23.91136,
+      "longitude": 121.60314,
+      "summary": "位於花蓮縣壽豐鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1141120。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.91136,121.60314",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1141120",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.91136,121.60314",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343417"
+    },
+    {
+      "id": 16,
+      "category": "campgrounds",
+      "name": "山板樵休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "三義鄉",
+      "location_name": "山板樵休閒農場",
+      "address": "苗栗縣三義鄉雙潭村雙連潭138號",
+      "latitude": 24.376809,
+      "longitude": 120.74934,
+      "summary": "位於苗栗縣三義鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://bmr.bluemagpie.com.tw/index.htm",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.376809,120.74934",
+        "phone": "37875766"
+      },
+      "updated_at": "2027-01-01T11:04:35.343367"
+    },
+    {
+      "id": 15,
+      "category": "campgrounds",
+      "name": "山民治97漫活營地",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "秀林鄉",
+      "location_name": "山民治97漫活營地",
+      "address": "民治97號",
+      "latitude": 24.126285,
+      "longitude": 121.632992,
+      "summary": "位於花蓮縣秀林鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140207。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/people/%E5%B1%B1%E6%B0%91%E6%B2%BB97%E6%BC%AB%E6%B4%BB%E7%87%9F%E5%9C%B0/100091120017495/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140207",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.126285,121.632992",
+        "phone": "987954899"
+      },
+      "updated_at": "2027-01-01T11:04:35.343367"
+    },
+    {
       "id": 31,
       "category": "restaurants",
       "name": "山水緣餐廳",
@@ -6192,6 +7944,213 @@
       "updated_at": "2027-01-01T10:37:16.818803"
     },
     {
+      "id": 118,
+      "category": "campgrounds",
+      "name": "山海楝露營區",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "成功鎮",
+      "location_name": "山海楝露營區",
+      "address": "信義里9鄰新村路22之5號",
+      "latitude": null,
+      "longitude": null,
+      "summary": "位於台東縣成功鎮之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1141231。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%B5%B7%E6%A5%9D%E9%9C%B2%E7%87%9F%E5%8D%80+%E4%BF%A1%E7%BE%A9%E9%87%8C9%E9%84%B0%E6%96%B0%E6%9D%91%E8%B7%AF22%E4%B9%8B5%E8%99%9F",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1141231",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%B5%B7%E6%A5%9D%E9%9C%B2%E7%87%9F%E5%8D%80+%E4%BF%A1%E7%BE%A9%E9%87%8C9%E9%84%B0%E6%96%B0%E6%9D%91%E8%B7%AF22%E4%B9%8B5%E8%99%9F",
+        "phone": "922518796"
+      },
+      "updated_at": "2027-01-01T11:04:35.343449"
+    },
+    {
+      "id": 138,
+      "category": "campgrounds",
+      "name": "山裡生活自然休閒農場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "復興區",
+      "location_name": "山裡生活自然休閒農場",
+      "address": "三民里14鄰大窩路596號",
+      "latitude": 24.83852689,
+      "longitude": 121.3533858,
+      "summary": "位於桃園市復興區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1130118。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.83852689,121.3533858",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1130118",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.83852689,121.3533858",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343465"
+    },
+    {
+      "id": 84,
+      "category": "campgrounds",
+      "name": "山谷樂生態露營園區",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "蘇澳鎮",
+      "location_name": "山谷樂生態露營園區",
+      "address": "聯絡地址:宜蘭縣冬山鄉中山村中山路802號",
+      "latitude": 24.618825,
+      "longitude": 121.730342,
+      "summary": "位於宜蘭縣蘇澳鎮之符合相關法規露營場，營業狀態：營業中，1130514。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.618825,121.730342",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130514",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.618825,121.730342",
+        "phone": "911820455"
+      },
+      "updated_at": "2027-01-01T11:04:35.343422"
+    },
+    {
+      "id": 33,
+      "category": "campgrounds",
+      "name": "嵐湖休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "大湖鄉",
+      "location_name": "嵐湖休閒農場",
+      "address": "苗栗縣大湖鄉新開村7鄰雙坑27-1號",
+      "latitude": 24.360644,
+      "longitude": 120.842326,
+      "summary": "位於苗栗縣大湖鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/aa0928681629/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.360644,120.842326",
+        "phone": "928681629"
+      },
+      "updated_at": "2027-01-01T11:04:35.343382"
+    },
+    {
+      "id": 96,
+      "category": "campgrounds",
+      "name": "希望之丘露營區",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "location_name": "希望之丘露營區",
+      "address": "宜蘭縣冬山鄉大進村小埤五路331號",
+      "latitude": 24.633714,
+      "longitude": 121.72454,
+      "summary": "位於宜蘭縣冬山鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.633714,121.72454",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.633714,121.72454",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343432"
+    },
+    {
+      "id": 8,
+      "category": "campgrounds",
+      "name": "庄腳所在休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "員山鄉",
+      "location_name": "庄腳所在休閒農場",
+      "address": "宜蘭縣員山鄉坡城路69-9號",
+      "latitude": 24.780722,
+      "longitude": 121.694958,
+      "summary": "位於宜蘭縣員山鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.huago.tw/archives/listings/%E5%BA%84%E8%85%B3%E6%89%80%E5%9C%A8%E4%BC%91%E9%96%92%E8%BE%B2%E5%A0%B4",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.780722,121.694958",
+        "phone": "39222000 / 952070990"
+      },
+      "updated_at": "2027-01-01T11:04:35.343361"
+    },
+    {
       "id": 17,
       "category": "restaurants",
       "name": "張家土雞城",
@@ -6222,6 +8181,40 @@
         "phone": "(03)3226945"
       },
       "updated_at": "2027-01-01T10:37:16.818786"
+    },
+    {
+      "id": 159,
+      "category": "campgrounds",
+      "name": "彌陀海岸休閒農場",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "彌陀區",
+      "location_name": "彌陀海岸休閒農場",
+      "address": "高雄市彌陀區新庄路1之268號",
+      "latitude": 22.744903,
+      "longitude": 120.243171,
+      "summary": "位於高雄市彌陀區之符合相關法規露營場，營業狀態：營業中，1120822。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.744903,120.243171",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1120822",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.744903,120.243171",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343481"
     },
     {
       "id": 19,
@@ -6290,6 +8283,40 @@
       "updated_at": "2027-01-01T10:37:16.818797"
     },
     {
+      "id": 81,
+      "category": "campgrounds",
+      "name": "微笑休閒農場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "東勢區",
+      "location_name": "微笑休閒農場",
+      "address": "東崎路三段175巷28號",
+      "latitude": 24.257972,
+      "longitude": 120.872056,
+      "summary": "位於台中市東勢區之符合相關法規露營場，營業狀態：營業中，1060811。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/Smile20140201",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1060811",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.257972,120.872056",
+        "phone": "963156323"
+      },
+      "updated_at": "2027-01-01T11:04:35.343420"
+    },
+    {
       "id": 49,
       "category": "family_hotels",
       "name": "微笑橘子民宿",
@@ -6321,6 +8348,109 @@
         "phone": "(03)9601746"
       },
       "updated_at": "2027-01-01T10:37:12.276960"
+    },
+    {
+      "id": 108,
+      "category": "campgrounds",
+      "name": "微笑灣休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "頭城鎮",
+      "location_name": "微笑灣休閒農場",
+      "address": "宜蘭縣頭城鎮仙公路180巷50號",
+      "latitude": 24.863045,
+      "longitude": 121.824989,
+      "summary": "位於宜蘭縣頭城鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.863045,121.824989",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.863045,121.824989",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343441"
+    },
+    {
+      "id": 4,
+      "category": "campgrounds",
+      "name": "德元埤荷蘭村",
+      "region": "南部",
+      "city": "台南市",
+      "district": "柳營區",
+      "location_name": "德元埤荷蘭村",
+      "address": "台南市柳營區神農里7鄰新厝100號",
+      "latitude": 23.263725,
+      "longitude": 120.338341,
+      "summary": "位於台南市柳營區之符合相關法規露營場，營業狀態：營業中，1130409。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://hollandvillage.jamall.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130409",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.263725,120.338341",
+        "phone": "66231896"
+      },
+      "updated_at": "2027-01-01T11:04:35.343358"
+    },
+    {
+      "id": 24,
+      "category": "campgrounds",
+      "name": "心泊一隅露營場",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "長濱鄉",
+      "location_name": "心泊一隅露營場",
+      "address": "鄉三間村7鄰三間屋2之17號",
+      "latitude": 23.3551,
+      "longitude": 121.46165,
+      "summary": "位於台東縣長濱鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140428。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/Simplefarm599/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140428",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.3551,121.46165",
+        "phone": "978733216"
+      },
+      "updated_at": "2027-01-01T11:04:35.343374"
     },
     {
       "id": 52,
@@ -6524,6 +8654,40 @@
       "updated_at": "2027-01-01T10:37:08.079549"
     },
     {
+      "id": 7,
+      "category": "campgrounds",
+      "name": "拉波波村",
+      "region": "北部",
+      "city": "基隆市",
+      "district": "暖暖區",
+      "location_name": "拉波波村",
+      "address": "基隆市暖暖區暖東里東勢街221號",
+      "latitude": 25.0771888560604,
+      "longitude": 121.755024285939,
+      "summary": "位於基隆市暖暖區之符合相關法規露營場，營業狀態：營業中，1080624。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/LAPOPOTW/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1080624",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.0771888560604,121.755024285939",
+        "phone": "224582688"
+      },
+      "updated_at": "2027-01-01T11:04:35.343360"
+    },
+    {
       "id": 37,
       "category": "family_hotels",
       "name": "拾光悠宿民宿",
@@ -6555,6 +8719,40 @@
         "phone": "0953613851"
       },
       "updated_at": "2027-01-01T10:37:12.273486"
+    },
+    {
+      "id": 50,
+      "category": "campgrounds",
+      "name": "揚昊休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "苑裡鎮",
+      "location_name": "揚昊休閒農場",
+      "address": "苗栗縣苑裡鎮蕉埔里8鄰蕉埔86-7號",
+      "latitude": 24.414069,
+      "longitude": 120.715933,
+      "summary": "位於苗栗縣苑裡鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://greenforest168.weebly.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.414069,120.715933",
+        "phone": "37747711"
+      },
+      "updated_at": "2027-01-01T11:04:35.343396"
     },
     {
       "id": 35,
@@ -6623,6 +8821,74 @@
       "updated_at": "2027-01-01T10:37:12.272091"
     },
     {
+      "id": 87,
+      "category": "campgrounds",
+      "name": "新竹縣立峨眉國中露營場(峨眉營地)",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "峨眉鄉",
+      "location_name": "新竹縣立峨眉國中露營場(峨眉營地)",
+      "address": null,
+      "latitude": 24.690556,
+      "longitude": 121.018673,
+      "summary": "位於新竹縣峨眉鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.690556,121.018673",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.690556,121.018673",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343425"
+    },
+    {
+      "id": 65,
+      "category": "campgrounds",
+      "name": "新美休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "大湖鄉",
+      "location_name": "新美休閒農場",
+      "address": "苗栗縣大湖鄉栗林村10鄰薑麻園8號",
+      "latitude": 24.384639,
+      "longitude": 120.826306,
+      "summary": "位於苗栗縣大湖鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://yu-huo-yi-jing.mmweb.tw/?ptype=n2p",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.384639,120.826306",
+        "phone": "37951196"
+      },
+      "updated_at": "2027-01-01T11:04:35.343407"
+    },
+    {
       "id": 38,
       "category": "restaurants",
       "name": "新龍泉花園餐廳",
@@ -6688,6 +8954,180 @@
       "updated_at": "2027-01-01T10:37:12.264716"
     },
     {
+      "id": 53,
+      "category": "campgrounds",
+      "name": "日月潭日月山莊休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "魚池鄉",
+      "location_name": "日月潭日月山莊休閒農場",
+      "address": "南投縣魚池鄉魚池街443-36號",
+      "latitude": 23.89729912,
+      "longitude": 120.9340338,
+      "summary": "位於南投縣魚池鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，休閒農場請洽主管機…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.facebook.com/sunmoonlakeresorts/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.89729912,120.9340338",
+        "phone": "492899996"
+      },
+      "updated_at": "2027-01-01T11:04:35.343398"
+    },
+    {
+      "id": 133,
+      "category": "campgrounds",
+      "name": "日月潭貓囒山露營區",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "魚池鄉",
+      "location_name": "日月潭貓囒山露營區",
+      "address": "南投縣魚池鄉中明村有水巷22號",
+      "latitude": 23.5303,
+      "longitude": 120.5539,
+      "summary": "位於南投縣魚池鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1091214。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.5303,120.5539",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1091214",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.5303,120.5539",
+        "phone": "919055082"
+      },
+      "updated_at": "2027-01-01T11:04:35.343461"
+    },
+    {
+      "id": 123,
+      "category": "campgrounds",
+      "name": "旺角好望角露營區",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "後龍鎮",
+      "location_name": "旺角好望角露營區",
+      "address": "苗栗縣後龍鎮中和里12鄰崎頂123之8號",
+      "latitude": 24.59762,
+      "longitude": 120.73125,
+      "summary": "位於苗栗縣後龍鎮之符合相關法規露營場，營業狀態：營業中，1140730。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.59762,120.73125",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140730",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.59762,120.73125",
+        "phone": "37631166"
+      },
+      "updated_at": "2027-01-01T11:04:35.343453"
+    },
+    {
+      "id": 141,
+      "category": "campgrounds",
+      "name": "星月秘境休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "竹山鎮",
+      "location_name": "星月秘境休閒農場",
+      "address": "南投縣竹山鎮桂林里中山路888號",
+      "latitude": 23.7382362321051,
+      "longitude": 120.705184337001,
+      "summary": "位於南投縣竹山鎮之符合相關法規露營場，營業狀態：營業中，1121130。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.7382362321051,120.705184337001",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1121130",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.7382362321051,120.705184337001",
+        "phone": "929789834"
+      },
+      "updated_at": "2027-01-01T11:04:35.343467"
+    },
+    {
+      "id": 36,
+      "category": "campgrounds",
+      "name": "星空幽谷休閒露營農莊",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "六龜區",
+      "location_name": "星空幽谷休閒露營農莊",
+      "address": "高雄市六龜區新寮里三民路107號",
+      "latitude": 22.8849161949322,
+      "longitude": 120.604200896134,
+      "summary": "位於高雄市六龜區之符合相關法規露營場，營業狀態：營業中，1140714。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#夜遊推薦"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://starry.epo.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140714",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.8849161949322,120.604200896134",
+        "phone": "955162589 / 955162589"
+      },
+      "updated_at": "2027-01-01T11:04:35.343385"
+    },
+    {
       "id": 42,
       "category": "family_hotels",
       "name": "昭月民宿",
@@ -6719,6 +9159,75 @@
         "phone": "(04)25855997"
       },
       "updated_at": "2027-01-01T10:37:12.275154"
+    },
+    {
+      "id": 42,
+      "category": "campgrounds",
+      "name": "晨光露營區",
+      "region": "南部",
+      "city": "嘉義縣",
+      "district": "阿里山鄉",
+      "location_name": "晨光露營區",
+      "address": null,
+      "latitude": 23.46413,
+      "longitude": 120.705268,
+      "summary": "位於嘉義縣阿里山鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1141128。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.46413,120.705268",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1141128",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.46413,120.705268",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343389"
+    },
+    {
+      "id": 23,
+      "category": "campgrounds",
+      "name": "曾文青年活動中心",
+      "region": "南部",
+      "city": "台南市",
+      "district": "楠西區",
+      "location_name": "曾文青年活動中心",
+      "address": "715台南市楠西區密枝里70之1號",
+      "latitude": 23.217502,
+      "longitude": 120.496484,
+      "summary": "位於台南市楠西區之符合相關法規露營場，營業狀態：營業中，1120712。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://tsengwen.cyh.org.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1120712",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.217502,120.496484",
+        "phone": "65753431"
+      },
+      "updated_at": "2027-01-01T11:04:35.343373"
     },
     {
       "id": 53,
@@ -6785,6 +9294,41 @@
         "phone": "0905969672"
       },
       "updated_at": "2027-01-01T10:37:12.270273"
+    },
+    {
+      "id": 93,
+      "category": "campgrounds",
+      "name": "望向芸端露營場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "和平區",
+      "location_name": "望向芸端露營場",
+      "address": "和平區平等里中興路三段42-1號",
+      "latitude": 24.315839,
+      "longitude": 121.297018,
+      "summary": "位於台中市和平區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140423。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://reurl.cc/EVgQx0",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140423",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.315839,121.297018",
+        "phone": "927388178"
+      },
+      "updated_at": "2027-01-01T11:04:35.343430"
     },
     {
       "id": 21,
@@ -6916,6 +9460,40 @@
         "phone": "(049)2611211"
       },
       "updated_at": "2027-01-01T10:37:12.278960"
+    },
+    {
+      "id": 105,
+      "category": "campgrounds",
+      "name": "東勢林場遊樂區",
+      "region": "中部",
+      "city": "台中市",
+      "district": "東勢區",
+      "location_name": "東勢林場遊樂區",
+      "address": "勢林街6-1號",
+      "latitude": 24.28555504,
+      "longitude": 120.8677542,
+      "summary": "位於台中市東勢區之符合相關法規露營場，營業狀態：營業中，991005。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.tsfa.com.tw",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "991005",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.28555504,120.8677542",
+        "phone": "425872191"
+      },
+      "updated_at": "2027-01-01T11:04:35.343439"
     },
     {
       "id": 32,
@@ -7094,6 +9672,76 @@
       "updated_at": "2027-01-01T10:37:08.074466"
     },
     {
+      "id": 41,
+      "category": "campgrounds",
+      "name": "東遊季溫泉渡假村",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "卑南鄉",
+      "location_name": "東遊季溫泉渡假村",
+      "address": "台東縣卑南鄉溫泉路376巷18號",
+      "latitude": 22.695781,
+      "longitude": 121.019749,
+      "summary": "位於台東縣卑南鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140117。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地",
+        "#戲水泡湯"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.toyugi.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140117",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.695781,121.019749",
+        "phone": "89324377"
+      },
+      "updated_at": "2027-01-01T11:04:35.343389"
+    },
+    {
+      "id": 119,
+      "category": "campgrounds",
+      "name": "東風有機休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "location_name": "東風有機休閒農場",
+      "address": "冬山鄉中山村中山路768巷11號",
+      "latitude": 24.61850485,
+      "longitude": 121.7303618,
+      "summary": "位於宜蘭縣冬山鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.61850485,121.7303618",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.61850485,121.7303618",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343450"
+    },
+    {
       "id": 21,
       "category": "attractions",
       "name": "林後四林平地森林園區",
@@ -7168,6 +9816,76 @@
       "updated_at": "2027-01-01T10:37:08.076758"
     },
     {
+      "id": 116,
+      "category": "campgrounds",
+      "name": "柏冷翠休閒農場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "和平區",
+      "location_name": "柏冷翠休閒農場",
+      "address": "東關路二段11-8號",
+      "latitude": 24.176611,
+      "longitude": 120.930194,
+      "summary": "位於台中市和平區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1080213。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/BerLintTree.Good/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1080213",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.176611,120.930194",
+        "phone": "965070550"
+      },
+      "updated_at": "2027-01-01T11:04:35.343448"
+    },
+    {
+      "id": 85,
+      "category": "campgrounds",
+      "name": "柚園生態休閒農場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "麟洛鄉",
+      "location_name": "柚園生態休閒農場",
+      "address": "麟洛鄉民族路435-2號",
+      "latitude": 22.6659711839147,
+      "longitude": 120.555043496245,
+      "summary": "位於屏東縣麟洛鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://yoyuan.blogspot.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.6659711839147,120.555043496245",
+        "phone": "87214446"
+      },
+      "updated_at": "2027-01-01T11:04:35.343423"
+    },
+    {
       "id": 14,
       "category": "family_hotels",
       "name": "柯林綠溪地生態農莊",
@@ -7201,6 +9919,40 @@
       "updated_at": "2027-01-01T10:37:12.265458"
     },
     {
+      "id": 40,
+      "category": "campgrounds",
+      "name": "柳營尖山埤鴻盛露營區",
+      "region": "南部",
+      "city": "台南市",
+      "district": "柳營區",
+      "location_name": "柳營尖山埤鴻盛露營區",
+      "address": "台南市柳營區旭山里60號",
+      "latitude": 23.266246,
+      "longitude": 120.39241,
+      "summary": "位於台南市柳營區之符合相關法規露營場，營業狀態：營業中，1130507。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.taisugar.com.tw/resting/jianshanpi/CP2.aspx?n=11897",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130507",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.266246,120.39241",
+        "phone": "66858088"
+      },
+      "updated_at": "2027-01-01T11:04:35.343388"
+    },
+    {
       "id": 5,
       "category": "family_hotels",
       "name": "柴柴屋",
@@ -7232,6 +9984,75 @@
         "phone": "(03)9507195"
       },
       "updated_at": "2027-01-01T10:37:12.262212"
+    },
+    {
+      "id": 97,
+      "category": "campgrounds",
+      "name": "根源自然生態休閒農場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "恆春鎮",
+      "location_name": "根源自然生態休閒農場",
+      "address": "946屏東縣恆春鎮省北路二段568號",
+      "latitude": 22.0539798030569,
+      "longitude": 120.724200358622,
+      "summary": "位於屏東縣恆春鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/source.farm00",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.0539798030569,120.724200358622",
+        "phone": "88897858"
+      },
+      "updated_at": "2027-01-01T11:04:35.343433"
+    },
+    {
+      "id": 146,
+      "category": "campgrounds",
+      "name": "桃園市石門營地",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "龍潭區",
+      "location_name": "桃園市石門營地",
+      "address": "桃園市龍潭區民治路100號",
+      "latitude": 24.82212,
+      "longitude": 121.23598,
+      "summary": "位於桃園市龍潭區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.82212,121.23598",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.82212,121.23598",
+        "phone": "34711752"
+      },
+      "updated_at": "2027-01-01T11:04:35.343471"
     },
     {
       "id": 9,
@@ -7297,6 +10118,210 @@
         "phone": "(03)3283001 #380"
       },
       "updated_at": "2027-01-01T10:37:16.818785"
+    },
+    {
+      "id": 62,
+      "category": "campgrounds",
+      "name": "桃禧漫遊渡假露營園區",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "龍潭區",
+      "location_name": "桃禧漫遊渡假露營園區",
+      "address": "桃園市大溪區康莊路五段150號",
+      "latitude": 24.823594,
+      "longitude": 121.260267,
+      "summary": "位於桃園市龍潭區之符合相關法規露營場，營業狀態：營業中，1100401。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.orchard-villa.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1100401",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.823594,121.260267",
+        "phone": "34713030"
+      },
+      "updated_at": "2027-01-01T11:04:35.343405"
+    },
+    {
+      "id": 75,
+      "category": "campgrounds",
+      "name": "桃蘆坑休閒農場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "蘆竹區",
+      "location_name": "桃蘆坑休閒農場",
+      "address": "桃園市蘆竹區山林路三段855-1號",
+      "latitude": 25.079063,
+      "longitude": 121.3322,
+      "summary": "位於桃園市蘆竹區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://m.icamping.app/store/tlk473",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.079063,121.3322",
+        "phone": "33242610"
+      },
+      "updated_at": "2027-01-01T11:04:35.343415"
+    },
+    {
+      "id": 152,
+      "category": "campgrounds",
+      "name": "桃野星晴",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "蘆竹區",
+      "location_name": "桃野星晴",
+      "address": "福山段2126、2127地號",
+      "latitude": 25.0690020866321,
+      "longitude": 121.292720723556,
+      "summary": "位於桃園市蘆竹區之符合相關法規露營場，營業狀態：營業中，1131008。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=25.0690020866321,121.292720723556",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1131008",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.0690020866321,121.292720723556",
+        "phone": "286663360"
+      },
+      "updated_at": "2027-01-01T11:04:35.343476"
+    },
+    {
+      "id": 128,
+      "category": "campgrounds",
+      "name": "梅山久久露營場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "location_name": "梅山久久露營場",
+      "address": "武罕一路57號",
+      "latitude": 24.6261207088585,
+      "longitude": 121.724469967081,
+      "summary": "位於宜蘭縣冬山鄉之符合相關法規露營場，營業狀態：營業中，1121130。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.6261207088585,121.724469967081",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1121130",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.6261207088585,121.724469967081",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343457"
+    },
+    {
+      "id": 56,
+      "category": "campgrounds",
+      "name": "梅嶺神秘氣場露營區",
+      "region": "南部",
+      "city": "台南市",
+      "district": "楠西區",
+      "location_name": "梅嶺神秘氣場露營區",
+      "address": "715台南市楠西區香蕉山51之6號",
+      "latitude": 23.174203,
+      "longitude": 120.542907,
+      "summary": "位於台南市楠西區之符合相關法規露營場，營業狀態：營業中，1100506。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://docs.google.com/forms/d/1dDMByZo_8pwQdj9up2-jV1M9h_h7WGlenMu-RkHLLCI/viewform?edit_requested=true",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1100506",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.174203,120.542907",
+        "phone": "933914636"
+      },
+      "updated_at": "2027-01-01T11:04:35.343400"
+    },
+    {
+      "id": 136,
+      "category": "campgrounds",
+      "name": "梅花湖休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "location_name": "梅花湖休閒農場",
+      "address": "宜蘭縣冬山鄉得安村環湖路66號",
+      "latitude": 24.64845,
+      "longitude": 121.734427,
+      "summary": "位於宜蘭縣冬山鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.64845,121.734427",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.64845,121.734427",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343463"
     },
     {
       "id": 58,
@@ -7365,6 +10390,78 @@
       "updated_at": "2027-01-01T10:37:12.273839"
     },
     {
+      "id": 158,
+      "category": "campgrounds",
+      "name": "樂見山露營場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "復興區",
+      "location_name": "樂見山露營場",
+      "address": "霞雲段231-3地號",
+      "latitude": 24.8319942161502,
+      "longitude": 121.386940330201,
+      "summary": "位於桃園市復興區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1130926。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.8319942161502,121.386940330201",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1130926",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.8319942161502,121.386940330201",
+        "phone": "987839083"
+      },
+      "updated_at": "2027-01-01T11:04:35.343480"
+    },
+    {
+      "id": 144,
+      "category": "campgrounds",
+      "name": "櫻花溫泉休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "大同鄉",
+      "location_name": "櫻花溫泉休閒農場",
+      "address": "宜蘭縣大同鄉復興村泰雅一路73號",
+      "latitude": 24.633665,
+      "longitude": 121.605189,
+      "summary": "位於宜蘭縣大同鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，休閒農場請洽主管機…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地",
+        "#自然景觀",
+        "#戲水泡湯"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.633665,121.605189",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.633665,121.605189",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343470"
+    },
+    {
       "id": 2,
       "category": "restaurants",
       "name": "正記中崎本舖",
@@ -7395,6 +10492,40 @@
         "phone": "(03)3370880"
       },
       "updated_at": "2027-01-01T10:37:16.818769"
+    },
+    {
+      "id": 150,
+      "category": "campgrounds",
+      "name": "武荖坑風景區露營場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "蘇澳鎮",
+      "location_name": "武荖坑風景區露營場",
+      "address": "武荖坑路75號",
+      "latitude": 24.6119909045275,
+      "longitude": 121.813191867081,
+      "summary": "位於宜蘭縣蘇澳鎮之符合相關法規露營場，營業狀態：營業中，1120424。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.6119909045275,121.813191867081",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1120424",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.6119909045275,121.813191867081",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343474"
     },
     {
       "id": 7,
@@ -7432,6 +10563,280 @@
         "notes": "大型車：80元。小型車：50元，重型機車同小型車。機車：10元。"
       },
       "updated_at": "2027-01-01T10:37:08.066927"
+    },
+    {
+      "id": 126,
+      "category": "campgrounds",
+      "name": "武陵農場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "和平區",
+      "location_name": "武陵農場",
+      "address": "和平區平等里武陵路3號",
+      "latitude": 24.3808517,
+      "longitude": 121.3051152,
+      "summary": "位於台中市和平區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://camping.wuling-farm.com.tw/camp/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.3808517,121.3051152",
+        "phone": "425901470"
+      },
+      "updated_at": "2027-01-01T11:04:35.343455"
+    },
+    {
+      "id": 25,
+      "category": "campgrounds",
+      "name": "歸樸露營場",
+      "region": "南部",
+      "city": "嘉義縣",
+      "district": "番路鄉",
+      "location_name": "歸樸露營場",
+      "address": null,
+      "latitude": 23.455826,
+      "longitude": 120.553199,
+      "summary": "位於嘉義縣番路鄉之符合相關法規露營場，營業狀態：營業中，1130403。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://guipuglamping.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130403",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.455826,120.553199",
+        "phone": "978996796"
+      },
+      "updated_at": "2027-01-01T11:04:35.343374"
+    },
+    {
+      "id": 57,
+      "category": "campgrounds",
+      "name": "比西里岸露營區",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "成功鎮",
+      "location_name": "比西里岸露營區",
+      "address": "白蓮路170號",
+      "latitude": 23.1294523432031,
+      "longitude": 121.400753949124,
+      "summary": "位於台東縣成功鎮之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1130314。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/bixilian/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1130314",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.1294523432031,121.400753949124",
+        "phone": "963871968"
+      },
+      "updated_at": "2027-01-01T11:04:35.343401"
+    },
+    {
+      "id": 156,
+      "category": "campgrounds",
+      "name": "水旅居露營",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "頭城鎮",
+      "location_name": "水旅居露營",
+      "address": "宜蘭縣頭城鎮文化路205巷38-1號",
+      "latitude": 24.8612361037792,
+      "longitude": 121.828712963826,
+      "summary": "位於宜蘭縣頭城鎮之符合相關法規露營場，營業狀態：營業中，1140312。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.8612361037792,121.828712963826",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140312",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.8612361037792,121.828712963826",
+        "phone": "912581913"
+      },
+      "updated_at": "2027-01-01T11:04:35.343479"
+    },
+    {
+      "id": 148,
+      "category": "campgrounds",
+      "name": "水秀休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "國姓鄉",
+      "location_name": "水秀休閒農場",
+      "address": "南投縣國姓鄉北港村長北路61-3號",
+      "latitude": 24.0615188967993,
+      "longitude": 120.895575410697,
+      "summary": "位於南投縣國姓鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.0615188967993,120.895575410697",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.0615188967993,120.895575410697",
+        "phone": "492461169"
+      },
+      "updated_at": "2027-01-01T11:04:35.343473"
+    },
+    {
+      "id": 67,
+      "category": "campgrounds",
+      "name": "水鏡農莊休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "名間鄉",
+      "location_name": "水鏡農莊休閒農場",
+      "address": "南投縣名間鄉客庄巷17-6號",
+      "latitude": 23.8758637,
+      "longitude": 120.7002284,
+      "summary": "位於南投縣名間鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/shuijing.farm/?ref=br_rs",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.8758637,120.7002284",
+        "phone": "492227211 / 911609911"
+      },
+      "updated_at": "2027-01-01T11:04:35.343409"
+    },
+    {
+      "id": 52,
+      "category": "campgrounds",
+      "name": "永齡有機休閒農場",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "杉林區",
+      "location_name": "永齡有機休閒農場",
+      "address": "高雄市杉林區上平里山仙路19鄰288號",
+      "latitude": 22.9776074550687,
+      "longitude": 120.550612485567,
+      "summary": "位於高雄市杉林區之符合相關法規露營場，營業狀態：營業中，1130501。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.yonglinfarm.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130501",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.9776074550687,120.550612485567",
+        "phone": "76775068"
+      },
+      "updated_at": "2027-01-01T11:04:35.343397"
+    },
+    {
+      "id": 88,
+      "category": "campgrounds",
+      "name": "江陵日觀休閒農場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "楊梅區",
+      "location_name": "江陵日觀休閒農場",
+      "address": "桃園市楊梅區西高山頂15-2號",
+      "latitude": 24.930199,
+      "longitude": 121.13512,
+      "summary": "位於桃園市楊梅區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://taoyuanleisureagriculturefanpage.tycg.gov.tw/wordpress/%E6%B1%9F%E9%99%B5%E6%97%A5%E8%A7%80%E4%BC%91%E9%96%92%E8%BE%B2%E5%A0%B4/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.930199,121.13512",
+        "phone": "34750606"
+      },
+      "updated_at": "2027-01-01T11:04:35.343426"
     },
     {
       "id": 19,
@@ -7572,6 +10977,40 @@
         "phone": "(05)5900212"
       },
       "updated_at": "2027-01-01T10:37:12.263194"
+    },
+    {
+      "id": 80,
+      "category": "campgrounds",
+      "name": "泰雅渡假村",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "國姓鄉",
+      "location_name": "泰雅渡假村",
+      "address": "南投縣國姓鄉北原路56-2號",
+      "latitude": 24.0683224,
+      "longitude": 120.9432949,
+      "summary": "位於南投縣國姓鄉之符合相關法規露營場，營業狀態：營業中，931001。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.atayal.com.tw/zh-tw",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "931001",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.0683224,120.9432949",
+        "phone": "492461311"
+      },
+      "updated_at": "2027-01-01T11:04:35.343419"
     },
     {
       "id": 13,
@@ -7741,6 +11180,41 @@
       "updated_at": "2027-01-01T10:37:12.275690"
     },
     {
+      "id": 32,
+      "category": "campgrounds",
+      "name": "海稻米露營區",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "豐濱鄉",
+      "location_name": "海稻米露營區",
+      "address": "東興段109地號",
+      "latitude": 23.645,
+      "longitude": 121.532,
+      "summary": "位於花蓮縣豐濱鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140801。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://searicecamping.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140801",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.645,121.532",
+        "phone": "963529958 / 963529958"
+      },
+      "updated_at": "2027-01-01T11:04:35.343382"
+    },
+    {
       "id": 45,
       "category": "family_hotels",
       "name": "清福村民宿",
@@ -7803,6 +11277,74 @@
         "notes": null
       },
       "updated_at": "2027-01-01T10:37:08.082961"
+    },
+    {
+      "id": 78,
+      "category": "campgrounds",
+      "name": "湖櫻養生休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "西湖鄉",
+      "location_name": "湖櫻養生休閒農場",
+      "address": "苗栗縣西湖鄉金獅村8鄰杜石地10號",
+      "latitude": 24.556341,
+      "longitude": 120.781347,
+      "summary": "位於苗栗縣西湖鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.kongfu.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.556341,120.781347",
+        "phone": "919580580"
+      },
+      "updated_at": "2027-01-01T11:04:35.343418"
+    },
+    {
+      "id": 76,
+      "category": "campgrounds",
+      "name": "湖西苗圃童軍露營地",
+      "region": "離島",
+      "city": "澎湖縣",
+      "district": "湖西鄉",
+      "location_name": "湖西苗圃童軍露營地",
+      "address": "澎湖縣湖西鄉102之5號",
+      "latitude": 24.61867502,
+      "longitude": 121.7294211,
+      "summary": "位於澎湖縣湖西鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.61867502,121.7294211",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.61867502,121.7294211",
+        "phone": "69920475"
+      },
+      "updated_at": "2027-01-01T11:04:35.343416"
     },
     {
       "id": 60,
@@ -7910,6 +11452,40 @@
       "updated_at": "2027-01-01T10:37:12.270986"
     },
     {
+      "id": 14,
+      "category": "campgrounds",
+      "name": "灣山露營區",
+      "region": "離島",
+      "city": "澎湖縣",
+      "district": "馬公市",
+      "location_name": "灣山露營區",
+      "address": "澎湖縣馬公市嵵裡306號",
+      "latitude": 23.5259970288751,
+      "longitude": 119.557675121698,
+      "summary": "位於澎湖縣馬公市之符合相關法規露營場，營業狀態：營業中，1110929。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.argoqingwan.com.tw/room/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1110929",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.5259970288751,119.557675121698",
+        "phone": "69950789"
+      },
+      "updated_at": "2027-01-01T11:04:35.343366"
+    },
+    {
       "id": 41,
       "category": "attractions",
       "name": "火炎山生態教育館",
@@ -8011,6 +11587,74 @@
       "updated_at": "2027-01-01T10:37:08.077711"
     },
     {
+      "id": 69,
+      "category": "campgrounds",
+      "name": "烏樹林鴻盛露營區",
+      "region": "南部",
+      "city": "台南市",
+      "district": "後壁區",
+      "location_name": "烏樹林鴻盛露營區",
+      "address": "台南市後壁區烏樹里184號",
+      "latitude": 23.329725,
+      "longitude": 120.374427,
+      "summary": "位於台南市後壁區之符合相關法規露營場，營業狀態：營業中，1130110。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/wu.shu.lin.hong.sheng.lu.ying.qu",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130110",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.329725,120.374427",
+        "phone": "66858088"
+      },
+      "updated_at": "2027-01-01T11:04:35.343411"
+    },
+    {
+      "id": 86,
+      "category": "campgrounds",
+      "name": "烘爐地休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "中和區",
+      "location_name": "烘爐地休閒農場",
+      "address": "中和區烘爐地段789-2、792等2筆土地",
+      "latitude": 24.974125750791,
+      "longitude": 121.499324028836,
+      "summary": "位於新北市中和區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.974125750791,121.499324028836",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.974125750791,121.499324028836",
+        "phone": "22528909"
+      },
+      "updated_at": "2027-01-01T11:04:35.343424"
+    },
+    {
       "id": 54,
       "category": "restaurants",
       "name": "焦點咖啡",
@@ -8041,6 +11685,41 @@
         "phone": "(03)3882663"
       },
       "updated_at": "2027-01-01T10:37:16.818828"
+    },
+    {
+      "id": 98,
+      "category": "campgrounds",
+      "name": "熊空森林休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "三峽區",
+      "location_name": "熊空森林休閒農場",
+      "address": "新北市三峽區竹崙路238號",
+      "latitude": 24.87853,
+      "longitude": 121.462402,
+      "summary": "位於新北市三峽區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.87853,121.462402",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.87853,121.462402",
+        "phone": "226681589 / 911915950"
+      },
+      "updated_at": "2027-01-01T11:04:35.343433"
     },
     {
       "id": 37,
@@ -8243,6 +11922,109 @@
       "updated_at": "2027-01-01T10:37:08.082603"
     },
     {
+      "id": 135,
+      "category": "campgrounds",
+      "name": "瓦樣山巷露營地",
+      "region": "南部",
+      "city": "台南市",
+      "district": "玉井區",
+      "location_name": "瓦樣山巷露營地",
+      "address": "台南市玉井區豐里60-28號",
+      "latitude": 23.1335414638728,
+      "longitude": 120.439921208144,
+      "summary": "位於台南市玉井區之符合相關法規露營場，營業狀態：營業中，1140418。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.1335414638728,120.439921208144",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140418",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.1335414638728,120.439921208144",
+        "phone": "937697591"
+      },
+      "updated_at": "2027-01-01T11:04:35.343462"
+    },
+    {
+      "id": 92,
+      "category": "campgrounds",
+      "name": "百勝村休閒農場",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "國姓鄉",
+      "location_name": "百勝村休閒農場",
+      "address": "南投縣國姓鄉國姓路87-9號",
+      "latitude": 24.0536831,
+      "longitude": 120.9086985,
+      "summary": "位於南投縣國姓鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/Baishencoffee/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.0536831,120.9086985",
+        "phone": "492461001"
+      },
+      "updated_at": "2027-01-01T11:04:35.343429"
+    },
+    {
+      "id": 49,
+      "category": "campgrounds",
+      "name": "瞰海露營區",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "壽豐鄉",
+      "location_name": "瞰海露營區",
+      "address": "鹽寮200之7號",
+      "latitude": 23.87807,
+      "longitude": 121.6006,
+      "summary": "位於花蓮縣壽豐鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140715。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://chcamping.bnbhl.net/note.php",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140715",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.87807,121.6006",
+        "phone": "935540056"
+      },
+      "updated_at": "2027-01-01T11:04:35.343395"
+    },
+    {
       "id": 30,
       "category": "restaurants",
       "name": "知味花生軟糖",
@@ -8316,6 +12098,42 @@
       "updated_at": "2027-01-01T10:37:08.070810"
     },
     {
+      "id": 95,
+      "category": "campgrounds",
+      "name": "知本森林遊樂區野營活動場",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "卑南鄉",
+      "location_name": "知本森林遊樂區野營活動場",
+      "address": "台東縣卑南鄉龍泉路290號",
+      "latitude": 22.686871,
+      "longitude": 120.992169,
+      "summary": "位於台東縣卑南鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.686871,120.992169",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.686871,120.992169",
+        "phone": "89510961"
+      },
+      "updated_at": "2027-01-01T11:04:35.343431"
+    },
+    {
       "id": 28,
       "category": "attractions",
       "name": "知本自然教育中心",
@@ -8380,6 +12198,109 @@
       "updated_at": "2027-01-01T10:37:16.818807"
     },
     {
+      "id": 51,
+      "category": "campgrounds",
+      "name": "石壁休閒農場",
+      "region": "中部",
+      "city": "雲林縣",
+      "district": "古坑鄉",
+      "location_name": "石壁休閒農場",
+      "address": "雲林縣古坑鄉草嶺村草嶺81之18 號",
+      "latitude": 23.61067,
+      "longitude": 120.71553,
+      "summary": "位於雲林縣古坑鄉之符合相關法規露營場，營業狀態：營業中，1080912。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.61067,120.71553",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1080912",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.61067,120.71553",
+        "phone": "965808832"
+      },
+      "updated_at": "2027-01-01T11:04:35.343397"
+    },
+    {
+      "id": 89,
+      "category": "campgrounds",
+      "name": "石梯坪露營區",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "豐濱鄉",
+      "location_name": "石梯坪露營區",
+      "address": "花蓮縣豐濱鄉石梯坪52號",
+      "latitude": 23.4841725735955,
+      "longitude": 121.511592389007,
+      "summary": "位於花蓮縣豐濱鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.4841725735955,121.511592389007",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.4841725735955,121.511592389007",
+        "phone": "930596580"
+      },
+      "updated_at": "2027-01-01T11:04:35.343426"
+    },
+    {
+      "id": 3,
+      "category": "campgrounds",
+      "name": "碧山露營場",
+      "region": "北部",
+      "city": "台北市",
+      "district": "內湖區",
+      "location_name": "碧山露營場",
+      "address": "台北市內湖區碧山路26-6號",
+      "latitude": 25.1046892404808,
+      "longitude": 121.578873221451,
+      "summary": "位於台北市內湖區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://gisweb.gov.taipei/tpcamp/Default.aspx",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.1046892404808,121.578873221451",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343357"
+    },
+    {
       "id": 44,
       "category": "restaurants",
       "name": "祥和園活魚餐廳",
@@ -8412,6 +12333,41 @@
       "updated_at": "2027-01-01T10:37:16.818817"
     },
     {
+      "id": 134,
+      "category": "campgrounds",
+      "name": "福壽山農場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "和平區",
+      "location_name": "福壽山農場",
+      "address": "和平區梨山里福壽路29號",
+      "latitude": 24.2451963108244,
+      "longitude": 121.245883706575,
+      "summary": "位於台中市和平區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.fushoushan.com.tw/camping/?parent_id=2260",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.2451963108244,121.245883706575",
+        "phone": "425981070"
+      },
+      "updated_at": "2027-01-01T11:04:35.343462"
+    },
+    {
       "id": 23,
       "category": "restaurants",
       "name": "禪園人文花園餐廳",
@@ -8442,6 +12398,40 @@
         "phone": "(03)4250589"
       },
       "updated_at": "2027-01-01T10:37:16.818793"
+    },
+    {
+      "id": 26,
+      "category": "campgrounds",
+      "name": "稻庄休閒農場",
+      "region": "東部",
+      "city": "宜蘭縣",
+      "district": "三星鄉",
+      "location_name": "稻庄休閒農場",
+      "address": "宜蘭縣三星鄉福和路71巷16號",
+      "latitude": 24.6693609205923,
+      "longitude": 121.628050820173,
+      "summary": "位於宜蘭縣三星鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/daozhuangfarm/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.6693609205923,121.628050820173",
+        "phone": "39892809"
+      },
+      "updated_at": "2027-01-01T11:04:35.343377"
     },
     {
       "id": 15,
@@ -8509,6 +12499,41 @@
       "updated_at": "2027-01-01T10:37:12.269118"
     },
     {
+      "id": 109,
+      "category": "campgrounds",
+      "name": "穎達生態休閒農場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "萬巒鄉",
+      "location_name": "穎達生態休閒農場",
+      "address": "屏東縣萬巒鄉新安路52號",
+      "latitude": 22.631323,
+      "longitude": 120.612335,
+      "summary": "位於屏東縣萬巒鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/indafarm/posts/2569051519906096",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.631323,120.612335",
+        "phone": "87990383"
+      },
+      "updated_at": "2027-01-01T11:04:35.343442"
+    },
+    {
       "id": 33,
       "category": "family_hotels",
       "name": "立群花園民宿",
@@ -8540,6 +12565,41 @@
         "phone": "(03)8422200"
       },
       "updated_at": "2027-01-01T10:37:12.272364"
+    },
+    {
+      "id": 46,
+      "category": "campgrounds",
+      "name": "築夢山城休閒農場",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "尖石鄉",
+      "location_name": "築夢山城休閒農場",
+      "address": "新竹縣尖石鄉義興村9鄰馬胎168號",
+      "latitude": 24.671495,
+      "longitude": 121.174783,
+      "summary": "位於新竹縣尖石鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1110622。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/Andydreamcafe/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1110622",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.671495,121.174783",
+        "phone": "917153878"
+      },
+      "updated_at": "2027-01-01T11:04:35.343393"
     },
     {
       "id": 40,
@@ -8683,6 +12743,40 @@
       "updated_at": "2027-01-01T10:37:16.818788"
     },
     {
+      "id": 107,
+      "category": "campgrounds",
+      "name": "紫坪露營區",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "綠島鄉",
+      "location_name": "紫坪露營區",
+      "address": "台東縣綠島鄉鄰近紫坪",
+      "latitude": 22.63750847,
+      "longitude": 121.4975681,
+      "summary": "位於台東縣綠島鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=22.63750847,121.4975681",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.63750847,121.4975681",
+        "phone": "89671133"
+      },
+      "updated_at": "2027-01-01T11:04:35.343441"
+    },
+    {
       "id": 36,
       "category": "restaurants",
       "name": "綠野鄉村湘菜館",
@@ -8713,6 +12807,40 @@
         "phone": "(03)4714828"
       },
       "updated_at": "2027-01-01T10:37:16.818808"
+    },
+    {
+      "id": 154,
+      "category": "campgrounds",
+      "name": "緣溪行露營區",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "埔里鎮",
+      "location_name": "緣溪行露營區",
+      "address": "南投縣埔里鎮蜈蚣里蜈蚣路57號旁",
+      "latitude": 23.976914,
+      "longitude": 120.989657,
+      "summary": "位於南投縣埔里鎮之符合相關法規露營場，營業狀態：營業中，1090528。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.976914,120.989657",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1090528",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.976914,120.989657",
+        "phone": "937598809"
+      },
+      "updated_at": "2027-01-01T11:04:35.343477"
     },
     {
       "id": 39,
@@ -8881,6 +13009,74 @@
       "updated_at": "2027-01-01T10:37:16.818796"
     },
     {
+      "id": 90,
+      "category": "campgrounds",
+      "name": "老官道休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "大湖鄉",
+      "location_name": "老官道休閒農場",
+      "address": "苗栗縣大湖鄉新開村5鄰新開12之1號",
+      "latitude": 24.348961,
+      "longitude": 120.831408,
+      "summary": "位於苗栗縣大湖鄉之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/sky951784/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.348961,120.831408",
+        "phone": "37951784"
+      },
+      "updated_at": "2027-01-01T11:04:35.343427"
+    },
+    {
+      "id": 66,
+      "category": "campgrounds",
+      "name": "老爺的家露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "內門區",
+      "location_name": "老爺的家露營區",
+      "address": "高雄市內門區永興里埤後1-1號",
+      "latitude": 22.986084,
+      "longitude": 120.496863,
+      "summary": "位於高雄市內門區之符合相關法規露營場，營業狀態：營業中，1150102。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://oldman168.mystrikingly.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1150102",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.986084,120.496863",
+        "phone": "921542953"
+      },
+      "updated_at": "2027-01-01T11:04:35.343408"
+    },
+    {
       "id": 5,
       "category": "restaurants",
       "name": "老賊壽司",
@@ -8945,6 +13141,143 @@
       "updated_at": "2027-01-01T10:37:16.818805"
     },
     {
+      "id": 131,
+      "category": "campgrounds",
+      "name": "自家烘焙咖啡休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "通霄鎮",
+      "location_name": "自家烘焙咖啡休閒農場",
+      "address": "苗栗縣通霄鎮福興里9鄰福興101之11號",
+      "latitude": 24.421165,
+      "longitude": 120.740692,
+      "summary": "位於苗栗縣通霄鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#在地美食"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.421165,120.740692",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.421165,120.740692",
+        "phone": "932552997"
+      },
+      "updated_at": "2027-01-01T11:04:35.343459"
+    },
+    {
+      "id": 143,
+      "category": "campgrounds",
+      "name": "艾恩露營地",
+      "region": "南部",
+      "city": "台南市",
+      "district": "玉井區",
+      "location_name": "艾恩露營地",
+      "address": "台南市玉井區三埔里88-1號",
+      "latitude": 23.093909,
+      "longitude": 120.497014,
+      "summary": "位於台南市玉井區之符合相關法規露營場，營業狀態：營業中，1140331。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.093909,120.497014",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140331",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.093909,120.497014",
+        "phone": "928720635"
+      },
+      "updated_at": "2027-01-01T11:04:35.343469"
+    },
+    {
+      "id": 28,
+      "category": "campgrounds",
+      "name": "花岩山林休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "三峽區",
+      "location_name": "花岩山林休閒農場",
+      "address": "有木106之8號",
+      "latitude": 24.8626,
+      "longitude": 121.43523,
+      "summary": "位於新北市三峽區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://calm.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.8626,121.43523",
+        "phone": "226720888 / 935526566"
+      },
+      "updated_at": "2027-01-01T11:04:35.343379"
+    },
+    {
+      "id": 11,
+      "category": "campgrounds",
+      "name": "茄苳營地",
+      "region": "北部",
+      "city": "新竹市",
+      "district": "香山區",
+      "location_name": "茄苳營地",
+      "address": "300新竹市香山區茄苳路70號",
+      "latitude": 24.7558130908337,
+      "longitude": 120.946301826895,
+      "summary": "位於新竹市香山區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.7558130908337,120.946301826895",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.7558130908337,120.946301826895",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343363"
+    },
+    {
       "id": 50,
       "category": "attractions",
       "name": "莒光樓",
@@ -8974,6 +13307,74 @@
         "notes": null
       },
       "updated_at": "2027-01-01T10:37:08.082062"
+    },
+    {
+      "id": 22,
+      "category": "campgrounds",
+      "name": "菁山遊憩區露營場",
+      "region": "北部",
+      "city": "台北市",
+      "district": "士林區",
+      "location_name": "菁山遊憩區露營場",
+      "address": "台北市士林區菁山路101巷71弄16號",
+      "latitude": 25.1535504949024,
+      "longitude": 121.558249131882,
+      "summary": "位於台北市士林區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.star-fountain.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.1535504949024,121.558249131882",
+        "phone": "228629588"
+      },
+      "updated_at": "2027-01-01T11:04:35.343372"
+    },
+    {
+      "id": 39,
+      "category": "campgrounds",
+      "name": "華中露營場",
+      "region": "北部",
+      "city": "台北市",
+      "district": "萬華區",
+      "location_name": "華中露營場",
+      "address": "華中河濱公園",
+      "latitude": 25.0148522781116,
+      "longitude": 121.496344126592,
+      "summary": "位於台北市萬華區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://華中露營場.tw",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.0148522781116,121.496344126592",
+        "phone": "223076929"
+      },
+      "updated_at": "2027-01-01T11:04:35.343387"
     },
     {
       "id": 57,
@@ -9006,6 +13407,41 @@
         "phone": "(03)3882338"
       },
       "updated_at": "2027-01-01T10:37:16.818832"
+    },
+    {
+      "id": 99,
+      "category": "campgrounds",
+      "name": "萬瑞森林樂園",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "橫山鄉",
+      "location_name": "萬瑞森林樂園",
+      "address": "橫山村 23 鄰 23 號",
+      "latitude": 24.7028965124096,
+      "longitude": 121.134655596289,
+      "summary": "位於新竹縣橫山鄉之符合相關法規露營場，營業狀態：營業中，931112。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.7028965124096,121.134655596289",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "931112",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.7028965124096,121.134655596289",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343434"
     },
     {
       "id": 56,
@@ -9071,6 +13507,40 @@
         "phone": "(02)24986166"
       },
       "updated_at": "2027-01-01T10:37:12.278672"
+    },
+    {
+      "id": 110,
+      "category": "campgrounds",
+      "name": "葵扇湖休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "金山區",
+      "location_name": "葵扇湖休閒農場",
+      "address": "新北市金山區兩湖里2鄰葵扇湖18-6號",
+      "latitude": 25.22963953,
+      "longitude": 121.5901354,
+      "summary": "位於新北市金山區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=25.22963953,121.5901354",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.22963953,121.5901354",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343443"
     },
     {
       "id": 6,
@@ -9139,6 +13609,40 @@
       "updated_at": "2027-01-01T10:37:16.818812"
     },
     {
+      "id": 102,
+      "category": "campgrounds",
+      "name": "藍鵲休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "通霄鎮",
+      "location_name": "藍鵲休閒農場",
+      "address": "苗栗縣通霄鎮南和里111號",
+      "latitude": 24.446646,
+      "longitude": 120.721738,
+      "summary": "位於苗栗縣通霄鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.flyscoot.com/index.php/zhtw/promo-fares-tw.html?utm_source=ex_tw&utm_medium=fb_offers&utm_campaign=070113_33_off_promocode_scootbiz",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.446646,120.721738",
+        "phone": "37783790"
+      },
+      "updated_at": "2027-01-01T11:04:35.343437"
+    },
+    {
       "id": 13,
       "category": "attractions",
       "name": "藤枝國家森林遊樂區",
@@ -9176,6 +13680,40 @@
       "updated_at": "2027-01-01T10:37:08.069694"
     },
     {
+      "id": 82,
+      "category": "campgrounds",
+      "name": "虎頭埤風景區",
+      "region": "南部",
+      "city": "台南市",
+      "district": "新化區",
+      "location_name": "虎頭埤風景區",
+      "address": "台南市新化區中興路42巷36號",
+      "latitude": 23.029958,
+      "longitude": 120.345553,
+      "summary": "位於台南市新化區之符合相關法規露營場，營業狀態：營業中，1101027。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://htp.tainan.gov.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1101027",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.029958,120.345553",
+        "phone": "65901325"
+      },
+      "updated_at": "2027-01-01T11:04:35.343421"
+    },
+    {
       "id": 58,
       "category": "attractions",
       "name": "虛江嘯臥碣群",
@@ -9205,6 +13743,178 @@
         "notes": null
       },
       "updated_at": "2027-01-01T10:37:08.084205"
+    },
+    {
+      "id": 45,
+      "category": "campgrounds",
+      "name": "虹毓露營場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "石碇區",
+      "location_name": "虹毓露營場",
+      "address": "新北市石碇區中民里番子坑17號",
+      "latitude": 25.00162,
+      "longitude": 121.67427,
+      "summary": "位於新北市石碇區之符合相關法規露營場，營業狀態：營業中，1140624。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://hongyu-camping.mystrikingly.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140624",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.00162,121.67427",
+        "phone": "912850160"
+      },
+      "updated_at": "2027-01-01T11:04:35.343392"
+    },
+    {
+      "id": 142,
+      "category": "campgrounds",
+      "name": "蜻蜓谷休閒農場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "東勢區",
+      "location_name": "蜻蜓谷休閒農場",
+      "address": "東坑路西盛巷60號",
+      "latitude": 24.234444,
+      "longitude": 120.84625,
+      "summary": "位於台中市東勢區之符合相關法規露營場，營業狀態：營業中，1080528。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/dragonflyvalleyfamily/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1080528",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.234444,120.84625",
+        "phone": "928915963"
+      },
+      "updated_at": "2027-01-01T11:04:35.343468"
+    },
+    {
+      "id": 104,
+      "category": "campgrounds",
+      "name": "蟬說：溪頭生態露營區",
+      "region": "中部",
+      "city": "南投縣",
+      "district": "鹿谷鄉",
+      "location_name": "蟬說：溪頭生態露營區",
+      "address": "森林巷9號",
+      "latitude": 23.677726,
+      "longitude": 120.797759,
+      "summary": "位於南投縣鹿谷鄉之符合相關法規露營場，營業狀態：營業中，1150204。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.chanshuo.tw/xitouecocamping/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1150204",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.677726,120.797759",
+        "phone": "497008136"
+      },
+      "updated_at": "2027-01-01T11:04:35.343438"
+    },
+    {
+      "id": 17,
+      "category": "campgrounds",
+      "name": "西洪露營場",
+      "region": "離島",
+      "city": "金門縣",
+      "district": "金湖鎮",
+      "location_name": "西洪露營場",
+      "address": "安民1之15號",
+      "latitude": 24.445369389193,
+      "longitude": 118.431898147209,
+      "summary": "位於金門縣金湖鎮之符合相關法規露營場，營業狀態：營業中，1140724。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.445369389193,118.431898147209",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1140724",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.445369389193,118.431898147209",
+        "phone": "82318823"
+      },
+      "updated_at": "2027-01-01T11:04:35.343368"
+    },
+    {
+      "id": 101,
+      "category": "campgrounds",
+      "name": "觀星居露營場",
+      "region": "東部",
+      "city": "花蓮縣",
+      "district": "壽豐鄉",
+      "location_name": "觀星居露營場",
+      "address": null,
+      "latitude": 23.852171,
+      "longitude": 121.546852,
+      "summary": "位於花蓮縣壽豐鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1150213。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=23.852171,121.546852",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1150213",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.852171,121.546852",
+        "phone": "912682181"
+      },
+      "updated_at": "2027-01-01T11:04:35.343436"
     },
     {
       "id": 3,
@@ -9341,6 +14051,41 @@
       "updated_at": "2027-01-01T10:37:08.073811"
     },
     {
+      "id": 100,
+      "category": "campgrounds",
+      "name": "谷力農場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "復興區",
+      "location_name": "谷力農場",
+      "address": "桃園市復興區義盛村10鄰義興29號",
+      "latitude": 24.778675,
+      "longitude": 121.372392,
+      "summary": "位於桃園市復興區之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1140108。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.easycamp.com.tw/Store_2542.html",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1140108",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.778675,121.372392",
+        "phone": "939378160"
+      },
+      "updated_at": "2027-01-01T11:04:35.343435"
+    },
+    {
       "id": 47,
       "category": "restaurants",
       "name": "豆麥私房菜(阿義農莊)",
@@ -9371,6 +14116,76 @@
         "phone": "(03)3825716"
       },
       "updated_at": "2027-01-01T10:37:16.818821"
+    },
+    {
+      "id": 139,
+      "category": "campgrounds",
+      "name": "貓頭鷹生態休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "獅潭鄉",
+      "location_name": "貓頭鷹生態休閒農場",
+      "address": "苗栗縣獅潭鄉永興村11鄰14-6號",
+      "latitude": 24.55149,
+      "longitude": 120.926918,
+      "summary": "位於苗栗縣獅潭鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，休閒農場請洽主管機…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.55149,120.926918",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.55149,120.926918",
+        "phone": "37931323"
+      },
+      "updated_at": "2027-01-01T11:04:35.343466"
+    },
+    {
+      "id": 55,
+      "category": "campgrounds",
+      "name": "貴子坑露營場",
+      "region": "北部",
+      "city": "台北市",
+      "district": "北投區",
+      "location_name": "貴子坑露營場",
+      "address": "台北市北投區秀山路161號",
+      "latitude": 25.1520221163981,
+      "longitude": 121.49164783851,
+      "summary": "位於台北市北投區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://gisweb.gov.taipei/tpcamp/Default.aspx",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.1520221163981,121.49164783851",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343400"
     },
     {
       "id": 51,
@@ -9404,6 +14219,177 @@
         "phone": "(03)3889646"
       },
       "updated_at": "2027-01-01T10:37:16.818825"
+    },
+    {
+      "id": 94,
+      "category": "campgrounds",
+      "name": "走馬瀨農場",
+      "region": "南部",
+      "city": "台南市",
+      "district": "大內區",
+      "location_name": "走馬瀨農場",
+      "address": "台南市大內區二溪里唭哩瓦60號",
+      "latitude": 23.136908,
+      "longitude": 120.426214,
+      "summary": "位於台南市大內區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.farm.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.136908,120.426214",
+        "phone": "65760121"
+      },
+      "updated_at": "2027-01-01T11:04:35.343430"
+    },
+    {
+      "id": 120,
+      "category": "campgrounds",
+      "name": "趣漫步休閒農場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "恆春鎮",
+      "location_name": "趣漫步休閒農場",
+      "address": "屏東縣恆春鎮水泉里12鄰樹林路1之10號",
+      "latitude": 21.942461,
+      "longitude": 120.713296,
+      "summary": "位於屏東縣恆春鎮之符合相關法規露營場，營業狀態：營業中，1130819。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.bayforesthotel.com/camping/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1130819",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=21.942461,120.713296",
+        "phone": "88866558"
+      },
+      "updated_at": "2027-01-01T11:04:35.343451"
+    },
+    {
+      "id": 149,
+      "category": "campgrounds",
+      "name": "踏親露營場",
+      "region": "中部",
+      "city": "台中市",
+      "district": "大甲區",
+      "location_name": "踏親露營場",
+      "address": "成功路221號",
+      "latitude": 24.35949334,
+      "longitude": 120.6499583,
+      "summary": "位於台中市大甲區之符合相關法規露營場，營業狀態：營業中，1120804。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.dajiataqin.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1120804",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.35949334,120.6499583",
+        "phone": "983669502"
+      },
+      "updated_at": "2027-01-01T11:04:35.343473"
+    },
+    {
+      "id": 70,
+      "category": "campgrounds",
+      "name": "軒沐居露營區",
+      "region": "東部",
+      "city": "台東縣",
+      "district": "鹿野鄉",
+      "location_name": "軒沐居露營區",
+      "address": "永安村高台路42巷8號",
+      "latitude": 22.9235540099946,
+      "longitude": 121.124503981828,
+      "summary": "位於台東縣鹿野鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1131009。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://xuanmuju.com/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1131009",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.9235540099946,121.124503981828",
+        "phone": "901258367"
+      },
+      "updated_at": "2027-01-01T11:04:35.343411"
+    },
+    {
+      "id": 79,
+      "category": "campgrounds",
+      "name": "輕風椰林露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "六龜區",
+      "location_name": "輕風椰林露營區",
+      "address": "高雄市六龜區三民路70號",
+      "latitude": 22.8897523676011,
+      "longitude": 120.609097430971,
+      "summary": "位於高雄市六龜區之符合相關法規露營場，營業狀態：營業中，1141020。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.coconutcamping.url.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1141020",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.8897523676011,120.609097430971",
+        "phone": "921541425"
+      },
+      "updated_at": "2027-01-01T11:04:35.343418"
     },
     {
       "id": 24,
@@ -9475,6 +14461,40 @@
         "phone": "(03)3884654"
       },
       "updated_at": "2027-01-01T10:37:16.818823"
+    },
+    {
+      "id": 91,
+      "category": "campgrounds",
+      "name": "遠山望月露營區",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "六龜區",
+      "location_name": "遠山望月露營區",
+      "address": "高雄市六龜區寶來花賞溫泉公園",
+      "latitude": 23.1068680429049,
+      "longitude": 120.703156367304,
+      "summary": "位於高雄市六龜區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.spa-grand.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.1068680429049,120.703156367304",
+        "phone": "76883361"
+      },
+      "updated_at": "2027-01-01T11:04:35.343428"
     },
     {
       "id": 45,
@@ -9730,6 +14750,143 @@
         "phone": "(03)3377638"
       },
       "updated_at": "2027-01-01T10:37:16.818775"
+    },
+    {
+      "id": 34,
+      "category": "campgrounds",
+      "name": "金門金寧_中山林露營區",
+      "region": "離島",
+      "city": "金門縣",
+      "district": "金寧鄉",
+      "location_name": "金門金寧_中山林露營區",
+      "address": "后盤村4鄰伯玉路二段 ４６０之１號",
+      "latitude": 24.440854,
+      "longitude": 118.355405,
+      "summary": "位於金門縣金寧鄉之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.440854,118.355405",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.440854,118.355405",
+        "phone": "82313100"
+      },
+      "updated_at": "2027-01-01T11:04:35.343383"
+    },
+    {
+      "id": 129,
+      "category": "campgrounds",
+      "name": "長榮百合國小露營場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "瑪家鄉",
+      "location_name": "長榮百合國小露營場",
+      "address": "屏東縣瑪家鄉瑪家村和平路一段65號",
+      "latitude": 22.698502,
+      "longitude": 120.642799,
+      "summary": "位於屏東縣瑪家鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主管…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.eles.ptc.edu.tw/nss/p/index",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.698502,120.642799",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343458"
+    },
+    {
+      "id": 106,
+      "category": "campgrounds",
+      "name": "關子嶺開心休閒農場",
+      "region": "南部",
+      "city": "台南市",
+      "district": "白河區",
+      "location_name": "關子嶺開心休閒農場",
+      "address": "台南市白河區關嶺里8鄰南寮19-16號",
+      "latitude": 23.322271,
+      "longitude": 120.495787,
+      "summary": "位於台南市白河區之符合相關法規露營場，營業狀態：營業中，1090811。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/happyfarm.url.tw/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1090811",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.322271,120.495787",
+        "phone": "66569198 / 911747775"
+      },
+      "updated_at": "2027-01-01T11:04:35.343440"
+    },
+    {
+      "id": 137,
+      "category": "campgrounds",
+      "name": "阿信巧克力休閒農場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "恆春鎮",
+      "location_name": "阿信巧克力休閒農場",
+      "address": "屏東縣恆春鎮萬里路27-8號",
+      "latitude": 21.997752,
+      "longitude": 120.705406,
+      "summary": "位於屏東縣恆春鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.taiwanchoco.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=21.997752,120.705406",
+        "phone": "88869696"
+      },
+      "updated_at": "2027-01-01T11:04:35.343464"
     },
     {
       "id": 14,
@@ -9996,6 +15153,40 @@
       "updated_at": "2027-01-01T10:37:08.080955"
     },
     {
+      "id": 112,
+      "category": "campgrounds",
+      "name": "隆泉莊園休閒農場",
+      "region": "北部",
+      "city": "桃園市",
+      "district": "龍潭區",
+      "location_name": "隆泉莊園休閒農場",
+      "address": "桃園市龍潭區淮子埔路138巷58-1號",
+      "latitude": 24.855752,
+      "longitude": 121.243964,
+      "summary": "位於桃園市龍潭區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.camptrip.com.tw/camp/%E9%9A%86%E6%B3%89%E8%BE%B2%E8%8E%8A-%E5%93%88%E6%AF%94%E5%B1%8B%E9%9C%B2%E7%87%9F%E5%8D%80/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.855752,121.243964",
+        "phone": "34112777"
+      },
+      "updated_at": "2027-01-01T11:04:35.343444"
+    },
+    {
       "id": 46,
       "category": "family_hotels",
       "name": "雅馥行旅",
@@ -10027,6 +15218,40 @@
         "phone": "(04)22968600"
       },
       "updated_at": "2027-01-01T10:37:12.276201"
+    },
+    {
+      "id": 117,
+      "category": "campgrounds",
+      "name": "雙春濱海遊憩區-Vanaheim愛莊園",
+      "region": "南部",
+      "city": "台南市",
+      "district": "北門區",
+      "location_name": "雙春濱海遊憩區-Vanaheim愛莊園",
+      "address": "台南市北門區雙春里１１鄰雙春７３之１1號",
+      "latitude": 23.305591,
+      "longitude": 120.112589,
+      "summary": "位於台南市北門區之符合相關法規露營場，營業狀態：營業中，1120905。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.facebook.com/vanaheim.love.manor/?locale=zh_TW",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1120905",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=23.305591,120.112589",
+        "phone": "67865355"
+      },
+      "updated_at": "2027-01-01T11:04:35.343448"
     },
     {
       "id": 15,
@@ -10103,6 +15328,40 @@
       "updated_at": "2027-01-01T10:37:08.075730"
     },
     {
+      "id": 60,
+      "category": "campgrounds",
+      "name": "雙溪平林休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "雙溪區",
+      "location_name": "雙溪平林休閒農場",
+      "address": "外平林35號1樓及37號1樓",
+      "latitude": 25.0369725712518,
+      "longitude": 121.853607996297,
+      "summary": "位於新北市雙溪區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.ping-lingfarm.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.0369725712518,121.853607996297",
+        "phone": "224934016"
+      },
+      "updated_at": "2027-01-01T11:04:35.343404"
+    },
+    {
       "id": 24,
       "category": "restaurants",
       "name": "雲南館",
@@ -10133,6 +15392,109 @@
         "phone": "(03)4608287"
       },
       "updated_at": "2027-01-01T10:37:16.818795"
+    },
+    {
+      "id": 145,
+      "category": "campgrounds",
+      "name": "青葉國小露營場",
+      "region": "南部",
+      "city": "屏東縣",
+      "district": "三地門鄉",
+      "location_name": "青葉國小露營場",
+      "address": "屏東縣三地門鄉青葉村光復巷1之2號",
+      "latitude": 22.837692,
+      "longitude": 120.639123,
+      "summary": "位於屏東縣三地門鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，公有露營場請洽主…",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.cyes.ptc.edu.tw/nss/p/index",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.837692,120.639123",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343470"
+    },
+    {
+      "id": 121,
+      "category": "campgrounds",
+      "name": "頂埔休閒農場",
+      "region": "北部",
+      "city": "新北市",
+      "district": "土城區",
+      "location_name": "頂埔休閒農場",
+      "address": "新北市土城區中央路4段135號",
+      "latitude": 24.95646129,
+      "longitude": 121.4212874,
+      "summary": "位於新北市土城區之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.95646129,121.4212874",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.95646129,121.4212874",
+        "phone": "919572909"
+      },
+      "updated_at": "2027-01-01T11:04:35.343451"
+    },
+    {
+      "id": 113,
+      "category": "campgrounds",
+      "name": "飛牛牧場休閒農場",
+      "region": "中部",
+      "city": "苗栗縣",
+      "district": "通霄鎮",
+      "location_name": "飛牛牧場休閒農場",
+      "address": "苗栗縣通霄鎮南和里166號",
+      "latitude": 24.440693,
+      "longitude": 120.741934,
+      "summary": "位於苗栗縣通霄鎮之符合相關法規露營場，營業狀態：營業中，休閒農場請洽主管機關（農業部）。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.flyingcow.com.tw/room/ins.php?index_id=3",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "休閒農場請洽主管機關（農業部）",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.440693,120.741934",
+        "phone": "37782999 / 921286058"
+      },
+      "updated_at": "2027-01-01T11:04:35.343445"
     },
     {
       "id": 13,
@@ -10199,6 +15561,75 @@
       "updated_at": "2027-01-01T10:37:16.818824"
     },
     {
+      "id": 155,
+      "category": "campgrounds",
+      "name": "高美濕地露營區(蟬說-夕陽漫漫)(暫停營業)",
+      "region": "中部",
+      "city": "台中市",
+      "district": "清水區",
+      "location_name": "高美濕地露營區(蟬說-夕陽漫漫)(暫停營業)",
+      "address": "美堤街8號",
+      "latitude": 24.3055085916606,
+      "longitude": 120.547620125115,
+      "summary": "位於台中市清水區之符合相關法規露營場，營業狀態：營業中，1111005。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#自然景觀"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.chanshuo.tw/slowlysunset/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "1111005",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.3055085916606,120.547620125115",
+        "phone": "437022557"
+      },
+      "updated_at": "2027-01-01T11:04:35.343478"
+    },
+    {
+      "id": 103,
+      "category": "campgrounds",
+      "name": "高雄同學農場-遊騎兵特戰基地",
+      "region": "南部",
+      "city": "高雄市",
+      "district": "美濃區",
+      "location_name": "高雄同學農場-遊騎兵特戰基地",
+      "address": "高雄市美濃區吉洋里外六寮500號",
+      "latitude": 22.83272047,
+      "longitude": 120.5303677,
+      "summary": "位於高雄市美濃區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.kaohsiungfarm.com.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=22.83272047,120.5303677",
+        "phone": "76831115"
+      },
+      "updated_at": "2027-01-01T11:04:35.343437"
+    },
+    {
       "id": 20,
       "category": "attractions",
       "name": "鰲鼓濕地森林園區",
@@ -10233,6 +15664,41 @@
         "notes": "小型車：免收費，小型車停車格數 40。小型車：免收費，小型車停車格數 15。"
       },
       "updated_at": "2027-01-01T10:37:08.072211"
+    },
+    {
+      "id": 111,
+      "category": "campgrounds",
+      "name": "鹿林濤營地",
+      "region": "北部",
+      "city": "新竹縣",
+      "district": "五峰鄉",
+      "location_name": "鹿林濤營地",
+      "address": null,
+      "latitude": 24.557177,
+      "longitude": 121.104077,
+      "summary": "位於新竹縣五峰鄉之符合相關法規露營場，營業狀態：營業中，位於原住民地區山林景觀區，1150129。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場",
+        "#原民區營地"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=24.557177,121.104077",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": true,
+        "established_info": "1150129",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=24.557177,121.104077",
+        "phone": null
+      },
+      "updated_at": "2027-01-01T11:04:35.343444"
     },
     {
       "id": 48,
@@ -10361,6 +15827,40 @@
         "phone": "(03)3870489"
       },
       "updated_at": "2027-01-01T10:37:16.818800"
+    },
+    {
+      "id": 73,
+      "category": "campgrounds",
+      "name": "龍門露營渡假基地",
+      "region": "北部",
+      "city": "新北市",
+      "district": "貢寮區",
+      "location_name": "龍門露營渡假基地",
+      "address": "福隆里興隆街100號",
+      "latitude": 25.0198140293769,
+      "longitude": 121.936654158508,
+      "summary": "位於新北市貢寮區之符合相關法規露營場，營業狀態：營業中，公有露營場請洽主管機關。",
+      "tags": [
+        "#戶外露營",
+        "#合法露營場"
+      ],
+      "image_url": null,
+      "source_name": "gov_campgrounds",
+      "source_url": "http://www.lonmen.tw/",
+      "is_active": true,
+      "start_date": null,
+      "end_date": null,
+      "time_info": null,
+      "is_weekend_holiday": false,
+      "details": {
+        "operating_status": "營業中",
+        "legal_status": "符合相關法規露營場",
+        "in_indigenous_area": false,
+        "established_info": "公有露營場請洽主管機關",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=25.0198140293769,121.936654158508",
+        "phone": "224991791"
+      },
+      "updated_at": "2027-01-01T11:04:35.343414"
     }
   ],
   "category_counts": {
@@ -10368,14 +15868,18 @@
     "events": 120,
     "attractions": 60,
     "family_hotels": 60,
-    "restaurants": 60
+    "restaurants": 60,
+    "campgrounds": 160
   },
   "available_tags": [
+    "#戶外露營",
+    "#合法露營場",
     "#在地美食",
-    "#室內備案",
     "#自然景觀",
+    "#室內備案",
     "#親子友善",
     "#活動快閃",
+    "#原民區營地",
     "#親子住宿",
     "#親子活動",
     "#文創手作",
@@ -10383,12 +15887,19 @@
     "#國家森林遊樂區",
     "#風景景點",
     "#免費入場",
-    "#夜遊推薦",
-    "#賞鳥",
-    "#期間限定",
-    "#戲水泡湯"
+    "#夜遊推薦"
   ],
   "crawler_logs": [
+    {
+      "id": 21,
+      "source_name": "gov_campgrounds",
+      "status": "success",
+      "items_fetched": 160,
+      "items_inserted": 160,
+      "items_updated": 0,
+      "error_message": null,
+      "executed_at": "2027-01-01T11:04:35.351075"
+    },
     {
       "id": 20,
       "source_name": "tdx_v2_restaurant",
@@ -10578,16 +16089,6 @@
       "items_updated": 0,
       "error_message": "尚未於 .env 配置有效的 TDX_CLIENT_ID / TDX_CLIENT_SECRET，略過 TDX V2.0 抓取。",
       "executed_at": "2027-01-01T05:27:03.556238"
-    },
-    {
-      "id": 1,
-      "source_name": "gov_holiday_calendar",
-      "status": "success",
-      "items_fetched": 365,
-      "items_inserted": 365,
-      "items_updated": 0,
-      "error_message": null,
-      "executed_at": "2027-01-01T05:27:03.461978"
     }
   ]
 }

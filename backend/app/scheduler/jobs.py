@@ -28,6 +28,7 @@ from app.scrapers import (
     TDXHotelScraper,
     TDXRestaurantScraper,
     TDXScenicSpotScraper,
+    TaiwanCampgroundScraper,
     TaiwanHolidayCalendarScraper,
 )
 from app.services.line_push import LinePushService
@@ -81,6 +82,7 @@ def run_weekly_crawl_job() -> List[Dict[str, Any]]:
                 TDXScenicSpotScraper(top=200),
                 TDXHotelScraper(top=200, only_family_friendly=False),
                 TDXRestaurantScraper(top=200),
+                TaiwanCampgroundScraper(max_items=200),
             ]
         )
         deactivate_expired_items(db)

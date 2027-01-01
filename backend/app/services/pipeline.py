@@ -26,6 +26,7 @@ from app.constants.regions import (
 )
 from app.db.models import (
     Attraction,
+    Campground,
     CrawlerLog,
     Event,
     FamilyHotel,
@@ -55,6 +56,7 @@ CATEGORY_MODEL_MAP: Dict[CategoryType, Type[Any]] = {
     "attractions": Attraction,
     "family_hotels": FamilyHotel,
     "restaurants": Restaurant,
+    "campgrounds": Campground,
 }
 
 
@@ -307,6 +309,17 @@ class DataPipelineRunner:
                     "cuisine_type": extra.get("cuisine_type"),
                     "opening_hours": extra.get("opening_hours"),
                     "signature_dishes": list(extra.get("signature_dishes") or []),
+                    "map_url": extra.get("map_url"),
+                    "phone": extra.get("phone"),
+                }
+            )
+        elif item.category == "campgrounds":
+            payload.update(
+                {
+                    "operating_status": extra.get("operating_status"),
+                    "legal_status": extra.get("legal_status"),
+                    "in_indigenous_area": bool(extra.get("in_indigenous_area", False)),
+                    "established_info": extra.get("established_info"),
                     "map_url": extra.get("map_url"),
                     "phone": extra.get("phone"),
                 }

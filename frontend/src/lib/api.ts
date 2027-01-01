@@ -44,6 +44,10 @@ export interface PulseItem {
     booking_url?: string | null;
     cuisine_type?: string | null;
     signature_dishes?: string[];
+    operating_status?: string | null;
+    legal_status?: string | null;
+    in_indigenous_area?: boolean;
+    established_info?: string | null;
     map_url?: string | null;
     phone?: string | null;
   };
@@ -146,6 +150,7 @@ function filterSnapshotItems(
     attractions: 0,
     family_hotels: 0,
     restaurants: 0,
+    campgrounds: 0,
   };
   const tagFreq = new Map<string, number>();
 

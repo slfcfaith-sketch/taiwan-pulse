@@ -16,6 +16,7 @@ import {
   Search,
   Sparkles,
   Store,
+  Tent,
   Utensils,
   X,
 } from "lucide-react";
@@ -58,6 +59,7 @@ const CATEGORY_ICONS: Record<CategoryId, React.ReactNode> = {
   attractions: <Mountain className="h-5 w-5" />,
   family_hotels: <Baby className="h-5 w-5" />,
   restaurants: <Utensils className="h-5 w-5" />,
+  campgrounds: <Tent className="h-5 w-5" />,
 };
 
 export function TaiwanPulseApp() {
@@ -96,6 +98,7 @@ export function TaiwanPulseApp() {
     attractions: 0,
     family_hotels: 0,
     restaurants: 0,
+    campgrounds: 0,
   });
   const [availableTags, setAvailableTags] = useState<string[]>([]);
   const [crawlerLogs, setCrawlerLogs] = useState<CrawlerLogItem[]>([]);
@@ -285,7 +288,7 @@ export function TaiwanPulseApp() {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="搜尋市集、展覽、景點、親子飯店、美食或縣市…"
+              placeholder="搜尋市集、展覽、景點、親子飯店、美食、露營營區或縣市…"
               className="w-full rounded-full border border-paper-300 bg-paper-100/80 py-1.5 pl-9 pr-8 text-sm text-ink-900 placeholder:text-ink-400 focus:border-formosa-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-formosa-500/20"
             />
             {searchInput && (
@@ -347,7 +350,7 @@ export function TaiwanPulseApp() {
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="搜尋全台市集、活動、景點、飯店、美食…"
+            placeholder="搜尋全台市集、活動、景點、飯店、美食、露營…"
             className="w-full rounded-full border border-paper-300 bg-white py-2 pl-9 pr-8 text-sm text-ink-900 placeholder:text-ink-400 focus:border-formosa-600 focus:outline-none"
           />
           {searchInput && (
@@ -406,8 +409,8 @@ export function TaiwanPulseApp() {
             )}
           </div>
 
-          {/* 五大分類快速入口 */}
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          {/* 六大分類快速入口 */}
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
             <button
               type="button"
               onClick={() => handleQuickCategory("all")}
@@ -446,7 +449,7 @@ export function TaiwanPulseApp() {
                       : "text-ink-500"
                   }`}
                 >
-                  五大類別一次逛完
+                  六大類別一次逛完
                 </div>
               </div>
             </button>

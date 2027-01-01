@@ -28,6 +28,7 @@ from app.constants.regions import (
 from app.db.base import get_db
 from app.db.models import (
     Attraction,
+    Campground,
     CrawlerLog,
     Event,
     FamilyHotel,
@@ -44,6 +45,7 @@ CATEGORY_MODELS = {
     "attractions": Attraction,
     "family_hotels": FamilyHotel,
     "restaurants": Restaurant,
+    "campgrounds": Campground,
 }
 
 
@@ -92,6 +94,15 @@ def _serialize_item(category: str, row: Any) -> PulseItemOut:
             "cuisine_type": row.cuisine_type,
             "opening_hours": row.opening_hours,
             "signature_dishes": list(row.signature_dishes or []),
+            "map_url": row.map_url,
+            "phone": row.phone,
+        }
+    elif category == "campgrounds":
+        details = {
+            "operating_status": row.operating_status,
+            "legal_status": row.legal_status,
+            "in_indigenous_area": bool(row.in_indigenous_area),
+            "established_info": row.established_info,
             "map_url": row.map_url,
             "phone": row.phone,
         }
@@ -298,7 +309,14 @@ def _fetch_filtered_items(
         combined = all_matching_by_category[category]
     else:
         combined = []
-        for cat_key in ("markets", "events", "attractions", "family_hotels", "restaurants"):
+        for cat_key in (
+            "markets",
+            "events",
+            "attractions",
+            "family_hotels",
+            "restaurants",
+            "campgrounds",
+        ):
             combined.extend(all_matching_by_category[cat_key])
 
     # 排序：優先週末限定與近期開始活動，其次依座標完整度與名稱穩定排序
@@ -360,7 +378,7 @@ def list_items(
     ),
     tags: Optional[str] = Query(default=None, description="逗號分隔的特色標籤"),
     q: Optional[str] = Query(default=None, description="關鍵字搜尋"),
-    limit: int = Query(default=120, ge=1, le=500),
+    limit: int = Query(default=120, ge=1, le=1000),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
 ) -> ItemsListResponse:

@@ -68,6 +68,17 @@ export const CATEGORY_THEMES: Record<CategoryId, CategoryTheme> = {
     borderClass: "border-amber-200",
     dotClass: "bg-amber-600",
   },
+  campgrounds: {
+    id: "campgrounds",
+    label: "露營營區",
+    shortLabel: "露營營區",
+    description: "合法營地・山林星空・戶外放電",
+    hex: "#15803D",
+    badgeClass: "bg-green-50 text-green-800 ring-1 ring-green-200/90",
+    softBgClass: "bg-green-50/70 hover:bg-green-100/70",
+    borderClass: "border-green-200",
+    dotClass: "bg-green-700",
+  },
 };
 
 export const SOURCE_LABELS: Record<string, string> = {
@@ -79,6 +90,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   tdx_v2_family_hotel: "TDX V2.0 旅宿",
   tdx_v2_restaurant: "TDX V2.0 餐飲",
   gov_holiday_calendar: "政府辦公日曆表",
+  gov_campgrounds: "觀光署合法露營場",
   demo_seed: "精選展示資料",
 };
 

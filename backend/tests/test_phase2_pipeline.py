@@ -29,6 +29,7 @@ from app.db.models import (  # noqa: E402
     Restaurant,
 )
 from app.scrapers.base import BaseScraper  # noqa: E402
+from app.scrapers.campgrounds import TaiwanCampgroundScraper  # noqa: E402
 from app.scrapers.holiday_calendar import TaiwanHolidayCalendarScraper  # noqa: E402
 from app.scrapers.iculture import ICultureScraper  # noqa: E402
 from app.scrapers.markets import (  # noqa: E402
@@ -402,6 +403,25 @@ class TestSummarizerAndScrapers(unittest.TestCase):
         self.assertEqual(len(pier2_items), 1)
         self.assertEqual(pier2_items[0].category, "events")
         self.assertEqual(pier2_items[0].end_date, date(2027, 2, 28))
+
+    def test_campground_csv_parsing_and_legal_filtering(self) -> None:
+        sample_csv = (
+            "露營場名稱,縣市別,縣市代碼,鄉/鎮/市/區,營業狀態,經度,緯度,地址,電話,手機,網站,"
+            "符合相關法規露營場／違反相關法規露營場,違反相關法規,是否有在原民區,露營場設置時間\n"
+            "稻庄休閒農場,宜蘭縣,10002,三星鄉,營業中,121.628,24.669,宜蘭縣三星鄉福和路71巷16號,03-9892809,,https://example.tw/camp1,符合相關法規露營場,,否,合法登記\n"
+            "違規示範營區,臺中市,66000,和平區,營業中,120.9,24.2,臺中市和平區山路1號,,,https://example.tw/bad,違反相關法規露營場,農地違規,是,\n"
+            "暫停營業營區,南投縣,10008,仁愛鄉,停業,121.1,24.0,南投縣仁愛鄉2號,,,,符合相關法規露營場,,是,\n"
+            "武陵山林露營區,臺中市,66000,和平區,營業中,121.31,24.35,臺中市和平區武陵路3號,04-25901259,,wuling-farm.com.tw,符合相關法規露營場,,是,森林遊樂區\n"
+        )
+        scraper = TaiwanCampgroundScraper(max_items=10)
+        items = scraper.parse_csv_text(sample_csv)
+        self.assertEqual(len(items), 2)
+        names = {it.name for it in items}
+        self.assertEqual(names, {"稻庄休閒農場", "武陵山林露營區"})
+        wuling = next(it for it in items if it.name == "武陵山林露營區")
+        self.assertEqual(wuling.source_url, "https://wuling-farm.com.tw")
+        self.assertTrue(wuling.extra["in_indigenous_area"])
+        self.assertIn("#合法露營場", wuling.tags)
 
 
 class TestPipelineDeduplicationAndIsolation(unittest.TestCase):

@@ -43,7 +43,7 @@ def main() -> None:
             time_range="all",
             tags=None,
             q=None,
-            limit=500,
+            limit=1000,
             offset=0,
             db=db,
         ).model_dump(mode="json")
