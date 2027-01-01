@@ -1,16 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
+  ArrowUpRight,
   Calendar,
-  Clock,
-  ExternalLink,
   MapPin,
   ShieldCheck,
   Sparkles,
-  Tag,
-  Ticket,
-  Utensils,
 } from "lucide-react";
 import {
   CATEGORY_THEMES,
@@ -32,145 +28,144 @@ export function ItemCard({
   onSelect,
   onFocusMap,
 }: ItemCardProps) {
+  const [imgFailed, setImgFailed] = useState(false);
   const theme = CATEGORY_THEMES[item.category];
   const dateLabel = formatDateRange(item.start_date, item.end_date);
   const hasCoords =
     typeof item.latitude === "number" && typeof item.longitude === "number";
+  const showPhoto = Boolean(item.image_url && !imgFailed);
 
-  const displayTags = [
-    ...(item.details.family_facility_tags || []),
-    ...item.tags,
-  ]
-    .filter((tag, idx, arr) => arr.indexOf(tag) === idx)
-    .slice(0, 4);
+  const metaNote =
+    dateLabel ||
+    item.details.price_range ||
+    item.details.cuisine_type ||
+    item.details.opening_hours ||
+    null;
 
   return (
     <article
       onClick={() => onSelect(item)}
-      className={`group relative min-w-0 cursor-pointer overflow-hidden rounded-2xl border bg-white p-4 transition-all duration-200 ${
+      className={`group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
         isSelected
-          ? "border-formosa-600 ring-2 ring-formosa-500/20 shadow-card-hover"
-          : "border-paper-300/90 shadow-card hover:-translate-y-0.5 hover:border-formosa-500/50 hover:shadow-card-hover"
+          ? "border-zinc-900 ring-1 ring-zinc-900 shadow-card-hover"
+          : "border-zinc-200/90 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-card-hover"
       }`}
     >
-      {/* 頂部徽章列 */}
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${theme.badgeClass}`}
-          >
-            <span className={`h-1.5 w-1.5 rounded-full ${theme.dotClass}`} />
+      {/* 16:10 日系畫報封面區 */}
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100"
+        style={!showPhoto ? { background: theme.coverGradient } : undefined}
+      >
+        {showPhoto ? (
+          <img
+            src={item.image_url!}
+            alt={item.name}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between p-4 text-white/90">
+            <span className="text-[10px] font-bold tracking-[0.22em] text-white/70">
+              {theme.enLabel} · TAIWAN
+            </span>
+            <div className="font-serif text-lg font-bold leading-snug text-white/95 line-clamp-2">
+              {item.city}
+              {item.district ? `・${item.district}` : ""}
+            </div>
+          </div>
+        )}
+
+        {/* 柔和底部壓黑漸層讓徽章清楚 */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+
+        {/* 左上／左下極簡雜誌標籤 */}
+        <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-zinc-900 shadow-sm backdrop-blur-sm">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: theme.hex }}
+            />
             {theme.shortLabel}
           </span>
-          {item.is_weekend_holiday && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sunset-50 px-2 py-0.5 text-[11px] font-semibold text-sunset-700 ring-1 ring-sunset-200/80">
-              <Sparkles className="h-3 w-3" />
-              週末／連假
-            </span>
-          )}
+
           {item.category === "campgrounds" &&
             item.details.legal_status?.includes("符合") && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-semibold text-green-800 ring-1 ring-green-200">
+              <span className="inline-flex items-center gap-1 rounded-full bg-lime-900/90 px-2 py-0.5 text-[10px] font-semibold text-lime-50 backdrop-blur-sm">
                 <ShieldCheck className="h-3 w-3" />
                 合法營地
               </span>
             )}
+
+          {item.is_weekend_holiday && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-700/90 px-2 py-0.5 text-[10px] font-semibold text-amber-50 backdrop-blur-sm">
+              <Sparkles className="h-2.5 w-2.5" />
+              週末推薦
+            </span>
+          )}
         </div>
-        <span className="text-[11px] font-medium text-ink-400">
+
+        {/* 右下角來源微標 */}
+        <span className="absolute bottom-2.5 right-3 text-[10px] font-medium tracking-wide text-white/85">
           {formatSourceLabel(item.source_name)}
         </span>
       </div>
 
-      {/* 標題 */}
-      <h3 className="mb-1.5 line-clamp-2 break-words text-[15px] font-bold leading-snug text-ink-900 transition-colors group-hover:text-formosa-700">
-        {item.name}
-      </h3>
-
-      {/* 地區與時間核心資訊 */}
-      <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-500">
-        <span className="inline-flex items-center gap-1 font-medium text-ink-700">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-formosa-600" />
-          {item.city}
-          {item.district ? `・${item.district}` : ""}
-        </span>
-
-        {dateLabel && (
-          <span className="inline-flex items-center gap-1 tabular-nums">
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-sunset-600" />
-            {dateLabel}
-            {item.time_info ? ` (${item.time_info})` : ""}
-          </span>
-        )}
-
-        {!dateLabel && item.details.opening_hours && (
-          <span className="inline-flex max-w-[220px] items-center gap-1 truncate">
-            <Clock className="h-3.5 w-3.5 shrink-0 text-ink-400" />
-            {item.details.opening_hours}
-          </span>
-        )}
-
-        {item.details.cuisine_type && (
-          <span className="inline-flex items-center gap-1 text-amber-700">
-            <Utensils className="h-3.5 w-3.5 shrink-0" />
-            {item.details.cuisine_type}
-          </span>
-        )}
-
-        {item.details.price_range && (
-          <span className="inline-flex items-center gap-1 font-medium text-pink-700">
-            <Ticket className="h-3.5 w-3.5 shrink-0" />
-            {item.details.price_range}
-          </span>
-        )}
-      </div>
-
-      {/* 規則式 50 字摘要 */}
-      {item.summary && (
-        <p className="mb-3 line-clamp-2 break-words text-[13px] leading-relaxed text-ink-500">
-          {item.summary}
-        </p>
-      )}
-
-      {/* 特色標籤與快捷動作 */}
-      <div className="flex items-end justify-between gap-2 pt-1">
-        <div className="flex flex-wrap gap-1.5">
-          {displayTags.map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center gap-0.5 rounded-md bg-paper-100 px-2 py-0.5 text-[11px] font-medium text-ink-700"
-            >
-              <Tag className="h-2.5 w-2.5 text-ink-400" />
-              {tag.replace(/^#/, "")}
+      {/* 下半部留白文字區 */}
+      <div className="flex flex-1 flex-col justify-between p-4">
+        <div className="min-w-0">
+          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] font-medium text-zinc-500">
+            <span className="inline-flex min-w-0 items-center gap-1 truncate">
+              <MapPin className="h-3 w-3 shrink-0 text-zinc-400" />
+              <span className="truncate">
+                {item.city}
+                {item.district ? `・${item.district}` : ""}
+              </span>
             </span>
-          ))}
+            {dateLabel && (
+              <span className="inline-flex shrink-0 items-center gap-1 font-semibold tabular-nums text-amber-800">
+                <Calendar className="h-3 w-3" />
+                {dateLabel}
+              </span>
+            )}
+          </div>
+
+          <h3 className="font-serif line-clamp-2 break-words text-[16px] font-bold leading-snug text-zinc-900 transition-colors group-hover:text-amber-800">
+            {item.name}
+          </h3>
+
+          {item.summary && (
+            <p className="mt-1.5 line-clamp-2 break-words text-xs leading-relaxed text-zinc-500">
+              {item.summary}
+            </p>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
-          {hasCoords && onFocusMap && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onFocusMap(item);
-              }}
-              className="rounded-lg border border-paper-300 bg-paper-50 px-2 py-1 text-[11px] font-semibold text-formosa-700 transition-colors hover:border-formosa-500 hover:bg-formosa-50"
-              title="在地圖上定位"
-            >
-              地圖定位
-            </button>
-          )}
-          {item.source_url && (
-            <a
-              href={item.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-paper-100 hover:text-ink-900"
-              title="開啟官方來源連結"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          )}
+        {/* 底部細線動作列 */}
+        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-zinc-100 pt-2.5">
+          <span className="truncate text-[11px] text-zinc-500">
+            {!dateLabel && metaNote
+              ? metaNote
+              : item.tags.slice(0, 2).join("  ")}
+          </span>
+
+          <div className="flex shrink-0 items-center gap-2">
+            {hasCoords && onFocusMap && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onFocusMap(item);
+                }}
+                className="text-[11px] font-semibold text-zinc-600 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-900 hover:decoration-zinc-900"
+              >
+                地圖定位
+              </button>
+            )}
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 transition-colors group-hover:bg-zinc-900 group-hover:text-white">
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
         </div>
       </div>
     </article>

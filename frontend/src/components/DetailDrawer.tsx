@@ -64,7 +64,7 @@ export function DetailDrawer({ item, onClose }: DetailDrawerProps) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* 頂部 Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-paper-300 bg-paper-50/95 px-5 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white/95 px-5 py-4 backdrop-blur-sm">
           <div className="flex items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${theme.badgeClass}`}
@@ -102,15 +102,15 @@ export function DetailDrawer({ item, onClose }: DetailDrawerProps) {
           )}
 
           <div>
-            <div className="mb-1 text-xs font-semibold text-formosa-700">
+            <div className="mb-1 text-xs font-semibold tracking-wide text-zinc-500">
               {item.region} ・ {item.city}
               {item.district ? ` ・ ${item.district}` : ""}
             </div>
-            <h2 className="text-xl font-bold leading-snug text-ink-900">
+            <h2 className="font-serif text-xl font-bold leading-snug text-zinc-900">
               {item.name}
             </h2>
             {item.summary && (
-              <p className="mt-2.5 rounded-xl bg-white p-3.5 text-sm leading-relaxed text-ink-700 ring-1 ring-paper-300/80">
+              <p className="mt-2.5 rounded-xl bg-paper-100 p-3.5 text-sm leading-relaxed text-zinc-700">
                 {item.summary}
               </p>
             )}
@@ -335,14 +335,14 @@ export function DetailDrawer({ item, onClose }: DetailDrawerProps) {
         </div>
 
         {/* 底部動作列 */}
-        <div className="sticky bottom-0 flex gap-2.5 border-t border-paper-300 bg-white p-4">
+        <div className="sticky bottom-0 flex gap-2.5 border-t border-zinc-200 bg-white p-4">
           <a
             href={googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-paper-300 bg-paper-50 px-4 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-paper-200"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-900 transition-colors hover:border-zinc-900 hover:bg-zinc-50"
           >
-            <Navigation className="h-4 w-4 text-formosa-700" />
+            <Navigation className="h-3.5 w-3.5" />
             Google 地圖導航
           </a>
           {(item.details.booking_url || item.source_url) && (
@@ -350,9 +350,9 @@ export function DetailDrawer({ item, onClose }: DetailDrawerProps) {
               href={item.details.booking_url || item.source_url || "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-formosa-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-formosa-800"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-700"
             >
-              <ExternalLink className="h-4 w-4" />
+              <ExternalLink className="h-3.5 w-3.5" />
               {item.category === "family_hotels" ? "官網 / 訂房連結" : "開啟原始來源"}
             </a>
           )}

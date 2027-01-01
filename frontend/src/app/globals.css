@@ -7,18 +7,17 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf8f4;
-    color: #1c1917;
+    background-color: #ffffff;
+    color: #18181b;
   }
 
   body {
-    background-color: #faf8f4;
-    color: #1c1917;
+    background-color: #ffffff;
+    color: #18181b;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* 隱藏水平捲軸但保持觸控滑動 */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -27,18 +26,18 @@
   scrollbar-width: none;
 }
 
-/* Leaflet 雜誌風 Popup 與控制項微調 */
+/* 日系雜誌極簡地圖與 Popup 樣式 */
 .leaflet-container {
   font-family: inherit;
-  background-color: #e8f0ef;
+  background-color: #eef3f5;
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 16px !important;
-  box-shadow: 0 12px 32px -6px rgba(28, 25, 23, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 34px -8px rgba(24, 24, 27, 0.22) !important;
   padding: 0 !important;
   overflow: hidden;
-  border: 1px solid #eae4da;
+  border: 1px solid #e4e4e7;
 }
 
 .leaflet-popup-content {
@@ -49,21 +48,21 @@
 .leaflet-popup-close-button {
   top: 8px !important;
   right: 8px !important;
-  color: #57534e !important;
+  color: #71717a !important;
   font-size: 18px !important;
 }
 
 @keyframes pulse-ring {
   0% {
     transform: scale(0.85);
-    opacity: 0.75;
+    opacity: 0.7;
   }
   70% {
-    transform: scale(1.8);
+    transform: scale(1.9);
     opacity: 0;
   }
   100% {
-    transform: scale(1.8);
+    transform: scale(1.9);
     opacity: 0;
   }
 }

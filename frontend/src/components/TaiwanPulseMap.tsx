@@ -21,6 +21,56 @@ interface TaiwanPulseMapProps {
   onOpenDetail: (item: PulseItem) => void;
 }
 
+// 台灣全境嚴格鎖定邊界（涵蓋台灣本島、澎湖、金門、馬祖、蘭嶼、綠島、小琉球，無法縮出世界地圖）
+const TAIWAN_BOUNDS = L.latLngBounds(
+  L.latLng(21.65, 118.05),
+  L.latLng(26.48, 122.25)
+);
+const TAIWAN_MIN_ZOOM = 7;
+const TAIWAN_MAX_ZOOM = 18;
+
+// 反向遮罩多邊形：將台灣本島與澎湖、金門、馬祖完整挖空露出，柔和覆蓋周邊他國陸地，使地圖純粹聚焦台灣
+const WORLD_OUTER_RING: L.LatLngExpression[] = [
+  [-85, -180],
+  [85, -180],
+  [85, 180],
+  [-85, 180],
+];
+
+const TAIWAN_MAIN_ISLAND_HOLE: L.LatLngExpression[] = [
+  [25.42, 121.35],
+  [25.42, 122.15],
+  [24.45, 122.12],
+  [22.90, 121.75],
+  [21.82, 121.72],
+  [21.78, 120.60],
+  [22.25, 120.12],
+  [23.20, 119.92],
+  [24.30, 120.38],
+  [25.18, 120.92],
+];
+
+const PENGHU_HOLE: L.LatLngExpression[] = [
+  [23.85, 119.25],
+  [23.85, 119.75],
+  [23.15, 119.75],
+  [23.15, 119.25],
+];
+
+const KINMEN_HOLE: L.LatLngExpression[] = [
+  [24.55, 118.18],
+  [24.55, 118.53],
+  [24.35, 118.53],
+  [24.35, 118.18],
+];
+
+const MATSU_HOLE: L.LatLngExpression[] = [
+  [26.42, 119.86],
+  [26.42, 120.55],
+  [25.92, 120.55],
+  [25.92, 119.86],
+];
+
 function escapeHtml(text: string): string {
   return text
     .replaceAll("&", "&amp;")
@@ -45,7 +95,7 @@ function createSelectedPinIcon(hex: string): L.DivIcon {
           border-radius:9999px;
           background:${hex};
           border:3px solid #ffffff;
-          box-shadow:0 4px 12px rgba(28,25,23,0.36);
+          box-shadow:0 4px 12px rgba(24,24,27,0.34);
         "></span>
       </div>
     `,
@@ -62,37 +112,37 @@ function buildPopupElement(
   const theme = CATEGORY_THEMES[item.category];
   const dateStr = formatDateRange(item.start_date, item.end_date);
   const popupEl = document.createElement("div");
-  popupEl.className = "p-3.5 text-ink-900";
+  popupEl.className = "p-4 text-zinc-900";
   popupEl.innerHTML = `
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-      <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${theme.hex};"></span>
-      <span style="font-size:11px;font-weight:700;color:${theme.hex};">${escapeHtml(theme.shortLabel)}</span>
-      <span style="font-size:11px;color:#78716C;">${escapeHtml(item.city)}${item.district ? "・" + escapeHtml(item.district) : ""}</span>
+      <span style="display:inline-block;width:7px;height:7px;border-radius:9999px;background:${theme.hex};"></span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:${theme.hex};">${escapeHtml(theme.shortLabel)}</span>
+      <span style="font-size:11px;color:#71717A;">${escapeHtml(item.city)}${item.district ? "・" + escapeHtml(item.district) : ""}</span>
     </div>
-    <div style="font-size:14px;font-weight:700;line-height:1.35;margin-bottom:4px;color:#1C1917;">
+    <div style="font-size:14px;font-weight:700;line-height:1.4;margin-bottom:4px;color:#18181B;">
       ${escapeHtml(item.name)}
     </div>
     ${
       dateStr
-        ? `<div style="font-size:11px;color:#EA580C;font-weight:600;margin-bottom:4px;">📅 ${escapeHtml(dateStr)}</div>`
+        ? `<div style="font-size:11px;color:#B45309;font-weight:600;margin-bottom:5px;">${escapeHtml(dateStr)}</div>`
         : ""
     }
     ${
       item.summary
-        ? `<p style="font-size:12px;line-height:1.45;color:#57534E;margin:0 0 10px 0;">${escapeHtml(item.summary)}</p>`
+        ? `<p style="font-size:12px;line-height:1.5;color:#52525B;margin:0 0 11px 0;">${escapeHtml(item.summary)}</p>`
         : ""
     }
     <button type="button" data-open-detail="1" style="
       width:100%;
       border:none;
-      border-radius:10px;
-      background:#0F766E;
+      border-radius:9999px;
+      background:#18181B;
       color:#ffffff;
       font-size:12px;
       font-weight:600;
-      padding:7px 10px;
+      padding:7px 12px;
       cursor:pointer;
-    ">查看完整情報</button>
+    ">閱讀完整介紹</button>
   `;
 
   const btn = popupEl.querySelector("[data-open-detail='1']");
@@ -115,7 +165,6 @@ export default function TaiwanPulseMap({
   const canvasRendererRef = useRef<L.Canvas | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const highlightLayerRef = useRef<L.LayerGroup | null>(null);
-  const markerByKeyRef = useRef<Map<string, L.Layer>>(new Map());
   const onSelectRef = useRef(onSelectItem);
   const onOpenDetailRef = useRef(onOpenDetail);
   const selectedRegionRef = useRef(selectedRegion);
@@ -132,10 +181,10 @@ export default function TaiwanPulseMap({
           typeof item.longitude === "number" &&
           Number.isFinite(item.latitude) &&
           Number.isFinite(item.longitude) &&
-          item.latitude >= -90 &&
-          item.latitude <= 90 &&
-          item.longitude >= -180 &&
-          item.longitude <= 180
+          item.latitude >= 21.5 &&
+          item.latitude <= 26.6 &&
+          item.longitude >= 117.9 &&
+          item.longitude <= 122.4
       ),
     [items]
   );
@@ -144,25 +193,26 @@ export default function TaiwanPulseMap({
     map: L.Map,
     center: [number, number],
     zoom: number,
-    duration = 0.75
+    duration = 0.7
   ) => {
     const [lat, lng] = center;
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(zoom)) {
       return;
     }
+    const clampedZoom = Math.max(TAIWAN_MIN_ZOOM, Math.min(TAIWAN_MAX_ZOOM, zoom));
     const size = map.getSize();
     if (!size || size.x <= 0 || size.y <= 0) {
-      map.setView([lat, lng], zoom, { animate: false });
+      map.setView([lat, lng], clampedZoom, { animate: false });
       return;
     }
     try {
-      map.flyTo([lat, lng], zoom, { duration });
+      map.flyTo([lat, lng], clampedZoom, { duration });
     } catch {
-      map.setView([lat, lng], zoom, { animate: false });
+      map.setView([lat, lng], clampedZoom, { animate: false });
     }
   };
 
-  // 初始化 Leaflet 地圖實例（啟用 Canvas Renderer 支撐 2,000+ 點位 60fps 渲染）
+  // 初始化純台灣鎖定範圍 Leaflet 地圖（CartoDB Positron 日系極簡底圖 + 周邊他國柔化遮罩）
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -171,6 +221,10 @@ export default function TaiwanPulseMap({
     const map = L.map(el, {
       center: DEFAULT_MAP_VIEW.center,
       zoom: DEFAULT_MAP_VIEW.zoom,
+      minZoom: TAIWAN_MIN_ZOOM,
+      maxZoom: TAIWAN_MAX_ZOOM,
+      maxBounds: TAIWAN_BOUNDS,
+      maxBoundsViscosity: 1.0,
       zoomControl: false,
       scrollWheelZoom: true,
       preferCanvas: true,
@@ -179,11 +233,35 @@ export default function TaiwanPulseMap({
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 18,
-    }).addTo(map);
+    L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+      {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+        subdomains: "abcd",
+        minZoom: TAIWAN_MIN_ZOOM,
+        maxZoom: TAIWAN_MAX_ZOOM,
+        noWrap: true,
+        bounds: TAIWAN_BOUNDS,
+      }
+    ).addTo(map);
+
+    // 柔和遮蔽台灣本島與離島以外的他國陸地，使畫面純粹聚焦於台灣
+    L.polygon(
+      [
+        WORLD_OUTER_RING,
+        TAIWAN_MAIN_ISLAND_HOLE,
+        PENGHU_HOLE,
+        KINMEN_HOLE,
+        MATSU_HOLE,
+      ],
+      {
+        stroke: false,
+        fillColor: "#e6eef2",
+        fillOpacity: 0.94,
+        interactive: false,
+      }
+    ).addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
     const highlightLayer = L.layerGroup().addTo(map);
@@ -201,7 +279,9 @@ export default function TaiwanPulseMap({
         if (wasHidden) {
           wasHidden = false;
           const view = getMapViewForRegion(selectedRegionRef.current);
-          map.setView(view.center, view.zoom, { animate: false });
+          map.setView(view.center, Math.max(TAIWAN_MIN_ZOOM, view.zoom), {
+            animate: false,
+          });
         }
       } else {
         wasHidden = true;
@@ -216,11 +296,10 @@ export default function TaiwanPulseMap({
       canvasRendererRef.current = null;
       markersLayerRef.current = null;
       highlightLayerRef.current = null;
-      markerByKeyRef.current.clear();
     };
   }, []);
 
-  // 切換區域或單選縣市時，自動平滑縮放至對應區域視野
+  // 切換區域或單選縣市時，在台灣範圍內平滑縮放至對應區域視野
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -230,31 +309,27 @@ export default function TaiwanPulseMap({
       for (const region of TAIWAN_REGIONS) {
         const found = region.cities.find((c) => c.name === targetCityName);
         if (found) {
-          safeMoveTo(map, found.center, 11, 0.75);
+          safeMoveTo(map, found.center, 11, 0.7);
           return;
         }
       }
     }
 
     const view = getMapViewForRegion(selectedRegion);
-    safeMoveTo(map, view.center, view.zoom, 0.75);
+    safeMoveTo(map, view.center, view.zoom, 0.7);
   }, [selectedRegion, selectedCities]);
 
-  // 透過 Canvas CircleMarker 高效繪製全部座標點位（點擊才動態建立 Popup，極省記憶體）
+  // Canvas CircleMarker 高效繪製全部台灣點位
   useEffect(() => {
     const layer = markersLayerRef.current;
     const renderer = canvasRendererRef.current;
     if (!layer || !renderer) return;
 
     layer.clearLayers();
-    markerByKeyRef.current.clear();
-
     const radius = mappableItems.length > 600 ? 5.5 : 7;
 
     for (const item of mappableItems) {
-      const key = `${item.category}-${item.id}`;
       const theme = CATEGORY_THEMES[item.category];
-
       const circle = L.circleMarker([item.latitude!, item.longitude!], {
         renderer,
         radius,
@@ -271,13 +346,11 @@ export default function TaiwanPulseMap({
       circle.on("click", () => {
         onSelectRef.current(item);
       });
-
       circle.addTo(layer);
-      markerByKeyRef.current.set(key, circle);
     }
   }, [mappableItems]);
 
-  // 選中點位時，於獨立高亮層疊加雷達脈衝標記並飛移開啟 Popup
+  // 選中點位時高亮並開啟 Popup
   useEffect(() => {
     const map = mapRef.current;
     const highlightLayer = highlightLayerRef.current;
@@ -319,19 +392,19 @@ export default function TaiwanPulseMap({
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-paper-300 bg-paper-200 shadow-card">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-zinc-200 bg-[#e6eef2]">
       <div ref={containerRef} className="h-full w-full" />
 
-      {/* 左上角即時點位統計與圖例 */}
-      <div className="pointer-events-none absolute left-3 top-3 z-[400] flex flex-col gap-2">
-        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink-900 shadow-md ring-1 ring-paper-300/90 backdrop-blur-sm">
-          <MapPin className="h-3.5 w-3.5 text-formosa-700" />
+      {/* 左上角純台灣極簡資訊條 */}
+      <div className="pointer-events-none absolute left-3 top-3 z-[400] flex flex-col gap-1.5">
+        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-white/95 px-3 py-1.5 text-xs font-semibold text-zinc-800 shadow-sm backdrop-blur-sm">
+          <MapPin className="h-3.5 w-3.5 text-zinc-900" />
           <span className="tabular-nums">
-            地圖顯示 <strong>{mappableItems.length}</strong> 個座標點位
+            台灣境內 <strong>{mappableItems.length}</strong> 處座標
           </span>
         </div>
 
-        <div className="pointer-events-auto hidden flex-wrap items-center gap-2 rounded-xl bg-white/90 px-2.5 py-1.5 text-[11px] font-medium text-ink-700 shadow-sm ring-1 ring-paper-300/80 backdrop-blur-sm sm:inline-flex">
+        <div className="pointer-events-auto hidden flex-wrap items-center gap-2.5 rounded-full border border-zinc-200/80 bg-white/90 px-3 py-1 text-[11px] font-medium text-zinc-600 shadow-sm backdrop-blur-sm sm:inline-flex">
           {Object.values(CATEGORY_THEMES).map((theme) => (
             <span key={theme.id} className="inline-flex items-center gap-1">
               <span
@@ -344,14 +417,14 @@ export default function TaiwanPulseMap({
         </div>
       </div>
 
-      {/* 右上角回區域視野按鈕 */}
+      {/* 右上角回台灣視野按鈕 */}
       <button
         type="button"
         onClick={handleResetView}
-        className="absolute right-3 top-3 z-[400] inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-md ring-1 ring-paper-300 transition-colors hover:bg-formosa-50 hover:text-formosa-800"
-        title="重設為目前區域視野"
+        className="absolute right-3 top-3 z-[400] inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-zinc-800 shadow-sm transition-colors hover:bg-zinc-900 hover:text-white"
+        title="重設為台灣區域視野"
       >
-        <LocateFixed className="h-3.5 w-3.5 text-formosa-700" />
+        <LocateFixed className="h-3.5 w-3.5" />
         {selectedRegion === "全部" ? "全台視野" : `${selectedRegion}視野`}
       </button>
     </div>
