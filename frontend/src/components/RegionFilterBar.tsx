@@ -89,67 +89,8 @@ export function RegionFilterBar({
       className="sticky top-[64px] z-30 border-y border-zinc-200 bg-white/95 backdrop-blur-md"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        {/* 第一行：極簡日系分類底線書籤 */}
-        <div className="no-scrollbar flex items-center justify-between gap-4 overflow-x-auto border-b border-zinc-100">
-          <nav className="flex items-center gap-6" aria-label="內容分類">
-            <button
-              type="button"
-              onClick={() => onSelectCategory("all")}
-              className={`relative shrink-0 py-3.5 text-[13px] font-semibold transition-colors ${
-                selectedCategory === "all"
-                  ? "text-zinc-900 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-zinc-900"
-                  : "text-zinc-500 hover:text-zinc-900"
-              }`}
-            >
-              全部
-              <span className="ml-1 text-[11px] font-normal tabular-nums text-zinc-400">
-                {allCategoryTotal}
-              </span>
-            </button>
-
-            {CATEGORIES.map((cat) => {
-              const theme = CATEGORY_THEMES[cat.id];
-              const active = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => onSelectCategory(cat.id)}
-                  className={`relative shrink-0 py-3.5 text-[13px] font-semibold transition-colors ${
-                    active
-                      ? "text-zinc-900 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-zinc-900"
-                      : "text-zinc-500 hover:text-zinc-900"
-                  }`}
-                >
-                  {theme.shortLabel}
-                  <span className="ml-1 text-[11px] font-normal tabular-nums text-zinc-400">
-                    {categoryCounts[cat.id] ?? 0}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="hidden shrink-0 items-center gap-3 text-xs text-zinc-500 lg:flex">
-            <span className="tabular-nums">
-              共 <strong className="text-zinc-900">{totalCount}</strong> 筆
-            </span>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={onResetAll}
-                className="inline-flex items-center gap-1 text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-900"
-              >
-                <RotateCcw className="h-3 w-3" />
-                重設
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* 第二行：單行清爽區域切換 + 時間 + 收折式特色標籤 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 py-2.5">
-          {/* 5 大區域頁籤 */}
+        {/* 第一列（最上方）：台灣 5 大區域篩選 + 時間下拉 + 特色標籤展開鈕 */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 py-2.5">
           <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
             {(["全部", "北部", "中部", "南部", "東部", "離島"] as const).map(
               (regionName) => {
@@ -159,7 +100,7 @@ export function RegionFilterBar({
                     key={regionName}
                     type="button"
                     onClick={() => onSelectRegion(regionName)}
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+                    className={`shrink-0 rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
                       active
                         ? "bg-zinc-900 text-white"
                         : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
@@ -172,7 +113,6 @@ export function RegionFilterBar({
             )}
           </div>
 
-          {/* 右側：時間下拉 + 標籤篩選展開鈕 */}
           <div className="flex items-center gap-2">
             <select
               aria-label="時間範圍"
@@ -220,9 +160,9 @@ export function RegionFilterBar({
           </div>
         </div>
 
-        {/* 兩層式展開：點選區域後展開縣市複選晶片 */}
+        {/* 地區第二層：點選區域後緊接著展開縣市複選晶片 */}
         {activeRegionObj && (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-zinc-100 py-2.5">
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-zinc-100 py-2">
             <span className="mr-1 text-[11px] font-semibold tracking-wide text-zinc-400">
               {activeRegionObj.name}縣市
             </span>
@@ -258,9 +198,9 @@ export function RegionFilterBar({
           </div>
         )}
 
-        {/* 收折式特色標籤篩選列（點擊「標籤」才展開，平時維持極簡留白） */}
+        {/* 收折式特色標籤篩選列 */}
         {(tagsOpen || selectedTags.length > 0) && (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-zinc-100 py-2.5">
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-zinc-100 py-2">
             <span className="mr-1 text-[11px] font-semibold tracking-wide text-zinc-400">
               特色主題
             </span>
@@ -283,6 +223,64 @@ export function RegionFilterBar({
             })}
           </div>
         )}
+
+        {/* 第二列（下方）：六大內容分類書籤（筆數即時反映上方所選地區） */}
+        <div className="no-scrollbar flex items-center justify-between gap-4 overflow-x-auto">
+          <nav className="flex items-center gap-6" aria-label="內容分類">
+            <button
+              type="button"
+              onClick={() => onSelectCategory("all")}
+              className={`relative shrink-0 py-3 text-[13px] font-semibold transition-colors ${
+                selectedCategory === "all"
+                  ? "text-zinc-900 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-zinc-900"
+                  : "text-zinc-500 hover:text-zinc-900"
+              }`}
+            >
+              全部
+              <span className="ml-1 text-[11px] font-normal tabular-nums text-zinc-400">
+                {allCategoryTotal}
+              </span>
+            </button>
+
+            {CATEGORIES.map((cat) => {
+              const theme = CATEGORY_THEMES[cat.id];
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => onSelectCategory(cat.id)}
+                  className={`relative shrink-0 py-3 text-[13px] font-semibold transition-colors ${
+                    active
+                      ? "text-zinc-900 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-zinc-900"
+                      : "text-zinc-500 hover:text-zinc-900"
+                  }`}
+                >
+                  {theme.shortLabel}
+                  <span className="ml-1 text-[11px] font-normal tabular-nums text-zinc-400">
+                    {categoryCounts[cat.id] ?? 0}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-3 text-xs text-zinc-500 lg:flex">
+            <span className="tabular-nums">
+              共 <strong className="text-zinc-900">{totalCount}</strong> 筆
+            </span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={onResetAll}
+                className="inline-flex items-center gap-1 text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-900"
+              >
+                <RotateCcw className="h-3 w-3" />
+                重設
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
