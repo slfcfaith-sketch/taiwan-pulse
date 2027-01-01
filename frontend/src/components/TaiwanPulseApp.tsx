@@ -6,6 +6,8 @@ import {
   Activity,
   Baby,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   Columns2,
   Compass,
   LayoutGrid,
@@ -82,6 +84,7 @@ export function TaiwanPulseApp() {
   const [viewMode, setViewMode] = useState<ViewMode>("split");
   const [mobilePane, setMobilePane] = useState<"list" | "map">("list");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [weekendPage, setWeekendPage] = useState<number>(0);
   const [selectedMapItem, setSelectedMapItem] = useState<PulseItem | null>(null);
   const [drawerItem, setDrawerItem] = useState<PulseItem | null>(null);
   const [statusModalOpen, setStatusModalOpen] = useState(false);
@@ -510,91 +513,139 @@ export function TaiwanPulseApp() {
             })}
           </div>
 
-          {/* 本週末精選橫向捲動列 */}
-          {weekendPicks && weekendPicks.items.length > 0 && (
-            <div className="mt-6">
-              <div className="mb-2.5 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sunset-600 text-white">
-                    <Calendar className="h-3.5 w-3.5" />
-                  </span>
-                  <h2 className="text-base font-extrabold text-ink-900">
-                    本週末精選
-                  </h2>
-                  <span className="text-xs font-medium text-ink-500">
-                    （{weekendWindowLabel}）
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTimeRange("this_weekend");
-                    setSelectedCategory("all");
-                    explorerSectionRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                    });
-                  }}
-                  className="text-xs font-bold text-formosa-700 hover:text-formosa-900"
-                >
-                  看全部週末活動 →
-                </button>
-              </div>
+          {/* 本週末精選（完整網格分頁，避免橫向裁切破版） */}
+          {weekendPicks && weekendPicks.items.length > 0 && (() => {
+            const perPage = 4;
+            const totalPages = Math.max(
+              1,
+              Math.ceil(weekendPicks.items.length / perPage)
+            );
+            const safePage = weekendPage % totalPages;
+            const visiblePicks = weekendPicks.items.slice(
+              safePage * perPage,
+              safePage * perPage + perPage
+            );
 
-              <div className="no-scrollbar flex gap-3 overflow-x-auto pb-2">
-                {weekendPicks.items.map((pick) => {
-                  const theme = CATEGORY_THEMES[pick.category];
-                  const dateLabel = formatDateRange(
-                    pick.start_date,
-                    pick.end_date
-                  );
-                  return (
+            return (
+              <div className="mt-6">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sunset-600 text-white">
+                      <Calendar className="h-3.5 w-3.5" />
+                    </span>
+                    <h2 className="text-base font-extrabold text-ink-900">
+                      本週末精選
+                    </h2>
+                    <span className="text-xs font-medium text-ink-500">
+                      （{weekendWindowLabel}）
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    {totalPages > 1 && (
+                      <div className="inline-flex items-center gap-1 rounded-full border border-paper-300 bg-white px-1.5 py-0.5 shadow-sm">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setWeekendPage(
+                              (prev) => (prev - 1 + totalPages) % totalPages
+                            )
+                          }
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-full text-ink-600 transition-colors hover:bg-paper-100 hover:text-ink-900"
+                          aria-label="上一批週末精選"
+                        >
+                          <ChevronLeft className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="px-1 text-[11px] font-semibold tabular-nums text-ink-500">
+                          {safePage + 1} / {totalPages}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setWeekendPage((prev) => (prev + 1) % totalPages)
+                          }
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-full text-ink-600 transition-colors hover:bg-paper-100 hover:text-ink-900"
+                          aria-label="下一批週末精選"
+                        >
+                          <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
+
                     <button
-                      key={`wk-${pick.category}-${pick.id}`}
                       type="button"
-                      onClick={() => setDrawerItem(pick)}
-                      className="group flex w-[270px] shrink-0 flex-col justify-between rounded-2xl border border-paper-300/90 bg-white p-3.5 text-left shadow-card transition-all hover:-translate-y-0.5 hover:border-sunset-500/60 hover:shadow-card-hover sm:w-[295px]"
+                      onClick={() => {
+                        setTimeRange("this_weekend");
+                        setSelectedCategory("all");
+                        explorerSectionRef.current?.scrollIntoView({
+                          behavior: "smooth",
+                        });
+                      }}
+                      className="text-xs font-bold text-formosa-700 hover:text-formosa-900"
                     >
-                      <div>
-                        <div className="mb-2 flex items-center justify-between gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${theme.badgeClass}`}
-                          >
+                      看全部週末活動 →
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {visiblePicks.map((pick) => {
+                    const theme = CATEGORY_THEMES[pick.category];
+                    const dateLabel = formatDateRange(
+                      pick.start_date,
+                      pick.end_date
+                    );
+                    return (
+                      <button
+                        key={`wk-${pick.category}-${pick.id}`}
+                        type="button"
+                        onClick={() => setDrawerItem(pick)}
+                        className="group flex min-w-0 w-full flex-col justify-between overflow-hidden rounded-2xl border border-paper-300/90 bg-white p-4 text-left shadow-card transition-all hover:-translate-y-0.5 hover:border-sunset-500/70 hover:shadow-card-hover"
+                      >
+                        <div className="w-full min-w-0">
+                          <div className="mb-2 flex items-center justify-between gap-2">
                             <span
-                              className={`h-1.5 w-1.5 rounded-full ${theme.dotClass}`}
-                            />
-                            {theme.shortLabel}
-                          </span>
-                          {dateLabel && (
-                            <span className="text-[11px] font-bold tabular-nums text-sunset-600">
-                              {dateLabel}
+                              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${theme.badgeClass}`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${theme.dotClass}`}
+                              />
+                              {theme.shortLabel}
                             </span>
+                            {dateLabel && (
+                              <span className="truncate text-[11px] font-bold tabular-nums text-sunset-600">
+                                {dateLabel}
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="line-clamp-2 break-words text-sm font-bold text-ink-900 group-hover:text-formosa-700">
+                            {pick.name}
+                          </h3>
+                          {pick.summary && (
+                            <p className="mt-1 line-clamp-2 break-words text-xs leading-relaxed text-ink-500">
+                              {pick.summary}
+                            </p>
                           )}
                         </div>
-                        <h3 className="line-clamp-2 text-sm font-bold text-ink-900 group-hover:text-formosa-700">
-                          {pick.name}
-                        </h3>
-                        {pick.summary && (
-                          <p className="mt-1 line-clamp-2 text-xs text-ink-500">
-                            {pick.summary}
-                          </p>
-                        )}
-                      </div>
-                      <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-ink-500">
-                        <span className="inline-flex items-center gap-1 text-ink-700">
-                          <MapPin className="h-3 w-3 text-formosa-600" />
-                          {pick.city}
-                          {pick.district ? `・${pick.district}` : ""}
-                        </span>
-                        <span className="font-semibold text-formosa-700">
-                          查看詳情
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
+                        <div className="mt-3 flex w-full items-center justify-between gap-2 border-t border-paper-200/80 pt-2.5 text-[11px] font-medium text-ink-500">
+                          <span className="inline-flex min-w-0 items-center gap-1 truncate text-ink-700">
+                            <MapPin className="h-3 w-3 shrink-0 text-formosa-600" />
+                            <span className="truncate">
+                              {pick.city}
+                              {pick.district ? `・${pick.district}` : ""}
+                            </span>
+                          </span>
+                          <span className="shrink-0 font-semibold text-formosa-700">
+                            查看詳情
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
       </section>
 

@@ -47,7 +47,7 @@ export function ItemCard({
   return (
     <article
       onClick={() => onSelect(item)}
-      className={`group relative cursor-pointer rounded-2xl border bg-white p-4 transition-all duration-200 ${
+      className={`group relative min-w-0 cursor-pointer overflow-hidden rounded-2xl border bg-white p-4 transition-all duration-200 ${
         isSelected
           ? "border-formosa-600 ring-2 ring-formosa-500/20 shadow-card-hover"
           : "border-paper-300/90 shadow-card hover:-translate-y-0.5 hover:border-formosa-500/50 hover:shadow-card-hover"
@@ -82,7 +82,7 @@ export function ItemCard({
       </div>
 
       {/* 標題 */}
-      <h3 className="mb-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-ink-900 transition-colors group-hover:text-formosa-700">
+      <h3 className="mb-1.5 line-clamp-2 break-words text-[15px] font-bold leading-snug text-ink-900 transition-colors group-hover:text-formosa-700">
         {item.name}
       </h3>
 
@@ -126,7 +126,7 @@ export function ItemCard({
 
       {/* 規則式 50 字摘要 */}
       {item.summary && (
-        <p className="mb-3 line-clamp-2 text-[13px] leading-relaxed text-ink-500">
+        <p className="mb-3 line-clamp-2 break-words text-[13px] leading-relaxed text-ink-500">
           {item.summary}
         </p>
       )}
