@@ -84,16 +84,47 @@ export default function TaiwanPulseMap({
           typeof item.latitude === "number" &&
           typeof item.longitude === "number" &&
           Number.isFinite(item.latitude) &&
-          Number.isFinite(item.longitude)
+          Number.isFinite(item.longitude) &&
+          item.latitude >= -90 &&
+          item.latitude <= 90 &&
+          item.longitude >= -180 &&
+          item.longitude <= 180
       ),
     [items]
   );
+
+  const safeMoveTo = (
+    map: L.Map,
+    center: [number, number],
+    zoom: number,
+    duration = 0.75
+  ) => {
+    const [lat, lng] = center;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(zoom)) {
+      return;
+    }
+    const size = map.getSize();
+    // 容器隱藏（例如手機版在列表分頁時 display:none -> 0x0）不可呼叫 flyTo，否則 Leaflet 動畫計算會產生 NaN
+    if (!size || size.x <= 0 || size.y <= 0) {
+      map.setView([lat, lng], zoom, { animate: false });
+      return;
+    }
+    try {
+      map.flyTo([lat, lng], zoom, { duration });
+    } catch {
+      map.setView([lat, lng], zoom, { animate: false });
+    }
+  };
+
+  const selectedRegionRef = useRef(selectedRegion);
+  selectedRegionRef.current = selectedRegion;
 
   // 初始化 Leaflet 地圖實例（OpenStreetMap 圖磚）
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = L.map(containerRef.current, {
+    const el = containerRef.current;
+    const map = L.map(el, {
       center: DEFAULT_MAP_VIEW.center,
       zoom: DEFAULT_MAP_VIEW.zoom,
       zoomControl: false,
@@ -112,11 +143,22 @@ export default function TaiwanPulseMap({
     mapRef.current = map;
     markersLayerRef.current = layerGroup;
 
-    // 確保在 RWD 切換尺寸後正確重繪
-    const resizeObserver = new ResizeObserver(() => {
-      map.invalidateSize();
+    // 確保在 RWD 切換尺寸後正確重繪，避免隱藏容器（0x0）轉可見時圖磚偏移或 NaN
+    let wasHidden = el.clientWidth === 0 || el.clientHeight === 0;
+    const resizeObserver = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (rect && rect.width > 0 && rect.height > 0) {
+        map.invalidateSize({ animate: false });
+        if (wasHidden) {
+          wasHidden = false;
+          const view = getMapViewForRegion(selectedRegionRef.current);
+          map.setView(view.center, view.zoom, { animate: false });
+        }
+      } else {
+        wasHidden = true;
+      }
     });
-    resizeObserver.observe(containerRef.current);
+    resizeObserver.observe(el);
 
     return () => {
       resizeObserver.disconnect();
@@ -137,14 +179,14 @@ export default function TaiwanPulseMap({
       for (const region of TAIWAN_REGIONS) {
         const found = region.cities.find((c) => c.name === targetCityName);
         if (found) {
-          map.flyTo(found.center, 11, { duration: 0.75 });
+          safeMoveTo(map, found.center, 11, 0.75);
           return;
         }
       }
     }
 
     const view = getMapViewForRegion(selectedRegion);
-    map.flyTo(view.center, view.zoom, { duration: 0.75 });
+    safeMoveTo(map, view.center, view.zoom, 0.75);
   }, [selectedRegion, selectedCities]);
 
   // 渲染標記並綁定 Popup
@@ -230,10 +272,8 @@ export default function TaiwanPulseMap({
     }
 
     const key = `${selectedItem.category}-${selectedItem.id}`;
-    const targetZoom = Math.max(map.getZoom(), 13);
-    map.flyTo([selectedItem.latitude, selectedItem.longitude], targetZoom, {
-      duration: 0.6,
-    });
+    const targetZoom = Math.max(map.getZoom() || DEFAULT_MAP_VIEW.zoom, 13);
+    safeMoveTo(map, [selectedItem.latitude, selectedItem.longitude], targetZoom, 0.6);
 
     const marker = markerByKeyRef.current.get(key);
     if (marker) {
@@ -245,7 +285,7 @@ export default function TaiwanPulseMap({
     const map = mapRef.current;
     if (!map) return;
     const view = getMapViewForRegion(selectedRegion);
-    map.flyTo(view.center, view.zoom, { duration: 0.65 });
+    safeMoveTo(map, view.center, view.zoom, 0.65);
   };
 
   return (
