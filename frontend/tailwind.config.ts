@@ -40,8 +40,8 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-jakarta)",
-          "var(--font-noto-tc)",
+          '"Plus Jakarta Sans"',
+          '"Noto Sans TC"',
           "system-ui",
           "-apple-system",
           "sans-serif",
