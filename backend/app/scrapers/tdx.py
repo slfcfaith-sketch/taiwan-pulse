@@ -174,8 +174,11 @@ def _extract_first_url(record: Dict[str, Any], list_key: str) -> Optional[str]:
     return None
 
 
+TDX_MAX_PAGE_SIZE = 500
+
+
 class TDXBaseScraper(BaseScraper):
-    """TDX 觀光資料標準 V2.0 OData 共用 OAuth2 驗證與查詢基底類別。"""
+    """TDX 觀光資料標準 V2.0 OData 共用 OAuth2 驗證與安全分頁查詢基底類別。"""
 
     endpoint_path: str = ""
     _token_lock = threading.Lock()
@@ -188,6 +191,8 @@ class TDXBaseScraper(BaseScraper):
         client_id: Optional[str] = None,
         client_secret: Optional[str] = None,
         top: int = 80,
+        fetch_pool_size: Optional[int] = None,
+        skip_offsets: Optional[List[int]] = None,
         city_filter: Optional[str] = None,
         odata_filter: Optional[str] = None,
         odata_orderby: Optional[str] = None,
@@ -201,6 +206,8 @@ class TDXBaseScraper(BaseScraper):
             client_secret if client_secret is not None else settings.tdx_client_secret
         ).strip()
         self.top = top
+        self.fetch_pool_size = fetch_pool_size
+        self.skip_offsets = skip_offsets
         self.city_filter = city_filter
         self.odata_filter = odata_filter
         self.odata_orderby = odata_orderby
@@ -253,31 +260,112 @@ class TDXBaseScraper(BaseScraper):
         token = self.get_access_token()
         url = f"{TDX_V2_TOURISM_BASE}/{self.endpoint_path}"
 
-        params: Dict[str, Any] = {}
-        if self.top and self.top > 0:
-            params["$top"] = self.top
-
         filters: List[str] = []
         if self.city_filter:
             filters.append(f"PostalAddress/City eq '{self.city_filter}'")
         if self.odata_filter:
             filters.append(self.odata_filter)
+        base_params: Dict[str, Any] = {}
         if filters:
-            params["$filter"] = " and ".join(filters)
+            base_params["$filter"] = " and ".join(filters)
         if self.odata_orderby:
-            params["$orderby"] = self.odata_orderby
+            base_params["$orderby"] = self.odata_orderby
 
-        data = self.fetch_json(
-            url,
-            params=params,
-            headers={"Authorization": f"Bearer {token}"},
-            skip_robots=True,
-        )
-        if isinstance(data, dict) and isinstance(data.get("value"), list):
-            return data["value"]
-        if isinstance(data, list):
-            return data
-        return []
+        headers = {"Authorization": f"Bearer {token}"}
+
+        def _fetch_page(page_top: int, skip: int = 0) -> List[Dict[str, Any]]:
+            params = dict(base_params)
+            params["$top"] = min(page_top, TDX_MAX_PAGE_SIZE)
+            if skip > 0:
+                params["$skip"] = skip
+            data = self.fetch_json(
+                url,
+                params=params,
+                headers=headers,
+                skip_robots=True,
+            )
+            if isinstance(data, dict) and isinstance(data.get("value"), list):
+                return data["value"]
+            if isinstance(data, list):
+                return data
+            return []
+
+        # 模式 A：指定多組跨區段 $skip 位移抽樣（涵蓋全台各地排序區段）
+        if self.skip_offsets:
+            all_records: List[Dict[str, Any]] = []
+            for offset in self.skip_offsets:
+                batch = _fetch_page(TDX_MAX_PAGE_SIZE, skip=offset)
+                all_records.extend(batch)
+                if len(batch) < TDX_MAX_PAGE_SIZE and offset == 0:
+                    break
+            return all_records
+
+        # 模式 B：依 fetch_pool_size / top 自動進行 $top <= 500 循序分頁
+        target_total = self.fetch_pool_size or self.top or TDX_MAX_PAGE_SIZE
+        if target_total <= TDX_MAX_PAGE_SIZE:
+            return _fetch_page(target_total, skip=0)
+
+        collected: List[Dict[str, Any]] = []
+        skip = 0
+        while len(collected) < target_total:
+            remaining = target_total - len(collected)
+            page_size = min(remaining, TDX_MAX_PAGE_SIZE)
+            batch = _fetch_page(page_size, skip=skip)
+            if not batch:
+                break
+            collected.extend(batch)
+            if len(batch) < page_size:
+                break
+            skip += len(batch)
+        return collected
+
+    @staticmethod
+    def balance_across_cities(
+        items: List[ScrapedItem],
+        max_items: Optional[int],
+    ) -> List[ScrapedItem]:
+        """跨台灣 22 縣市輪詢（Round-Robin）均衡篩選，優先保留含座標、圖片與描述的高品質項目。"""
+        if not max_items or max_items <= 0 or len(items) <= max_items:
+            return items
+
+        from collections import defaultdict
+        from app.constants.regions import normalize_city
+
+        buckets: Dict[str, List[ScrapedItem]] = defaultdict(list)
+        for it in items:
+            city_key = normalize_city(it.raw_city, it.address) or "其他"
+            buckets[city_key].append(it)
+
+        def _quality_rank(it: ScrapedItem) -> Tuple[int, int, int, int, str]:
+            has_coords = 0 if (it.latitude is not None and it.longitude is not None) else 1
+            has_img = 0 if it.image_url else 1
+            has_desc = 0 if (it.raw_description and len(it.raw_description) >= 25) else 1
+            has_web = 0 if (it.source_url and "google.com/maps" not in it.source_url) else 1
+            return (has_coords, has_img, has_desc, has_web, it.name)
+
+        city_keys = sorted(k for k in buckets.keys() if k != "其他")
+        if "其他" in buckets:
+            city_keys.append("其他")
+
+        for k in city_keys:
+            buckets[k].sort(key=_quality_rank)
+
+        selected: List[ScrapedItem] = []
+        round_idx = 0
+        while len(selected) < max_items:
+            added_any = False
+            for k in city_keys:
+                bucket = buckets[k]
+                if round_idx < len(bucket):
+                    selected.append(bucket[round_idx])
+                    added_any = True
+                    if len(selected) >= max_items:
+                        break
+            if not added_any:
+                break
+            round_idx += 1
+
+        return selected
 
 
 class TDXActivityScraper(TDXBaseScraper):
@@ -387,7 +475,7 @@ class TDXActivityScraper(TDXBaseScraper):
                 )
             )
 
-        return items
+        return self.balance_across_cities(items, self.top)
 
 
 class TDXScenicSpotScraper(TDXBaseScraper):
@@ -465,7 +553,7 @@ class TDXScenicSpotScraper(TDXBaseScraper):
                 )
             )
 
-        return items
+        return self.balance_across_cities(items, self.top)
 
 
 class TDXHotelScraper(TDXBaseScraper):
@@ -554,7 +642,7 @@ class TDXHotelScraper(TDXBaseScraper):
                 )
             )
 
-        return items
+        return self.balance_across_cities(items, self.top)
 
 
 class TDXRestaurantScraper(TDXBaseScraper):
@@ -630,4 +718,4 @@ class TDXRestaurantScraper(TDXBaseScraper):
                 )
             )
 
-        return items
+        return self.balance_across_cities(items, self.top)

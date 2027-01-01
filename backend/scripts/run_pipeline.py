@@ -51,29 +51,95 @@ from app.scrapers import (  # noqa: E402
 from app.services.pipeline import DataPipelineRunner  # noqa: E402
 
 
-def build_scrapers(mode: str, limit: int) -> List[BaseScraper]:
-    daily_scrapers: List[BaseScraper] = [
-        TDXActivityScraper(top=limit),
-        ICultureScraper(max_items_per_category=min(limit, 80)),
-        Huashan1914Scraper(max_items=min(limit, 30)),
-        Pier2Scraper(max_items=min(limit, 30)),
-    ]
-    weekly_scrapers: List[BaseScraper] = [
-        TDXScenicSpotScraper(top=limit),
-        TDXHotelScraper(top=limit, only_family_friendly=False),
-        TDXRestaurantScraper(top=limit),
-        TaiwanCampgroundScraper(max_items=max(limit, 120)),
-    ]
+def build_scrapers(
+    mode: str,
+    limit: int,
+    *,
+    full_island: bool = False,
+) -> List[BaseScraper]:
+    if full_island:
+        # 針對 TDX 每分鐘配額使用 5~7 秒禮貌間隔 + $top<=500 跨區段抽樣，穩定抓取全台 22 縣市
+        tdx_polite = {
+            "min_delay_seconds": 5.5,
+            "max_delay_seconds": 7.0,
+            "timeout_seconds": 40.0,
+        }
+        daily_scrapers: List[BaseScraper] = [
+            TDXActivityScraper(top=250, fetch_pool_size=500, **tdx_polite),
+            ICultureScraper(
+                categories=(("4", "親子活動"), ("6", "藝文展覽"), ("19", "文創研習")),
+                max_items_per_category=100,
+            ),
+            Huashan1914Scraper(max_items=40),
+            Pier2Scraper(max_items=40),
+        ]
+        weekly_scrapers: List[BaseScraper] = [
+            TDXScenicSpotScraper(
+                top=600,
+                skip_offsets=[0, 1200, 2600, 4200],
+                **tdx_polite,
+            ),
+            TDXHotelScraper(
+                top=350,
+                skip_offsets=[0, 2500, 5500],
+                only_family_friendly=False,
+                **tdx_polite,
+            ),
+            TDXRestaurantScraper(
+                top=450,
+                skip_offsets=[0, 1500, 3200],
+                **tdx_polite,
+            ),
+            TaiwanCampgroundScraper(max_items=0, timeout_seconds=30.0),
+        ]
+    else:
+        daily_scrapers = [
+            TDXActivityScraper(top=limit),
+            ICultureScraper(max_items_per_category=min(limit, 80)),
+            Huashan1914Scraper(max_items=min(limit, 30)),
+            Pier2Scraper(max_items=min(limit, 30)),
+        ]
+        weekly_scrapers = [
+            TDXScenicSpotScraper(top=limit),
+            TDXHotelScraper(top=limit, only_family_friendly=False),
+            TDXRestaurantScraper(top=limit),
+            TaiwanCampgroundScraper(max_items=max(limit, 120)),
+        ]
 
     if mode == "daily":
         return daily_scrapers
     if mode == "weekly":
         return weekly_scrapers
     if mode == "iculture":
-        return [ICultureScraper(max_items_per_category=min(limit, 80))]
+        return [ICultureScraper(max_items_per_category=min(limit, 100))]
     if mode == "campgrounds":
-        return [TaiwanCampgroundScraper(max_items=max(limit, 120))]
+        return [TaiwanCampgroundScraper(max_items=0 if full_island else max(limit, 120))]
     if mode == "tdx":
+        if full_island:
+            tdx_polite = {
+                "min_delay_seconds": 5.5,
+                "max_delay_seconds": 7.0,
+                "timeout_seconds": 40.0,
+            }
+            return [
+                TDXActivityScraper(top=250, fetch_pool_size=500, **tdx_polite),
+                TDXScenicSpotScraper(
+                    top=600,
+                    skip_offsets=[0, 1200, 2600, 4200],
+                    **tdx_polite,
+                ),
+                TDXHotelScraper(
+                    top=350,
+                    skip_offsets=[0, 2500, 5500],
+                    only_family_friendly=False,
+                    **tdx_polite,
+                ),
+                TDXRestaurantScraper(
+                    top=450,
+                    skip_offsets=[0, 1500, 3200],
+                    **tdx_polite,
+                ),
+            ]
         return [
             TDXActivityScraper(top=limit),
             TDXScenicSpotScraper(top=limit),
@@ -120,6 +186,11 @@ def main() -> None:
         help="辦公日曆表同步年份（預設：今年）",
     )
     parser.add_argument(
+        "--full-island",
+        action="store_true",
+        help="啟用全台 22 縣市均衡擴大收錄（約 1,800~2,500 筆，含全台所有合法營業中露營場）",
+    )
+    parser.add_argument(
         "--verbose",
         action="store_true",
         help="顯示詳細執行日誌",
@@ -140,7 +211,7 @@ def main() -> None:
             cal_scraper = TaiwanHolidayCalendarScraper(year=args.year)
             reports.append(cal_scraper.sync_to_db(db, allow_fallback=True))
 
-        scrapers = build_scrapers(args.mode, args.limit)
+        scrapers = build_scrapers(args.mode, args.limit, full_island=args.full_island)
         if scrapers:
             runner = DataPipelineRunner(db)
             reports.extend(runner.run_all(scrapers))

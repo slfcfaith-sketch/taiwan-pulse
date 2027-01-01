@@ -53,6 +53,8 @@ const TaiwanPulseMap = dynamic(() => import("@/components/TaiwanPulseMap"), {
 
 type ViewMode = "split" | "list" | "map";
 
+const PAGE_SIZE = 30;
+
 const CATEGORY_ICONS: Record<CategoryId, React.ReactNode> = {
   markets: <Store className="h-5 w-5" />,
   events: <Sparkles className="h-5 w-5" />,
@@ -79,6 +81,7 @@ export function TaiwanPulseApp() {
   // 介面顯示狀態
   const [viewMode, setViewMode] = useState<ViewMode>("split");
   const [mobilePane, setMobilePane] = useState<"list" | "map">("list");
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [selectedMapItem, setSelectedMapItem] = useState<PulseItem | null>(null);
   const [drawerItem, setDrawerItem] = useState<PulseItem | null>(null);
   const [statusModalOpen, setStatusModalOpen] = useState(false);
@@ -149,7 +152,7 @@ export function TaiwanPulseApp() {
       timeRange,
       tags: selectedTags,
       q: debouncedQuery,
-      limit: 200,
+      limit: 3000,
     })
       .then((res) => {
         if (!active) return;
@@ -157,6 +160,7 @@ export function TaiwanPulseApp() {
         setTotalCount(res.total);
         setCategoryCounts(res.category_counts);
         setAvailableTags(res.available_tags);
+        setVisibleCount(PAGE_SIZE);
       })
       .catch((err) => {
         if (!active) return;
@@ -701,26 +705,50 @@ export function TaiwanPulseApp() {
                   </button>
                 </div>
               ) : (
-                <div
-                  className={`grid gap-3.5 ${
-                    viewMode === "list"
-                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-                      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-                  }`}
-                >
-                  {items.map((item) => (
-                    <ItemCard
-                      key={`${item.category}-${item.id}`}
-                      item={item}
-                      isSelected={
-                        selectedMapItem?.category === item.category &&
-                        selectedMapItem?.id === item.id
-                      }
-                      onSelect={(clicked) => setDrawerItem(clicked)}
-                      onFocusMap={handleFocusOnMap}
-                    />
-                  ))}
-                </div>
+                <>
+                  <div
+                    className={`grid gap-3.5 ${
+                      viewMode === "list"
+                        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+                    }`}
+                  >
+                    {items.slice(0, visibleCount).map((item) => (
+                      <ItemCard
+                        key={`${item.category}-${item.id}`}
+                        item={item}
+                        isSelected={
+                          selectedMapItem?.category === item.category &&
+                          selectedMapItem?.id === item.id
+                        }
+                        onSelect={(clicked) => setDrawerItem(clicked)}
+                        onFocusMap={handleFocusOnMap}
+                      />
+                    ))}
+                  </div>
+
+                  {visibleCount < items.length && (
+                    <div className="mt-5 flex flex-col items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleCount((prev) => prev + PAGE_SIZE)
+                        }
+                        className="inline-flex items-center gap-2 rounded-full border border-paper-300 bg-white px-6 py-2.5 text-sm font-bold text-formosa-800 shadow-card transition-all hover:-translate-y-0.5 hover:border-formosa-600 hover:bg-formosa-50"
+                      >
+                        載入更多情報（尚有{" "}
+                        <span className="tabular-nums">
+                          {items.length - visibleCount}
+                        </span>{" "}
+                        筆）
+                      </button>
+                      <span className="text-xs tabular-nums text-ink-400">
+                        已顯示 {Math.min(visibleCount, items.length)} /{" "}
+                        {items.length} 筆
+                      </span>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}

@@ -30,17 +30,13 @@ function escapeHtml(text: string): string {
     .replaceAll("'", "&#039;");
 }
 
-function createPinIcon(hex: string, isSelected: boolean): L.DivIcon {
-  const size = isSelected ? 22 : 15;
-  const ringHtml = isSelected
-    ? `<span class="radar-ping" style="position:absolute;inset:-6px;border-radius:9999px;background:${hex};opacity:0.45;"></span>`
-    : "";
-
+function createSelectedPinIcon(hex: string): L.DivIcon {
+  const size = 22;
   return L.divIcon({
-    className: "taiwan-pulse-pin",
+    className: "taiwan-pulse-pin-selected",
     html: `
       <div style="position:relative;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;">
-        ${ringHtml}
+        <span class="radar-ping" style="position:absolute;inset:-6px;border-radius:9999px;background:${hex};opacity:0.45;"></span>
         <span style="
           position:relative;
           display:block;
@@ -48,8 +44,8 @@ function createPinIcon(hex: string, isSelected: boolean): L.DivIcon {
           height:${size}px;
           border-radius:9999px;
           background:${hex};
-          border:2.5px solid #ffffff;
-          box-shadow:0 3px 10px rgba(28,25,23,0.32);
+          border:3px solid #ffffff;
+          box-shadow:0 4px 12px rgba(28,25,23,0.36);
         "></span>
       </div>
     `,
@@ -57,6 +53,53 @@ function createPinIcon(hex: string, isSelected: boolean): L.DivIcon {
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2 - 4],
   });
+}
+
+function buildPopupElement(
+  item: PulseItem,
+  onOpenDetail: (item: PulseItem) => void
+): HTMLDivElement {
+  const theme = CATEGORY_THEMES[item.category];
+  const dateStr = formatDateRange(item.start_date, item.end_date);
+  const popupEl = document.createElement("div");
+  popupEl.className = "p-3.5 text-ink-900";
+  popupEl.innerHTML = `
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+      <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${theme.hex};"></span>
+      <span style="font-size:11px;font-weight:700;color:${theme.hex};">${escapeHtml(theme.shortLabel)}</span>
+      <span style="font-size:11px;color:#78716C;">${escapeHtml(item.city)}${item.district ? "・" + escapeHtml(item.district) : ""}</span>
+    </div>
+    <div style="font-size:14px;font-weight:700;line-height:1.35;margin-bottom:4px;color:#1C1917;">
+      ${escapeHtml(item.name)}
+    </div>
+    ${
+      dateStr
+        ? `<div style="font-size:11px;color:#EA580C;font-weight:600;margin-bottom:4px;">📅 ${escapeHtml(dateStr)}</div>`
+        : ""
+    }
+    ${
+      item.summary
+        ? `<p style="font-size:12px;line-height:1.45;color:#57534E;margin:0 0 10px 0;">${escapeHtml(item.summary)}</p>`
+        : ""
+    }
+    <button type="button" data-open-detail="1" style="
+      width:100%;
+      border:none;
+      border-radius:10px;
+      background:#0F766E;
+      color:#ffffff;
+      font-size:12px;
+      font-weight:600;
+      padding:7px 10px;
+      cursor:pointer;
+    ">查看完整情報</button>
+  `;
+
+  const btn = popupEl.querySelector("[data-open-detail='1']");
+  if (btn) {
+    btn.addEventListener("click", () => onOpenDetail(item));
+  }
+  return popupEl;
 }
 
 export default function TaiwanPulseMap({
@@ -69,13 +112,17 @@ export default function TaiwanPulseMap({
 }: TaiwanPulseMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const canvasRendererRef = useRef<L.Canvas | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
-  const markerByKeyRef = useRef<Map<string, L.Marker>>(new Map());
+  const highlightLayerRef = useRef<L.LayerGroup | null>(null);
+  const markerByKeyRef = useRef<Map<string, L.Layer>>(new Map());
   const onSelectRef = useRef(onSelectItem);
   const onOpenDetailRef = useRef(onOpenDetail);
+  const selectedRegionRef = useRef(selectedRegion);
 
   onSelectRef.current = onSelectItem;
   onOpenDetailRef.current = onOpenDetail;
+  selectedRegionRef.current = selectedRegion;
 
   const mappableItems = useMemo(
     () =>
@@ -104,7 +151,6 @@ export default function TaiwanPulseMap({
       return;
     }
     const size = map.getSize();
-    // 容器隱藏（例如手機版在列表分頁時 display:none -> 0x0）不可呼叫 flyTo，否則 Leaflet 動畫計算會產生 NaN
     if (!size || size.x <= 0 || size.y <= 0) {
       map.setView([lat, lng], zoom, { animate: false });
       return;
@@ -116,19 +162,19 @@ export default function TaiwanPulseMap({
     }
   };
 
-  const selectedRegionRef = useRef(selectedRegion);
-  selectedRegionRef.current = selectedRegion;
-
-  // 初始化 Leaflet 地圖實例（OpenStreetMap 圖磚）
+  // 初始化 Leaflet 地圖實例（啟用 Canvas Renderer 支撐 2,000+ 點位 60fps 渲染）
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const el = containerRef.current;
+    const canvasRenderer = L.canvas({ padding: 0.5 });
     const map = L.map(el, {
       center: DEFAULT_MAP_VIEW.center,
       zoom: DEFAULT_MAP_VIEW.zoom,
       zoomControl: false,
       scrollWheelZoom: true,
+      preferCanvas: true,
+      renderer: canvasRenderer,
     });
 
     L.control.zoom({ position: "bottomright" }).addTo(map);
@@ -139,11 +185,14 @@ export default function TaiwanPulseMap({
       maxZoom: 18,
     }).addTo(map);
 
-    const layerGroup = L.layerGroup().addTo(map);
-    mapRef.current = map;
-    markersLayerRef.current = layerGroup;
+    const markersLayer = L.layerGroup().addTo(map);
+    const highlightLayer = L.layerGroup().addTo(map);
 
-    // 確保在 RWD 切換尺寸後正確重繪，避免隱藏容器（0x0）轉可見時圖磚偏移或 NaN
+    mapRef.current = map;
+    canvasRendererRef.current = canvasRenderer;
+    markersLayerRef.current = markersLayer;
+    highlightLayerRef.current = highlightLayer;
+
     let wasHidden = el.clientWidth === 0 || el.clientHeight === 0;
     const resizeObserver = new ResizeObserver((entries) => {
       const rect = entries[0]?.contentRect;
@@ -164,7 +213,9 @@ export default function TaiwanPulseMap({
       resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
+      canvasRendererRef.current = null;
       markersLayerRef.current = null;
+      highlightLayerRef.current = null;
       markerByKeyRef.current.clear();
     };
   }, []);
@@ -189,96 +240,75 @@ export default function TaiwanPulseMap({
     safeMoveTo(map, view.center, view.zoom, 0.75);
   }, [selectedRegion, selectedCities]);
 
-  // 渲染標記並綁定 Popup
+  // 透過 Canvas CircleMarker 高效繪製全部座標點位（點擊才動態建立 Popup，極省記憶體）
   useEffect(() => {
     const layer = markersLayerRef.current;
-    if (!layer) return;
+    const renderer = canvasRendererRef.current;
+    if (!layer || !renderer) return;
 
     layer.clearLayers();
     markerByKeyRef.current.clear();
 
+    const radius = mappableItems.length > 600 ? 5.5 : 7;
+
     for (const item of mappableItems) {
       const key = `${item.category}-${item.id}`;
-      const isSelected =
-        selectedItem?.category === item.category && selectedItem?.id === item.id;
       const theme = CATEGORY_THEMES[item.category];
-      const dateStr = formatDateRange(item.start_date, item.end_date);
 
-      const marker = L.marker([item.latitude!, item.longitude!], {
-        icon: createPinIcon(theme.hex, isSelected),
-        zIndexOffset: isSelected ? 800 : 0,
+      const circle = L.circleMarker([item.latitude!, item.longitude!], {
+        renderer,
+        radius,
+        fillColor: theme.hex,
+        fillOpacity: 0.9,
+        color: "#ffffff",
+        weight: 1.8,
       });
 
-      const popupEl = document.createElement("div");
-      popupEl.className = "p-3.5 text-ink-900";
-      popupEl.innerHTML = `
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-          <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${theme.hex};"></span>
-          <span style="font-size:11px;font-weight:700;color:${theme.hex};">${escapeHtml(theme.shortLabel)}</span>
-          <span style="font-size:11px;color:#78716C;">${escapeHtml(item.city)}${item.district ? "・" + escapeHtml(item.district) : ""}</span>
-        </div>
-        <div style="font-size:14px;font-weight:700;line-height:1.35;margin-bottom:4px;color:#1C1917;">
-          ${escapeHtml(item.name)}
-        </div>
-        ${
-          dateStr
-            ? `<div style="font-size:11px;color:#EA580C;font-weight:600;margin-bottom:4px;">📅 ${escapeHtml(dateStr)}</div>`
-            : ""
-        }
-        ${
-          item.summary
-            ? `<p style="font-size:12px;line-height:1.45;color:#57534E;margin:0 0 10px 0;">${escapeHtml(item.summary)}</p>`
-            : ""
-        }
-        <button type="button" data-open-detail="1" style="
-          width:100%;
-          border:none;
-          border-radius:10px;
-          background:#0F766E;
-          color:#ffffff;
-          font-size:12px;
-          font-weight:600;
-          padding:7px 10px;
-          cursor:pointer;
-        ">查看完整情報</button>
-      `;
-
-      const btn = popupEl.querySelector("[data-open-detail='1']");
-      if (btn) {
-        btn.addEventListener("click", () => {
-          onOpenDetailRef.current(item);
-        });
-      }
-
-      marker.bindPopup(popupEl, { maxWidth: 280 });
-      marker.on("click", () => {
+      circle.bindPopup(
+        () => buildPopupElement(item, (it) => onOpenDetailRef.current(it)),
+        { maxWidth: 280 }
+      );
+      circle.on("click", () => {
         onSelectRef.current(item);
       });
 
-      marker.addTo(layer);
-      markerByKeyRef.current.set(key, marker);
+      circle.addTo(layer);
+      markerByKeyRef.current.set(key, circle);
     }
-  }, [mappableItems, selectedItem]);
+  }, [mappableItems]);
 
-  // 當從左側列表點擊「地圖定位」或卡片時，平滑飛移並開啟 Popup
+  // 選中點位時，於獨立高亮層疊加雷達脈衝標記並飛移開啟 Popup
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !selectedItem) return;
+    const highlightLayer = highlightLayerRef.current;
+    if (!map || !highlightLayer) return;
+
+    highlightLayer.clearLayers();
     if (
+      !selectedItem ||
       typeof selectedItem.latitude !== "number" ||
       typeof selectedItem.longitude !== "number"
     ) {
       return;
     }
 
-    const key = `${selectedItem.category}-${selectedItem.id}`;
+    const theme = CATEGORY_THEMES[selectedItem.category];
+    const pulseMarker = L.marker(
+      [selectedItem.latitude, selectedItem.longitude],
+      {
+        icon: createSelectedPinIcon(theme.hex),
+        zIndexOffset: 900,
+      }
+    );
+    pulseMarker.bindPopup(
+      () => buildPopupElement(selectedItem, (it) => onOpenDetailRef.current(it)),
+      { maxWidth: 280 }
+    );
+    pulseMarker.addTo(highlightLayer);
+
     const targetZoom = Math.max(map.getZoom() || DEFAULT_MAP_VIEW.zoom, 13);
     safeMoveTo(map, [selectedItem.latitude, selectedItem.longitude], targetZoom, 0.6);
-
-    const marker = markerByKeyRef.current.get(key);
-    if (marker) {
-      marker.openPopup();
-    }
+    pulseMarker.openPopup();
   }, [selectedItem]);
 
   const handleResetView = () => {
